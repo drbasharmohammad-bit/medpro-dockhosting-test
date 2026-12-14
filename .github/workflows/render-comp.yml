@@ -20,16 +20,16 @@ jobs:
       max-parallel: 20
       matrix:
         video:
-          - comp091-topic
-          - comp092-topic
-          - comp093-topic
-          - comp094-topic
-          - comp095-topic
-          - comp096-topic
-          - comp097-topic
-          - comp098-topic
-          - comp099-topic
-          - comp100-topic
+          - comp101-topic
+          - comp102-topic
+          - comp103-topic
+          - comp104-topic
+          - comp105-topic
+          - comp106-topic
+          - comp107-topic
+          - comp108-topic
+          - comp109-topic
+          - comp110-topic
     steps:
       - uses: actions/checkout@v4
         with:
