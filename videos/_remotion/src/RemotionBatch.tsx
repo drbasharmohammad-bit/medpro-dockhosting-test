@@ -215,7 +215,7 @@ export const RemotionBatch: React.FC<Props> = (props) => {
       <div style={{position: "absolute", top: 52, left: 0, right: 0, display: "flex",
         justifyContent: "center", alignItems: "center", gap: 20}}>
         <Img src={staticFile("logo.png")} style={{width: 76, height: 76, borderRadius: 18}} />
-        <div style={{fontSize: paraWords.length > 12 ? 43 : 52, fontWeight: 700, color: MAROON}}>Med Pro</div>
+        <div style={{fontSize: 52, fontWeight: 700, color: MAROON}}>Med Pro</div>
       </div>
       <div style={{position: "absolute", top: 185, left: 80, right: 80, bottom: 560,
         display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center"}}>
