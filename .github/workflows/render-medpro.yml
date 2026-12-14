@@ -17,39 +17,67 @@ jobs:
     timeout-minutes: 40
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: 10
       matrix:
         video:
-          - g621-market-clove
-          - g622-pharmacy-epsom-salt
-          - g623-arena-skydiving
-          - g624-myth-coffee-growth
-          - g625-kitchen-stuffed-zucchini
-          - g626-body-motion-sickness
-          - g627-court-ice-on-burn
-          - g628-era-scurvy-sailors
-          - g629-organ-diaphragm-lung
-          - g630-redbutton-laundry-pod
+          - g651-redbutton-stroke
+          - g652-pharmacy-metformin
+          - g653-myth-tonsil-antibiotic
+          - g654-body-peptic-ulcer
+          - g655-kitchen-vitamin-d
+          - g656-court-gallstones
+          - g657-arena-knee-arthritis
+          - g658-redbutton-meningitis
+          - g659-pharmacy-statin
+          - g660-myth-gluten
+          - g661-body-thyroid
+          - g662-kitchen-salt-pressure
+          - g663-court-prostate
+          - g664-arena-shoulder
+          - g665-redbutton-sepsis
+          - g666-pharmacy-ppi
+          - g667-myth-brain-cells
+          - g668-body-anemia-b12
+          - g669-kitchen-fiber
+          - g670-era-antibiotics-history
     steps:
       - uses: actions/checkout@v4
         with:
           ref: render-medpro
-      - uses: actions/setup-node@v4
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-python@v5
         with:
-          node-version: 22
-      - name: Install ffmpeg
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - name: Render with Remotion (caption/remotion-original)
-        working-directory: videos/_kinetic63
+          python-version: "3.12"
+      - name: Install ffmpeg and prep deps
         run: |
-          npm install --no-audit --no-fund
-          npx remotion render src/index.ts KineticBatch out.mp4 --props="props/${{ matrix.video }}.json" --crf=17
-      - name: Verify and compress
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q edge-tts numpy
+      - name: Prep voiceover and timings
+        working-directory: videos/_prompt58
         run: |
-          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name -of default=noprint_wrappers=1 "videos/_kinetic63/out.mp4"
-          mkdir -p renders
-          ffmpeg -y -loglevel error -i "videos/_kinetic63/out.mp4" -vf scale=1080:1920:flags=lanczos -r 30 -c:v libx264 -profile:v high -level 4.2 -preset medium -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "renders/${{ matrix.video }}.mp4"
-          ls -la "renders/${{ matrix.video }}.mp4"
+          python3 pipeline/prep.py "projects/${{ matrix.video }}"
+          python3 pipeline/analyze_audio.py "projects/${{ matrix.video }}"
+      - name: Render prompt-to-motion pipeline
+        working-directory: videos/_prompt58
+        env:
+          STEP: "14"
+          FPS: "30"
+          SCALE: "1"
+          CRF: "17"
+        run: |
+          export CHROME_PATH="$(which google-chrome || which chromium || which chromium-browser)"
+          echo "chrome $CHROME_PATH"; "$CHROME_PATH" --version || true
+          (cd app && bun install --no-summary)
+          bash pipeline/render.sh "projects/${{ matrix.video }}" || { cat "projects/${{ matrix.video }}/out/chunks/log_0.txt" || true; exit 1; }
+      - name: Mux voice and verify
+        working-directory: videos/_prompt58
+        run: |
+          P="projects/${{ matrix.video }}"
+          (cd "$P/out/chunks" && ls c*.mp4 | sed "s/^/file '/;s/$/'/" > list.txt)
+          ffmpeg -v error -y -f concat -safe 0 -i "$P/out/chunks/list.txt" -c copy "$P/out/picture.mp4"
+          mkdir -p ../../renders
+          ffmpeg -y -loglevel error -i "$P/out/picture.mp4" -i "$P/audio/voiceover.mp3" -map 0:v -map 1:a -vf scale=1080:1920:flags=lanczos -r 30 -c:v libx264 -profile:v high -level 4.2 -preset medium -crf 21 -maxrate 5M -bufsize 10M -pix_fmt yuv420p -c:a aac -b:a 160k -shortest -movflags +faststart "../../renders/${{ matrix.video }}.mp4"
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name -of default=noprint_wrappers=1 "../../renders/${{ matrix.video }}.mp4"
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.video }}
