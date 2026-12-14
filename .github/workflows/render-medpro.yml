@@ -5,7 +5,7 @@ on:
       video:
         description: "ignored label; matrix below defines the batch"
         required: false
-        default: "batch63"
+        default: "batch64"
   push:
     branches: [render-medpro]
     paths: [".render-trigger"]
@@ -20,44 +20,24 @@ jobs:
       max-parallel: 10
       matrix:
         video:
-          - g621-redbutton-chest-pain
-          - g622-court-appendix
-          - g623-pharmacy-hypoglycemia
-          - g624-myth-asthma-inhaler
-          - g625-body-kidney-stone
-          - g626-kitchen-iron-tea
-          - g627-redbutton-headache
-          - g628-myth-flu-vaccine
-          - g629-pharmacy-sunscreen
-          - g630-arena-back-pain
-          - g631-redbutton-pregnancy-danger
-          - g632-kitchen-pregnancy-iron
-          - g633-myth-hernia-belt
-          - g634-arena-ankle-sprain
-          - g635-pharmacy-red-eye
-          - g636-myth-ear-wax
-          - g637-court-undescended-testis
-          - g638-body-urine-retention
-          - g639-redbutton-baby-fever
-          - g640-era-depression
+          - g641-market-pomegranate
+          - g642-pharmacy-eye-drops
+          - g643-arena-climbing
+          - g644-myth-eight-glasses
+          - g645-kitchen-eggs
+          - g646-body-goosebumps
+          - g647-court-nap
+          - g648-era-ambulance
+          - g649-organ-diaphragm
+          - g650-redbutton-electric-shock
     steps:
       - uses: actions/checkout@v4
         with:
           ref: render-medpro
       - uses: oven-sh/setup-bun@v2
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Install ffmpeg and prep deps
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q edge-tts numpy
-      - name: Prep voiceover and timings
-        working-directory: videos/_prompt58
-        run: |
-          python3 pipeline/prep.py "projects/${{ matrix.video }}"
-          python3 pipeline/analyze_audio.py "projects/${{ matrix.video }}"
-      - name: Render prompt-to-motion pipeline
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Render prompt-to-motion original pipeline
         working-directory: videos/_prompt58
         env:
           STEP: "14"
@@ -69,14 +49,14 @@ jobs:
           echo "chrome $CHROME_PATH"; "$CHROME_PATH" --version || true
           (cd app && bun install --no-summary)
           bash pipeline/render.sh "projects/${{ matrix.video }}" || { cat "projects/${{ matrix.video }}/out/chunks/log_0.txt" || true; exit 1; }
-      - name: Mux voice and verify
+      - name: Mux voice CRF17 and verify
         working-directory: videos/_prompt58
         run: |
           P="projects/${{ matrix.video }}"
           (cd "$P/out/chunks" && ls c*.mp4 | sed "s/^/file '/;s/$/'/" > list.txt)
           ffmpeg -v error -y -f concat -safe 0 -i "$P/out/chunks/list.txt" -c copy "$P/out/picture.mp4"
           mkdir -p ../../renders
-          ffmpeg -y -loglevel error -i "$P/out/picture.mp4" -i "$P/audio/voiceover.mp3" -map 0:v -map 1:a -vf scale=1080:1920:flags=lanczos -r 30 -c:v libx264 -profile:v high -level 4.2 -preset medium -crf 21 -maxrate 5M -bufsize 10M -pix_fmt yuv420p -c:a aac -b:a 160k -shortest -movflags +faststart "../../renders/${{ matrix.video }}.mp4"
+          ffmpeg -y -loglevel error -i "$P/out/picture.mp4" -i "$P/audio/voiceover.mp3" -map 0:v -map 1:a -vf scale=1080:1920:flags=lanczos -r 30 -c:v libx264 -profile:v high -level 4.2 -preset medium -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart "../../renders/${{ matrix.video }}.mp4"
           ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name -of default=noprint_wrappers=1 "../../renders/${{ matrix.video }}.mp4"
       - uses: actions/upload-artifact@v4
         with:
