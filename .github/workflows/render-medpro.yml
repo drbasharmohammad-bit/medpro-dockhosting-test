@@ -20,16 +20,16 @@ jobs:
       max-parallel: 20
       matrix:
         video:
-          - g431-market-sunflower
-          - g432-pharmacy-dopamine
-          - g433-arena-neuron
-          - g434-myth-testosterone
-          - g435-kitchen-glp1
-          - g436-body-crispr
-          - g437-court-sugar-reward
-          - g438-era-stimulants
-          - g439-organ-d1-d2
-          - g440-redbutton-crispr
+          - g441-market-turnip
+          - g442-pharmacy-dose-dial
+          - g443-arena-ripple
+          - g444-myth-thermostat
+          - g445-kitchen-falafel
+          - g446-body-arcade
+          - g447-court-sunbathing
+          - g448-era-heart-engine
+          - g449-organ-pressure
+          - g450-redbutton-push
     steps:
       - uses: actions/checkout@v4
         with:
