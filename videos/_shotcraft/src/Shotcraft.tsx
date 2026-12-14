@@ -4,10 +4,10 @@ import {
   interpolate, spring, staticFile, useCurrentFrame,
 } from 'remotion';
 
-// video-shotcraft original grammar (from s2-shotcraft), data-driven for batch35:
+// video-shotcraft original grammar (from s2-shotcraft), data-driven for batch47:
 // spotlight-hero-card (hook) · deck-deal-flyin (cards) · gauge-readout ·
 // logo-shrink-wordmark-lockup (outro). Burgundy + gold theatre, Thmanyah,
-// word captions, scene dots at bottom (wave3), SFX only, no music.
+// word captions, scene dots at bottom (wave7), SFX only, no music.
 export type Props = {
   slug: string; title: string; series: string; coverQ: string; coverW: string;
   color: string; chips: string[][]; cards: string[][]; duration: number;
@@ -257,7 +257,7 @@ export const ShotcraftBatch: React.FC<Props> = (props) => {
                 <span key={i} style={{display: 'inline-block', margin: '0 9px', fontFamily: 'ThmanyahSans',
                   fontWeight: 700, fontSize: 56, lineHeight: 1.32,
                   color: active ? CHAMP : spoken ? CREAM : 'rgba(255,246,229,0.45)',
-                  textShadow: active ? '0 0 32px rgba(232,199,102,0.85)' : 'none',
+                  textShadow: active ? '0 0 32px rgba(232,199,102,0.85)' : 'none', paddingBottom: 6, backgroundImage: active ? 'linear-gradient(90deg, #E8C766, #E8C766)' : 'none', backgroundRepeat: 'no-repeat', backgroundPosition: 'right bottom', backgroundSize: active ? `${Math.min(100, Math.max(0, (t - props.words[i].start) / Math.max(0.1, props.words[i].end - props.words[i].start) * 100))}% 6px` : '0% 6px',
                   transform: `scale(${interpolate(Math.min(1, Math.max(0, p)), [0, 1], [0.6, active ? 1.13 : 1])})`}}>
                   {props.words[i].w}
                 </span>
@@ -266,7 +266,7 @@ export const ShotcraftBatch: React.FC<Props> = (props) => {
           </div>
         </div>
       )}
-      {/* scene dots at bottom + progress (wave3) */}
+      {/* scene dots at bottom + progress (wave7) */}
       <div style={{position: 'absolute', bottom: 58, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 16, zIndex: 11}}>
         {P.map((_, i) => (
           <div key={i} style={{width: i === para ? 20 : 13, height: i === para ? 20 : 13, borderRadius: '50%',
