@@ -20,9 +20,16 @@ jobs:
       max-parallel: 20
       matrix:
         video:
-          - g314-myth-detox-tea
-          - g324-myth-spot-reduction
-          - g334-myth-alkaline-water
+          - g371-market-quince
+          - g372-pharmacy-dressing
+          - g373-arena-tugofwar
+          - g374-myth-hair-after-death
+          - g375-kitchen-freekeh
+          - g376-body-dreaming
+          - g377-court-holding-urine
+          - g378-era-dialysis
+          - g379-organ-eardrum-ossicles
+          - g380-redbutton-hypoglycemia
     steps:
       - uses: actions/checkout@v4
         with:
