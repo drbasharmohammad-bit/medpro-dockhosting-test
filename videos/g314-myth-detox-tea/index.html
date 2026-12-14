@@ -407,7 +407,7 @@ const COVER_LINES=["ينظّف الكبد؟!", ["كذبة طبية", "#065f45"]]
 const chars=makeChars({"pal": "future", "name": "محققة الأساطير"},{"pal": "kid", "name": "زقزوق الديتوكسي"},[0, 1, 3, 5, 7, 9, 11],[6, 8],12);
 const S=[
 {bg:'paper',chars:[],back:(t,local)=>{coverPoster(t,local,COVER_LINES,COVER_ACCENT,COVER_SUB);circ(540,1080,115,'#065f45');txt('؟',540,1092,110,'#fff');}},
-{bg:"body",chars:chars(1),back:mythShatter(0,'أسطورة اليوم')},
+{bg:"body",chars:chars(1),back:mythShatter('أسطورة اليوم','كذبة تنفضح',1)},
 {bg:"body",chars:chars(2),back:(t,local)=>{panel(540,660,920,560,"#065f45");txt('النقاط الحاسمة',540,430,54,"#065f45");},chips:["كبد وكلى", "تنظيف يومي"],chipMode:"center",chipAccent:"#065f45"},
 {bg:"body",chars:chars(3),card:["ادعاء زقزوق", "سموم خرجت كلها؟", "#065f45"],cardY:640},
 {bg:"body",chars:chars(4),back:(t,local)=>{panel(540,660,920,560,"#065f45");txt('النقاط الحاسمة',540,430,54,"#065f45");},chips:["نقص وزن سريع", "ماء وملينات"],chipMode:"center",chipAccent:"#065f45"},
@@ -417,7 +417,7 @@ const S=[
 {bg:"body",chars:chars(8),back:(t,local)=>{panel(540,660,920,560,"#065f45");txt('النقاط الحاسمة',540,430,54,"#065f45");},chips:["إسهال ومغص", "إشارة توقف"],chipMode:"center",chipAccent:"#065f45"},
 {bg:"body",chars:chars(9),card:["جفاف ونقص أملاح", "خطر حقيقي", "#065f45"],cardY:640},
 {bg:"body",chars:chars(10),back:(t,local)=>{panel(540,660,920,560,"#065f45");txt('النقاط الحاسمة',540,430,54,"#065f45");},chips:["كبد وكلى", "تنظيف يومي"],chipMode:"center",chipAccent:"#065f45"},
-{bg:"body",chars:chars(11),back:mythShatter(0,'أسطورة اليوم')},
+{bg:"body",chars:chars(11),back:mythShatter('أسطورة اليوم','كذبة تنفضح',1)},
 {bg:"body",chars:chars(12),pieces:[["اشتركوا بالقناة!", 540, 600, "#c2185b"], ["تابع قناة ميد برو", 540, 760, "#0b6e4f"]],confetti:true}
 ];
 window.CONFIG={title:"كذبة طبية",scenes:S};
