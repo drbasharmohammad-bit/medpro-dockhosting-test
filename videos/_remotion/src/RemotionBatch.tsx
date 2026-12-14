@@ -137,7 +137,7 @@ export const RemotionBatch: React.FC<Props> = (props) => {
       </div>
       <Rise delay={from + 1.8} style={{marginTop: 60, width: "100%"}}>
         <div dir="rtl" style={{background: "#fff", border: "3px solid #eadfc8", borderRadius: 36,
-          padding: "36px 44px", fontSize: paraWords.length > 12 ? 43 : 52, fontWeight: 700, color: INK, textAlign: "center", lineHeight: 1.5}}>
+          padding: "36px 44px", fontSize: 52, fontWeight: 700, color: INK, textAlign: "center", lineHeight: 1.5}}>
           {si === 1 ? props.cards[0][1] : props.cards[3][1]} <span style={{color: GOLD}}>✓</span>
         </div>
       </Rise>
