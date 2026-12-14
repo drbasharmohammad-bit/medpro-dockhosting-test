@@ -5,7 +5,7 @@ on:
       video:
         description: "ignored label; matrix below defines the batch"
         required: false
-        default: "batch47-shotcraft"
+        default: "batch"
   push:
     branches: [render-medpro]
     paths: [".render-trigger"]
@@ -14,22 +14,32 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       max-parallel: 20
       matrix:
         video:
-          - g461-market-peas
-          - g462-pharmacy-sanitizer
-          - g463-arena-relay
-          - g464-myth-blue-blood
-          - g465-kitchen-kibbeh
-          - g466-body-sneeze-eating
-          - g467-court-neck-crack
-          - g468-era-ultrasound
-          - g469-organ-retina-optic
-          - g470-redbutton-magnet
+          - g471-market-cherry
+          - g472-pharmacy-nicotine-patch
+          - g473-arena-race-walking
+          - g474-myth-mpemba
+          - g475-kitchen-pickles
+          - g476-body-spinning-dizzy
+          - g477-court-lip-biting
+          - g478-era-handwashing
+          - g479-organ-atrium-ventricle
+          - g480-redbutton-tick
+          - g481-market-asparagus
+          - g482-pharmacy-earplugs
+          - g483-arena-balance
+          - g484-myth-tv-eyes
+          - g485-kitchen-green-tea
+          - g486-body-swimmer-ear
+          - g487-court-teeth-grinding
+          - g488-era-hearing-aid
+          - g489-organ-alveoli-capillary
+          - g490-redbutton-chemical-eye
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,16 +49,21 @@ jobs:
           node-version: 22
       - name: Install ffmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - name: Render with Remotion (video-shotcraft)
-        working-directory: videos/_shotcraft
+      - name: Shared font
         run: |
-          npm install --no-audit --no-fund
-          npx remotion render src/index.ts ShotcraftBatch out.mp4 --props="props/${{ matrix.video }}.json" --crf=17
+          mkdir -p "videos/${{ matrix.video }}/assets"
+          cp videos/_shared/thmanyah-bold.otf "videos/${{ matrix.video }}/assets/thmanyah-bold.otf"
+      - name: Render with HyperFrames
+        working-directory: videos/${{ matrix.video }}
+        env:
+          HYPERFRAMES_NO_TELEMETRY: "1"
+          DO_NOT_TRACK: "1"
+        run: npx --yes hyperframes render -o out.mp4
       - name: Verify and compress
         run: |
-          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name -of default=noprint_wrappers=1 "videos/_shotcraft/out.mp4"
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name -of default=noprint_wrappers=1 "videos/${{ matrix.video }}/out.mp4"
           mkdir -p renders
-          ffmpeg -y -loglevel error -i "videos/_shotcraft/out.mp4" -vf scale=1080:1920:flags=lanczos -r 30 -c:v libx264 -profile:v high -level 4.2 -preset medium -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "renders/${{ matrix.video }}.mp4"
+          ffmpeg -y -loglevel error -i "videos/${{ matrix.video }}/out.mp4" -vf scale=1080:1920:flags=lanczos -r 30 -c:v libx264 -profile:v high -level 4.2 -preset medium -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "renders/${{ matrix.video }}.mp4"
           ls -la "renders/${{ matrix.video }}.mp4"
       - uses: actions/upload-artifact@v4
         with:
