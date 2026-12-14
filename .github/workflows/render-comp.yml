@@ -20,16 +20,16 @@ jobs:
       max-parallel: 20
       matrix:
         video:
-          - comp011-case
-          - comp012-case
-          - comp013-case
-          - comp014-case
-          - comp015-case
-          - comp016-case
-          - comp017-case
-          - comp018-case
-          - comp019-case
-          - comp020-case
+          - comp021-case
+          - comp022-case
+          - comp023-case
+          - comp024-case
+          - comp025-case
+          - comp026-case
+          - comp027-case
+          - comp028-case
+          - comp029-case
+          - comp030-case
     steps:
       - uses: actions/checkout@v4
         with:
