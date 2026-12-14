@@ -30,16 +30,6 @@ jobs:
           - g478-era-handwashing
           - g479-organ-atrium-ventricle
           - g480-redbutton-tick
-          - g481-market-asparagus
-          - g482-pharmacy-earplugs
-          - g483-arena-balance
-          - g484-myth-tv-eyes
-          - g485-kitchen-green-tea
-          - g486-body-swimmer-ear
-          - g487-court-teeth-grinding
-          - g488-era-hearing-aid
-          - g489-organ-alveoli-capillary
-          - g490-redbutton-chemical-eye
     steps:
       - uses: actions/checkout@v4
         with:
