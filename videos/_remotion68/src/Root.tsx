@@ -9,7 +9,7 @@ export const Root: React.FC = () => (
       characters:['',''],duration:60,
       paras:Array.from({length:13},(_,i)=>[i*4,i*4+3]),
       paraOf:[0],words:[{w:'ميد',start:0,end:1}],voice:'voices/x.mp3'} as Props}
-    calculateMetadata={{props}) => ({
+    calculateMetadata={({props}) => ({
       durationInFrames: Math.ceil((props as Props).duration * 30),
     })} />
 );
