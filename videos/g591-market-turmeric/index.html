@@ -1,0 +1,90 @@
+<!doctype html><html lang="ar" dir="ltr"><head><meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:Thmanyah;font-weight:400 900;src:url(assets/thmanyah-bold.otf)}
+html,body{margin:0;background:#111}
+#stage{position:relative;width:720px;height:1280px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#1d1d1b 0%,#141413 55%,#0b0b0b 100%);transform-origin:0 0}
+svg{position:absolute;inset:0;filter:brightness(1.75) saturate(1.35) drop-shadow(0 0 18px rgba(245,217,10,.45))}
+#cap{position:absolute;left:55px;right:55px;top:955px;direction:rtl;text-align:center;font-family:Thmanyah;font-weight:700;font-size:40px;line-height:1.55;color:#9a9a92}
+#cap span{display:inline-block;margin:0 6px}#cap .on{color:#f2f0ea}
+#cap .key.on{color:#f5d90a;text-shadow:0 0 14px rgba(245,217,10,.55)}
+#dots{position:absolute;bottom:26px;left:0;right:0;display:flex;justify-content:center;gap:9px}
+#dots i{width:7px;height:7px;border-radius:50%;background:#3a3a37}#dots i.on{background:#e9e6dc;box-shadow:0 0 6px #fff8}
+#prog{position:absolute;bottom:0;left:0;height:9px;background:#f5d90a;width:0}
+#hud{position:absolute;top:64px;left:0;right:0;text-align:center;font-family:ui-monospace,Menlo,monospace;font-weight:600;letter-spacing:3px;font-size:21px;color:#7fd6cc;text-shadow:0 0 10px rgba(79,183,173,.6)}
+#title{position:absolute;top:104px;left:40px;right:40px;text-align:center;direction:rtl;font-family:Thmanyah;font-weight:800;font-size:44px;line-height:1.35;color:#f2f0ea}
+#q{position:absolute;top:150px;left:0;right:0;text-align:center;font-family:Thmanyah;font-weight:800;font-size:140px;color:#f5d90a;text-shadow:0 0 30px rgba(245,217,10,.7);opacity:0}
+#logo{direction:rtl;position:absolute;top:400px;left:0;right:0;text-align:center;opacity:0}
+#logo b{display:inline-block;font-family:Thmanyah;font-weight:800;font-size:92px;color:#f5d90a;text-shadow:0 0 26px rgba(245,217,10,.65)}
+#logo small{display:block;font-family:Thmanyah;font-weight:700;font-size:34px;color:#7fd6cc;margin-top:10px}
+
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0b0b}
+#root{position:relative;width:1080px;height:1920px}
+#stage{position:absolute;left:0;top:0;transform:scale(1.5)}</style></head>
+<body><div id="root" data-composition-id="main" data-start="0" data-duration="54.84" data-fps="30" data-width="1080" data-height="1920">
+<div id="stage">
+<svg viewBox="0 0 720 1280" width="720" height="1280"><defs>
+<pattern id="ht" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#f5d90a"/></pattern>
+<pattern id="htp" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#ff5c7a"/></pattern>
+<pattern id="htt" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1" fill="#4fb7ad"/></pattern>
+<pattern id="dotgrid" width="2.6" height="2.6" patternUnits="userSpaceOnUse"><circle cx="1.3" cy="1.3" r="1.15" fill="#fff"/></pattern>
+<mask id="dotMask" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="1280"><rect width="720" height="1280" fill="url(#dotgrid)"/></mask>
+<linearGradient id="bot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0d0c" stop-opacity="0"/><stop offset=".35" stop-color="#0d0d0c" stop-opacity=".92"/><stop offset="1" stop-color="#0d0d0c" stop-opacity=".97"/></linearGradient>
+</defs>
+<g mask="url(#dotMask)"><g id="artRoot"><g id="cam"><circle class="d" cx="360" cy="540" r="190" fill="url(#htt)" stroke="#4fb7ad" stroke-width="3"/>
+<path class="d" d="M360,350 C360,290 400,255 455,245" fill="none" stroke="#7fd6cc" stroke-width="4"/>
+<path class="d" d="M455,245 C500,285 470,335 415,330 C395,295 415,255 455,245 Z" fill="url(#ht)" stroke="#f5d90a" stroke-width="2.5"/>
+<path class="d" d="M255,470 C300,430 420,430 465,470" fill="none" stroke="#f5d90a" stroke-width="3"/><g id="parts"></g></g></g></g>
+<rect x="0" y="850" width="720" height="430" fill="url(#bot)"/></svg>
+<div id="hud"></div><div id="title">بهار أم دواء؟! كركم ذهبي</div><div id="q">؟</div>
+<div id="logo"><b>Med Pro</b><small>اشتركوا بالقناة — تابع قناة ميد برو</small></div>
+<div id="cap"></div><div id="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="prog"></div></div>
+<script>
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),prog=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const mk=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);(parent||document.querySelector('svg')).appendChild(e);return e};
+const CAPS=[{"a": 0.35, "w": [{"t": "مسحوق", "s": 0.35, "k": 0}, {"t": "كركم", "s": 0.77, "k": 0}, {"t": "ذهبي", "s": 1.12, "k": 0}, {"t": "يلمع", "s": 1.47, "k": 0}, {"t": "في", "s": 1.82, "k": 0}, {"t": "كيس", "s": 2.03, "k": 0}, {"t": "بهارات", "s": 2.31, "k": 1}, {"t": "بسوق", "s": 2.8, "k": 0}, {"t": "الخضرة", "s": 3.15, "k": 0}]}, {"a": 4.26, "w": [{"t": "أنا", "s": 4.26, "k": 0}, {"t": "كركمة", "s": 4.56, "k": 0}, {"t": "السوق", "s": 5.01, "k": 0}, {"t": "ولوني", "s": 5.53, "k": 0}, {"t": "الذهبي", "s": 5.97, "k": 0}, {"t": "من", "s": 6.49, "k": 0}, {"t": "الكركمين", "s": 6.72, "k": 1}, {"t": "المضاد", "s": 7.39, "k": 0}, {"t": "للأكسدة", "s": 7.91, "k": 0}]}, {"a": 9.06, "w": [{"t": "أنا", "s": 9.06, "k": 0}, {"t": "زقزوق", "s": 9.35, "k": 0}, {"t": "ملعقة", "s": 9.86, "k": 0}, {"t": "كركم", "s": 10.29, "k": 0}, {"t": "يومياً", "s": 10.66, "k": 1}, {"t": "تشفي", "s": 11.17, "k": 0}, {"t": "مفاصلي", "s": 11.53, "k": 0}, {"t": "تماماً", "s": 12.04, "k": 0}]}, {"a": 13.11, "w": [{"t": "أدلة", "s": 13.11, "k": 0}, {"t": "واعدة", "s": 13.53, "k": 0}, {"t": "لكنها", "s": 14.04, "k": 0}, {"t": "ليست", "s": 14.55, "k": 0}, {"t": "علاجاً", "s": 14.98, "k": 1}, {"t": "مؤكداً", "s": 15.58, "k": 0}, {"t": "أنا", "s": 16.26, "k": 0}, {"t": "بهار", "s": 16.6, "k": 0}, {"t": "غذائي", "s": 17.02, "k": 0}]}, {"a": 18.1, "w": [{"t": "أخلطك", "s": 18.1, "k": 0}, {"t": "بفلفل", "s": 18.63, "k": 0}, {"t": "أسود", "s": 19.17, "k": 0}, {"t": "ودهن", "s": 19.61, "k": 0}, {"t": "لامتصاص", "s": 20.05, "k": 1}, {"t": "أفضل", "s": 20.76, "k": 0}]}, {"a": 21.78, "w": [{"t": "البايبيرين", "s": 21.78, "k": 1}, {"t": "والدهن", "s": 22.54, "k": 0}, {"t": "يرفعان", "s": 23.03, "k": 0}, {"t": "امتصاص", "s": 23.52, "k": 0}, {"t": "الكركمين", "s": 24.01, "k": 0}, {"t": "فعلاً", "s": 24.64, "k": 0}]}, {"a": 25.61, "w": [{"t": "وإذا", "s": 25.61, "k": 0}, {"t": "آخذ", "s": 25.95, "k": 0}, {"t": "مميع", "s": 26.23, "k": 0}, {"t": "دم", "s": 26.58, "k": 0}, {"t": "أنتبه", "s": 26.85, "k": 1}]}, {"a": 27.82, "w": [{"t": "جرعات", "s": 27.82, "k": 0}, {"t": "مكملات", "s": 28.29, "k": 1}, {"t": "كبيرة", "s": 28.85, "k": 0}, {"t": "قد", "s": 29.32, "k": 0}, {"t": "تتفاعل", "s": 29.56, "k": 0}, {"t": "اسأل", "s": 30.19, "k": 0}, {"t": "طبيبك", "s": 30.59, "k": 0}, {"t": "أولاً", "s": 31.07, "k": 0}]}, {"a": 32.1, "w": [{"t": "أصبغ", "s": 32.1, "k": 0}, {"t": "يديّ", "s": 32.53, "k": 0}, {"t": "وأسناني", "s": 32.96, "k": 1}, {"t": "بلونك", "s": 33.64, "k": 0}, {"t": "الذهبي", "s": 34.16, "k": 0}]}, {"a": 35.32, "w": [{"t": "اغسل", "s": 35.32, "k": 0}, {"t": "يديك", "s": 35.7, "k": 0}, {"t": "وفرش", "s": 36.07, "k": 0}, {"t": "أسنانك", "s": 36.44, "k": 0}, {"t": "والصبغة", "s": 37.03, "k": 0}, {"t": "تزول", "s": 37.62, "k": 0}, {"t": "تدريجياً", "s": 37.99, "k": 1}]}, {"a": 39.21, "w": [{"t": "ذهب", "s": 39.21, "k": 0}, {"t": "في", "s": 39.5, "k": 0}, {"t": "الصحن", "s": 39.72, "k": 0}, {"t": "باعتدال", "s": 40.16, "k": 1}, {"t": "لا", "s": 40.82, "k": 0}, {"t": "دواء", "s": 41.04, "k": 0}, {"t": "سحري", "s": 41.41, "k": 0}]}, {"a": 42.33, "w": [{"t": "بيع", "s": 42.33, "k": 0}, {"t": "اليوم", "s": 42.64, "k": 0}, {"t": "كركم", "s": 43.19, "k": 0}, {"t": "ذهبي", "s": 43.58, "k": 0}, {"t": "نكهة", "s": 44.05, "k": 0}, {"t": "وفائدة", "s": 44.45, "k": 1}, {"t": "معتدلة", "s": 44.99, "k": 0}]}, {"a": 46.1, "w": [{"t": "اشتركوا", "s": 46.1, "k": 1}, {"t": "بالقناة", "s": 46.61, "k": 0}, {"t": "لا", "s": 47.18, "k": 0}, {"t": "تنسوا", "s": 47.38, "k": 0}, {"t": "تشتركوا", "s": 47.76, "k": 0}, {"t": "بالقناة", "s": 48.27, "k": 0}, {"t": "وتابع", "s": 48.84, "k": 0}, {"t": "قناة", "s": 49.22, "k": 0}, {"t": "ميد", "s": 49.54, "k": 0}, {"t": "برو", "s": 49.8, "k": 0}, {"t": "حالات", "s": 50.12, "k": 0}, {"t": "أغرب", "s": 50.5, "k": 0}, {"t": "داخل", "s": 50.82, "k": 0}, {"t": "تطبيق", "s": 51.14, "k": 0}, {"t": "ميد", "s": 51.52, "k": 0}, {"t": "برو", "s": 51.77, "k": 0}, {"t": "التطبيق", "s": 52.09, "k": 0}, {"t": "موجود", "s": 52.6, "k": 0}, {"t": "في", "s": 52.98, "k": 0}, {"t": "البايو", "s": 53.18, "k": 0}]}],LABELS=["MARKET", "MARKET \u00b7 1", "MARKET \u00b7 2", "MARKET \u00b7 3", "MARKET \u00b7 4", "MARKET \u00b7 5", "MARKET \u00b7 6", "MARKET \u00b7 7", "MARKET \u00b7 8", "MARKET \u00b7 9", "MARKET \u00b7 10", "MARKET \u00b7 11", "MED PRO"],DUR=54.84;
+const S=CAPS.map(c=>c.a);
+
+function art(t,si,p){const sc=1+.035*Math.sin(t*3.4)+.05*p;
+ const root=$('artRoot');root.setAttribute('transform',`translate(360,540) scale(${sc}) translate(-360,-540)`);
+ const ecg=$('ecg');if(ecg)ecg.style.strokeDashoffset=(-t*120)%700;
+ const btn=$('btn');if(btn)btn.setAttribute('r',128+10*Math.sin(t*5));
+ const hh=$('handH');if(hh)hh.setAttribute('transform',`rotate(${t*24} 360 520)`);
+ const hm=$('handM');if(hm)hm.setAttribute('transform',`rotate(${t*120} 360 520)`);
+ const cap=$('capsule');if(cap)cap.setAttribute('transform',`rotate(${Math.sin(t*2)*7} 360 520)`);
+ ['steam1','steam2'].forEach((id,i)=>{const e=$(id);if(e)e.setAttribute('opacity',.45+.45*Math.sin(t*3+i*2))});
+}
+
+for(let i=0;i<40;i++)mk('circle',{r:2.4,fill:'#f5d90a',class:'pt'},$('parts'));
+const dps=[...document.querySelectorAll('.d')].map(p=>{try{const L=p.getTotalLength();p.style.strokeDasharray=L+' '+L;return[p,L]}catch(e){return[p,0]}});
+let cur=-1;
+window.render=function(t){
+ const si=Math.max(0,CAPS.findIndex((c,i)=>t<(CAPS[i+1]?CAPS[i+1].a:DUR)));
+ const dp=prog(t,.2,S[1]||4);
+ dps.forEach(([p,L])=>{if(L&&p.id!=='ecg')p.style.strokeDashoffset=L*(1-dp)});
+ const zoom=1+.03*prog(t,0,DUR)+.16*ease(prog(t,S[9]||S[4],(S[9]||S[4])+1.2))-.16*ease(prog(t,S[12],S[12]+1));
+ $('cam').setAttribute('transform',`translate(360,540) scale(${zoom}) translate(-360,-540)`);
+ art(t,si,prog(t,S[si],(CAPS[si+1]?CAPS[si+1].a:DUR)));
+ document.querySelectorAll('.pt').forEach((c,i)=>{const a=t*.5+i*2.4;c.setAttribute('cx',360+Math.cos(a)*(215+40*Math.sin(i)));c.setAttribute('cy',535+Math.sin(a*1.3)*295);c.setAttribute('opacity',.25+.5*Math.abs(Math.sin(t+i)))});
+ $('hud').textContent=LABELS[si].slice(0,Math.floor(prog(t,S[si],S[si]+.7)*LABELS[si].length))+(prog(t,S[si],S[si]+.7)<1?'▌':'');
+ $('title').style.opacity=si===0?1:Math.max(0,1-prog(t,S[1],S[1]+.6));
+ $('q').style.opacity=(si===3||si===7)?prog(t,S[si]+.4,S[si]+.9)*(1-prog(t,(CAPS[si+1]?CAPS[si+1].a:DUR)-.4,CAPS[si+1]?CAPS[si+1].a:DUR)):0;
+ $('logo').style.opacity=si===12?prog(t,S[12]+.2,S[12]+1):0;
+ $('cam').style.opacity=si===12?1-.78*prog(t,S[12],S[12]+1):1;
+ document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('on',i===si));
+ $('prog').style.width=(Math.min(1,t/DUR)*720)+'px';
+ const cap=$('cap');
+ if(si!==cur){cur=si;cap.innerHTML=CAPS[si].w.map(w=>`<span class="${w.k?'key':''}">${w.t}</span>`).join(' ')}
+ [...cap.children].forEach((s,j)=>s.classList.toggle('on',t>=CAPS[si].w[j].s));
+};
+window.renderFrame=window.render;render(0);
+</script>
+<audio class="clip" data-start="0" data-duration="54.84" data-track-index="5" src="voice.mp3"></audio>
+</div>
+<script>
+const proxy={t:0};const tl=gsap.timeline({paused:true});
+tl.to(proxy,{t:54.84,duration:54.84,ease:"none",onUpdate:()=>window.render(proxy.t)},0);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
+</script></body></html>
