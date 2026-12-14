@@ -20,26 +20,18 @@ jobs:
       max-parallel: 20
       matrix:
         video:
-          - g281-market-kiwi
-          - g282-pharmacy-antacid
-          - g283-arena-skating
-          - g284-myth-taste-map
-          - g285-kitchen-fava-g6pd
-          - g286-body-lemon-saliva
-          - g287-court-night-fan
-          - g288-era-ecg
-          - g289-organ-esophagus-trachea
-          - g290-redbutton-stuck-ring
-          - g291-market-mango
-          - g292-pharmacy-cough-syrup
-          - g293-arena-surf-paddle
-          - g294-myth-vaccine-flu
-          - g295-kitchen-gluten-celiac
-          - g296-body-earwax
-          - g297-court-wet-hair
-          - g298-era-stethoscope
-          - g299-organ-artery-vein
-          - g300-redbutton-splinter
+          - g301-market-fig
+          - g302-pharmacy-calcium
+          - g303-arena-squash
+          - g304-myth-nails-breathe
+          - g305-kitchen-protein
+          - g306-body-sun-sneeze
+          - g307-court-socks-sleep
+          - g308-era-thermometer
+          - g309-organ-sweat-sebaceous
+          - g310-redbutton-coin
+          - d12r-hakawati-talk-die
+          - s11-shorts-motion
     steps:
       - uses: actions/checkout@v4
         with:
