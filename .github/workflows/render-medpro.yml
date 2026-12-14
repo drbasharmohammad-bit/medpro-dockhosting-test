@@ -48,7 +48,7 @@ jobs:
           export CHROME_PATH="$(which google-chrome || which chromium || which chromium-browser)"
           echo "chrome $CHROME_PATH"; "$CHROME_PATH" --version || true
           (cd app && bun install --no-summary)
-          pipeline/render.sh "projects/${{ matrix.video }}"
+          bash pipeline/render.sh "projects/${{ matrix.video }}"
       - name: Mux voice CRF17 and verify
         working-directory: videos/_prompt46
         run: |
