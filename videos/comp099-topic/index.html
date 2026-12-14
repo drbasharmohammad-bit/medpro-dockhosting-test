@@ -1,0 +1,174 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>@font-face{font-family:Thmanyah;src:url(assets/thmanyah-bold.otf);font-weight:400 900}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#170b10}
+#root{position:relative;width:1080px;height:1920px}canvas{display:block;width:1080px;height:1920px}</style></head>
+<body><div id="root" data-composition-id="main" data-start="0" data-duration="81.54" data-fps="30" data-width="1080" data-height="1920">
+<canvas id="c" width="1080" height="1920"></canvas>
+<audio class="clip" data-start="0" data-duration="81.54" data-track-index="5" src="voice.mp3"></audio>
+</div>
+<script>window.DATA={"arena": "ساحة التحدي الطبي", "format": "نهائي الأبطال الأربعة", "title": "احتباس البول الحاد", "theme": {"bg1": "#241436", "bg2": "#3d2060"}, "contestants": [{"name": "د. كمون الحلبة", "female": false, "beard": false, "skin": "#f0c8a0", "hair": "#2b2118", "color": "#8a5a2a", "pants": "#263238", "phase": 101.0}, {"name": "د. تمرية العسل", "female": true, "hijab": true, "skin": "#c98a5e", "hair": "#7a3a2a", "color": "#7a4a9e", "pants": "#37474f", "phase": 98.0}, {"name": "د. زقزوق البقدونس", "female": false, "beard": true, "skin": "#e8b08a", "hair": "#2b2118", "color": "#2a7a6a", "pants": "#263238", "phase": 102.9}, {"name": "د. قمراية الزعتر", "female": true, "hijab": false, "skin": "#a86a42", "hair": "#3a2a5a", "color": "#3366aa", "pants": "#37474f", "phase": 99.7}], "rounds": [{"kind": "عدّد خمسة", "q": "عدّد خمسة أسباب لاحتباس البول الحاد", "a": "تضخم بروستات، تضيق إحليل، أدوية مضادة للكولين، إمساك شديد، حصاة أو خثرة تسد المجرى"}, {"kind": "حالة سريعة", "q": "رجل مسن بألم أسفل البطن وعجز تام عن التبول منذ ساعات.\nالمثانة مجسوسة ومؤلمة فوق العانة.", "a": "الدليل يقترب، انتبهوا!"}, {"kind": "دليل ومخبر", "q": "سونار يظهر مثانة ممتلئة جداً وبروستات متضخمة", "a": "احتباس بول حاد بسبب تضخم البروستات غالباً"}, {"kind": "تصرف فوري", "q": "ما التصرف الأول الصحيح؟", "a": "تركيب قثطرة بولية لتفريغ المثانة ومراقبة كمية البول ووظيفة الكلية والبحث عن السبب — مثانة مؤلمة مجسوسة مع عجز عن التبول تحتاج تفريغاً فورياً لا مسكناً فقط."}], "winners": [3, 2, 2, 2], "champion": 2};</script>
+<script>window.TIMING={"duration": 81.54, "paras": [[0.3, 11.89], [12.34, 17.07], [17.43, 24.7], [25.06, 34.29], [34.65, 37.69], [38.05, 44.34], [44.7, 49.3], [49.66, 53.65], [54.01, 66.39], [66.75, 71.84], [72.2, 80.44]], "words": [["أهلاً", 0.35, 0.83], ["بكم", 0.83, 1.14], ["في", 1.14, 1.38], ["ساحة", 1.38, 1.78], ["التحدي", 1.78, 2.33], ["الطبي", 2.33, 2.89], ["نهائي", 2.89, 3.36], ["الأبطال", 3.36, 4.0], ["الأربعة", 4.0, 4.71], ["د", 4.71, 4.95], ["كمون", 4.95, 5.34], ["الحلبة", 5.34, 5.9], ["ود", 5.9, 6.22], ["تمرية", 6.22, 6.69], ["العسل", 6.69, 7.17], ["ود", 7.17, 7.48], ["زقزوق", 7.48, 7.96], ["البقدونس", 7.96, 8.67], ["ود", 8.67, 8.99], ["قمراية", 8.99, 9.55], ["الزعتر", 9.55, 10.18], ["من", 10.18, 10.42], ["الأسرع", 10.42, 10.97], ["ومن", 10.97, 11.29], ["الأصح", 11.29, 11.84], ["الجولة", 12.39, 12.92], ["الأولى", 12.92, 13.51], ["عدّد", 13.51, 13.89], ["خمسة", 13.89, 14.34], ["عدّد", 14.34, 14.71], ["خمسة", 14.71, 15.08], ["أسباب", 15.08, 15.53], ["لاحتباس", 15.53, 16.13], ["البول", 16.13, 16.58], ["الحاد", 16.58, 17.02], ["أبشروا", 17.48, 18.05], ["الحل", 18.05, 18.4], ["عندي", 18.4, 18.82], ["تضخم", 18.82, 19.17], ["بروستات", 19.17, 19.8], ["تضيق", 19.8, 20.16], ["إحليل", 20.16, 20.65], ["أدوية", 20.65, 21.07], ["مضادة", 21.07, 21.49], ["للكولين", 21.49, 22.12], ["إمساك", 22.12, 22.55], ["شديد", 22.55, 22.97], ["حصاة", 22.97, 23.32], ["أو", 23.32, 23.53], ["خثرة", 23.53, 23.88], ["تسد", 23.88, 24.16], ["المجرى", 24.16, 24.65], ["الجولة", 25.11, 25.67], ["الثانية", 25.67, 26.37], ["حالة", 26.37, 26.77], ["سريعة", 26.77, 27.32], ["رجل", 27.32, 27.63], ["مسن", 27.63, 27.95], ["بألم", 27.95, 28.34], ["أسفل", 28.34, 28.73], ["البطن", 28.73, 29.2], ["وعجز", 29.2, 29.6], ["تام", 29.6, 29.91], ["عن", 29.91, 30.15], ["التبول", 30.15, 30.7], ["منذ", 30.7, 31.01], ["ساعات", 31.01, 31.56], ["المثانة", 31.56, 32.19], ["مجسوسة", 32.19, 32.74], ["ومؤلمة", 32.74, 33.29], ["فوق", 33.29, 33.61], ["العانة", 33.61, 34.24], ["يا", 34.7, 34.91], ["هلا", 34.91, 35.26], ["هذي", 35.26, 35.54], ["لعبتي", 35.54, 36.03], ["الدليل", 36.03, 36.52], ["يقترب", 36.52, 37.01], ["انتبهوا", 37.01, 37.64], ["الجولة", 38.1, 38.7], ["الثالثة", 38.7, 39.46], ["دليل", 39.46, 39.88], ["ومخبر", 39.88, 40.48], ["سونار", 40.48, 40.99], ["يظهر", 40.99, 41.41], ["مثانة", 41.41, 41.92], ["ممتلئة", 41.92, 42.51], ["جداً", 42.51, 42.94], ["وبروستات", 42.94, 43.7], ["متضخمة", 43.7, 44.29], ["يا", 44.75, 44.98], ["هلا", 44.98, 45.34], ["هذي", 45.34, 45.64], ["لعبتي", 45.64, 46.16], ["احتباس", 46.16, 46.67], ["بول", 46.67, 46.97], ["حاد", 46.97, 47.26], ["بسبب", 47.26, 47.63], ["تضخم", 47.63, 48.0], ["البروستات", 48.0, 48.74], ["غالباً", 48.74, 49.25], ["الجولة", 49.71, 50.25], ["الرابعة", 50.25, 50.93], ["تصرف", 50.93, 51.32], ["فوري", 51.32, 51.77], ["ما", 51.77, 52.0], ["التصرف", 52.0, 52.54], ["الأول", 52.54, 52.99], ["الصحيح", 52.99, 53.6], ["يا", 54.06, 54.27], ["هلا", 54.27, 54.63], ["هذي", 54.63, 54.91], ["لعبتي", 54.91, 55.4], ["تركيب", 55.4, 55.82], ["قثطرة", 55.82, 56.24], ["بولية", 56.24, 56.66], ["لتفريغ", 56.66, 57.15], ["المثانة", 57.15, 57.71], ["ومراقبة", 57.71, 58.27], ["كمية", 58.27, 58.62], ["البول", 58.62, 59.05], ["ووظيفة", 59.05, 59.54], ["الكلية", 59.54, 60.03], ["والبحث", 60.03, 60.52], ["عن", 60.52, 60.73], ["السبب", 60.73, 61.15], ["—", 61.15, 61.29], ["مثانة", 61.29, 61.71], ["مؤلمة", 61.71, 62.13], ["مجسوسة", 62.13, 62.62], ["مع", 62.62, 62.83], ["عجز", 62.83, 63.12], ["عن", 63.12, 63.33], ["التبول", 63.33, 63.82], ["تحتاج", 63.82, 64.24], ["تفريغاً", 64.24, 64.8], ["فورياً", 64.8, 65.29], ["لا", 65.29, 65.5], ["مسكناً", 65.5, 65.99], ["فقط", 65.99, 66.34], ["الحكم", 66.8, 67.3], ["يعلن", 67.3, 67.72], ["الفائز", 67.72, 68.38], ["د", 68.38, 68.63], ["زقزوق", 68.63, 69.13], ["البقدونس", 69.13, 69.96], ["تصفيق", 69.96, 70.46], ["حار", 70.46, 70.79], ["من", 70.79, 71.04], ["الجمهور", 71.04, 71.79], ["اشتركوا", 72.25, 72.79], ["بالقناة", 72.79, 73.39], ["لا", 73.39, 73.6], ["تنسوا", 73.6, 74.0], ["تشتركوا", 74.0, 74.54], ["بالقناة", 74.54, 75.14], ["وتابع", 75.14, 75.55], ["قناة", 75.55, 75.88], ["ميد", 75.88, 76.15], ["برو", 76.15, 76.49], ["منافسات", 76.49, 77.03], ["أغرب", 77.03, 77.36], ["داخل", 77.36, 77.7], ["تطبيق", 77.7, 78.1], ["ميد", 78.1, 78.37], ["برو", 78.37, 78.71], ["التطبيق", 78.71, 79.25], ["موجود", 79.25, 79.65], ["في", 79.65, 79.85], ["البايو", 79.85, 80.39]], "paraOf": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10]};</script>
+<script>// Competition engine v3: 4 contestants (2F doctors, 2M doctors), judge, crowd.
+// Deterministic renderFrame(t). DATA + TIMING injected by builder.
+const cv=document.getElementById('c'),g=cv.getContext('2d'),W=1080,H=1920;
+const D=window.DATA,T=window.TIMING;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,u)=>a+(b-a)*u;
+const ease=u=>1-Math.pow(1-clamp(u,0,1),3),back=u=>{u=clamp(u,0,1);return 1+2.2*Math.pow(u-1,3)+1.2*Math.pow(u-1,2)};
+function rr(x,y,w,h,r,fill,stroke,lw){g.beginPath();g.roundRect(x,y,w,h,r);if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw||5;g.stroke()}}
+function txt(s,x,y,size,color,weight,align){g.save();g.direction='rtl';g.font=(weight||700)+' '+size+'px Thmanyah, sans-serif';g.fillStyle=color;g.textAlign=align||'center';g.textBaseline='middle';g.fillText(s,x,y);g.restore()}
+function wrap(s,x,y,size,color,weight,maxw,lh,maxLines){g.save();g.font=(weight||700)+' '+size+'px Thmanyah, sans-serif';const words=s.split(' ');let lines=[],cur='';for(const w of words){if(g.measureText(cur+' '+w).width>maxw&&cur){lines.push(cur);cur=w}else cur=cur?cur+' '+w:w}if(cur)lines.push(cur);lines=lines.slice(0,maxLines||4);lines.forEach((l,i)=>txt(l,x,y+i*lh,size,color,weight));g.restore();return lines.length}
+function paraAt(t){let p=0;for(let i=0;i<T.paras.length;i++)if(t>=T.paras[i][0])p=i;return p}
+// rounds: para0 intro, para1..8 = Q/A x4, para9 winner, para10 CTA
+function stateAt(t){const p=paraAt(t);if(p===0)return{phase:'intro',round:-1};if(p>=1&&p<=8)return{phase:p%2?'q':'a',round:(p-1)>>1};if(p===9)return{phase:'winner',round:3};return{phase:'cta',round:3}}
+function scoresAt(t){const s=[0,0,0,0];for(let r=0;r<4;r++){const aStart=T.paras[2+r*2][0];if(t>=aStart+0.4)s[D.winners[r]]+=10}return s}
+function ik(sx,sy,tx,ty,l1,l2,bend){let dx=tx-sx,dy=ty-sy,d=Math.hypot(dx,dy);d=clamp(d,20,l1+l2-2);const a=Math.acos(clamp((l1*l1+d*d-l2*l2)/(2*l1*d),-1,1));const base=Math.atan2(dy,dx);const ang=base+bend*a;return[sx+Math.cos(ang)*l1,sy+Math.sin(ang)*l1,sx+Math.cos(base)*d,sy+Math.sin(base)*d]}
+function hand(x,y,ang,skin,press){g.save();g.translate(x,y);g.rotate(ang);g.fillStyle=skin;g.beginPath();g.ellipse(0,0,17,14,0,0,7);g.fill();g.strokeStyle=skin;g.lineCap='round';for(let i=0;i<5;i++){const fx=-12+i*6,fy=press?10:14+((i===0||i===4)?-4:0);g.lineWidth=i===0?7:6;g.beginPath();g.moveTo(fx*0.7,6);g.lineTo(fx,fy+8);g.stroke()}g.restore()}
+function person(x,y,s,c,t,opts){ // c contestant, opts {talk,press,celebrate,sad,active}
+ const bounce=opts.celebrate?Math.abs(Math.sin(t*7+c.phase))*46*opts.celebrate:Math.sin(t*2.2+c.phase)*5;
+ const slump=opts.sad?16*opts.sad:0, yy=y-bounce+slump;
+ g.save();g.translate(x,yy);g.scale(s,s);
+ // shadow
+ g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.ellipse(0,238,92,18,0,0,7);g.fill();
+ // legs
+ g.strokeStyle=c.pants;g.lineWidth=30;g.lineCap='round';
+ const kick=opts.celebrate?Math.sin(t*7+c.phase)*26:0;
+ g.beginPath();g.moveTo(-24,128);g.lineTo(-34,226-kick);g.moveTo(24,128);g.lineTo(34,226+kick);g.stroke();
+ g.fillStyle='#2b2118';g.beginPath();g.ellipse(-38,232-kick,26,11,0,0,7);g.ellipse(38,232+kick,26,11,0,0,7);g.fill();
+ // torso: white coat over colored scrubs
+ g.fillStyle=c.color;rr(-62,18,124,124,34,c.color);
+ g.fillStyle='#f7f3ea';g.beginPath();g.moveTo(-62,26);g.lineTo(-14,18);g.lineTo(-20,142);g.lineTo(-58,142);g.closePath();g.fill();
+ g.beginPath();g.moveTo(62,26);g.lineTo(14,18);g.lineTo(20,142);g.lineTo(58,142);g.closePath();g.fill();
+ g.strokeStyle='rgba(0,0,0,.18)';g.lineWidth=3;g.beginPath();g.moveTo(-14,18);g.lineTo(-20,142);g.moveTo(14,18);g.lineTo(20,142);g.stroke();
+ // stethoscope
+ g.strokeStyle='#263238';g.lineWidth=6;g.beginPath();g.arc(0,52,30,0.25,Math.PI-0.25);g.stroke();
+ g.beginPath();g.moveTo(28,66);g.quadraticCurveTo(40,104,22,118);g.stroke();
+ g.fillStyle='#90a4ae';g.beginPath();g.arc(20,122,11,0,7);g.fill();g.fillStyle='#eceff1';g.beginPath();g.arc(20,122,5,0,7);g.fill();
+ // arms: left waves/celebrates, right reaches buzzer (target in local coords)
+ const shL=[-56,40],shR=[56,40];
+ let handL,handR;
+ if(opts.celebrate>0.3){handL=[-104,-84+Math.sin(t*9+c.phase)*16];handR=[104,-84+Math.cos(t*9+c.phase)*16]}
+ else if(opts.press>0){handL=[-84,132];handR=[lerp(84,30,opts.press),lerp(132,196,opts.press)]}
+ else{handL=[-84,132+Math.sin(t*2.4+c.phase)*7];handR=[84,132+Math.cos(t*2.4+c.phase)*7]}
+ [[shL,handL,-1],[shR,handR,1]].forEach(([sh,hd,bend])=>{
+   const[ex,ey,hx,hy]=ik(sh[0],sh[1],hd[0],hd[1],72,68,bend);
+   g.strokeStyle='#f7f3ea';g.lineWidth=27;g.lineCap='round';g.beginPath();g.moveTo(sh[0],sh[1]);g.lineTo(ex,ey);g.stroke();
+   g.strokeStyle=c.skin;g.lineWidth=19;g.beginPath();g.moveTo(ex,ey);g.lineTo(hx,hy);g.stroke();
+   hand(hx,hy,Math.atan2(hy-ey,hx-ex)+Math.PI/2,c.skin,opts.press>0.6&&bend>0);
+ });
+ // neck + head
+ g.fillStyle=c.skin;rr(-15,-24,30,34,10,c.skin);
+ const headY=-66+slump*0.5,tilt=opts.sad?0.12:(opts.talk?Math.sin(t*5+c.phase)*0.045:Math.sin(t*1.7+c.phase)*0.03);
+ g.save();g.translate(0,headY);g.rotate(tilt);
+ g.fillStyle=c.skin;g.beginPath();g.ellipse(0,0,52,58,0,0,7);g.fill();
+ g.fillStyle=c.skin;g.beginPath();g.ellipse(-52,4,10,15,0,0,7);g.ellipse(52,4,10,15,0,0,7);g.fill();
+ if(c.female&&c.hijab){g.fillStyle=c.hair;g.beginPath();g.ellipse(0,-8,64,70,0,Math.PI*0.95,Math.PI*2.05);g.quadraticCurveTo(66,58,44,74);g.lineTo(-44,74);g.quadraticCurveTo(-66,58,-64,-8);g.fill();
+   g.fillStyle=c.skin;g.beginPath();g.ellipse(0,2,45,52,0,0,7);g.fill();}
+ else if(c.female){g.fillStyle=c.hair;g.beginPath();g.ellipse(0,-22,56,42,0,Math.PI,0);g.quadraticCurveTo(64,44,50,86);g.lineTo(34,86);g.quadraticCurveTo(44,20,38,-16);g.lineTo(-38,-16);g.quadraticCurveTo(-44,20,-34,86);g.lineTo(-50,86);g.quadraticCurveTo(-64,44,-56,-22);g.fill();}
+ else{g.fillStyle=c.hair;g.beginPath();g.ellipse(0,-34,54,34,0,Math.PI,0);g.quadraticCurveTo(54,-8,44,-14);g.quadraticCurveTo(0,-34,-44,-14);g.quadraticCurveTo(-54,-8,-54,-34);g.fill();
+   if(c.beard){g.fillStyle=c.hair;g.beginPath();g.ellipse(0,34,40,30,0,0.15,Math.PI-0.15);g.quadraticCurveTo(0,66,-40,34);g.fill();g.fillStyle=c.skin;g.beginPath();g.ellipse(0,28,24,15,0,0,7);g.fill()}}
+ // brows + eyes blink
+ const blink=(Math.sin(t*0.9+c.phase*3)>0.985)?0.12:1;
+ g.strokeStyle='#2b2118';g.lineWidth=5;g.lineCap='round';
+ const browY=opts.sad?-14:-18;
+ g.beginPath();g.moveTo(-32,browY+(opts.sad?5:0));g.lineTo(-12,browY-(opts.sad?3:0));g.moveTo(12,browY-(opts.sad?3:0));g.lineTo(32,browY+(opts.sad?5:0));g.stroke();
+ [-21,21].forEach(ex=>{g.fillStyle='#fff';g.beginPath();g.ellipse(ex,-2,11,12*blink,0,0,7);g.fill();
+   if(blink>0.5){g.fillStyle='#263238';g.beginPath();g.arc(ex+(opts.active?Math.sin(t*3)*2:0),-1,5.5,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(ex+2,-3,1.8,0,7);g.fill()}});
+ // nose, cheeks, mouth
+ g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=3.5;g.beginPath();g.moveTo(2,6);g.quadraticCurveTo(7,16,1,20);g.stroke();
+ g.fillStyle='rgba(230,120,110,.35)';g.beginPath();g.ellipse(-34,18,11,7,0,0,7);g.ellipse(34,18,11,7,0,0,7);g.fill();
+ const mo=opts.talk?(0.35+0.65*Math.abs(Math.sin(t*11+c.phase))):0;
+ if(mo>0.05){g.fillStyle='#7a2e35';g.beginPath();g.ellipse(0,34,13,6+11*mo,0,0,7);g.fill();g.fillStyle='#e58a8a';g.beginPath();g.ellipse(0,38+5*mo,8,4,0,0,7);g.fill()}
+ else{g.strokeStyle='#8a4a3a';g.lineWidth=5;g.beginPath();if(opts.sad)g.arc(0,48,15,Math.PI*1.2,Math.PI*1.8);else g.arc(0,28,16,0.25,Math.PI-0.25);g.stroke()}
+ g.restore();g.restore();
+}
+function judge(x,y,s,t,talk,hit){g.save();g.translate(x,y);g.scale(s,s);
+ person(0,-58,0.82,{skin:'#c98a5e',hair:'#eceff1',color:'#37474f',pants:'#263238',beard:true,phase:2.1},t,{talk,press:0,celebrate:0,sad:0,active:1});
+ rr(-95,86,190,94,18,'#4e342e','#c9972b',5);txt('الحكم',0,133,42,'#f2c14e',900);
+ // gavel in raised hand area
+ const ga=-0.7+(hit?Math.sin(hit*Math.PI)*-0.9:Math.sin(t*1.5)*0.08);
+ g.save();g.translate(86,-6);g.rotate(ga);g.strokeStyle='#8d6e63';g.lineWidth=11;g.lineCap='round';g.beginPath();g.moveTo(0,0);g.lineTo(58,-34);g.stroke();
+ g.fillStyle='#6d4c41';rr(42,-58,52,30,9,'#6d4c41');g.restore();g.restore()}
+function crowd(t,excite){for(let row=0;row<2;row++)for(let i=0;i<14;i++){const x=40+i*76+(row?36:0),y=1812+row*62+Math.sin(t*(3+excite*5)+i*1.7+row)* (4+excite*9);
+ const cols=['#7a1e2b','#2f6f6a','#c9972b','#37474f','#6a4a8a','#a85a2a'];g.fillStyle=cols[(i+row*3)%6];
+ g.beginPath();g.arc(x,y,25,0,7);g.fill();g.fillStyle=['#e8b08a','#c98a5e','#8a5a3b','#f0c8a0'][(i+row)%4];g.beginPath();g.arc(x,y-24,17,0,7);g.fill();
+ g.strokeStyle=g.fillStyle;g.lineWidth=9;g.lineCap='round';const w=Math.sin(t*(4+excite*6)+i*2.1)*(10+excite*22);
+ g.beginPath();g.moveTo(x-20,y+6);g.lineTo(x-36,y-26+w);g.moveTo(x+20,y+6);g.lineTo(x+36,y-26-w);g.stroke()}}
+function confetti(t,t0){if(t<t0||t>t0+3.2)return;const cols=['#f2c14e','#c1272d','#2f9e8f','#fff4dc','#7ab3e0'];
+ for(let i=0;i<110;i++){const seed=i*37.7,lt=t-t0,x=(seed*13)%1080+Math.sin(lt*3+seed)*40,y=-30+((lt*(260+(seed%180))+seed*7)%1500);
+ g.save();g.translate(x,y);g.rotate(lt*4+seed);g.fillStyle=cols[i%5];g.fillRect(-9,-5,18,10);g.restore()}}
+window.renderFrame=function(t){
+ const st=stateAt(t),p=paraAt(t),lt=t-T.paras[p][0],scores=scoresAt(t);
+ const th=D.theme;
+ const grad=g.createLinearGradient(0,0,0,H);grad.addColorStop(0,th.bg1);grad.addColorStop(0.55,th.bg2);grad.addColorStop(1,'#170b10');
+ g.fillStyle=grad;g.fillRect(0,0,W,H);
+ // LED wall rings + spotlights
+ g.save();g.globalAlpha=0.16;for(let i=0;i<5;i++){g.strokeStyle=i%2?'#f2c14e':'#ffffff';g.lineWidth=4;g.beginPath();g.arc(540,560,190+i*105,0,7);g.stroke()}g.restore();
+ [[90,0,300],[990,0,780],[540,0,540]].forEach(([sx,sy,tx],i)=>{const sway=Math.sin(t*0.7+i*2)*70;const lg=g.createLinearGradient(sx,0,tx+sway,1250);lg.addColorStop(0,'rgba(255,230,160,.34)');lg.addColorStop(1,'rgba(255,230,160,0)');g.fillStyle=lg;g.beginPath();g.moveTo(sx,sy);g.lineTo(tx+sway-190,1250);g.lineTo(tx+sway+190,1250);g.closePath();g.fill()});
+ // title
+ rr(150,34,780,104,52,'rgba(74,15,26,.94)','#c9972b',6);
+ txt(D.arena,540,88,58,'#fff4dc',900);
+ txt(D.format,540,168,36,'#f2c14e',800);
+ // judge
+ const judgeTalk=(st.phase==='intro'||st.phase==='q'||st.phase==='winner')?1:0;
+ judge(540,318,0.88,t,judgeTalk,st.phase==='a'?clamp(lt/0.5,0,1):0);
+ // question / answer card
+ const cardY=520;
+ if(st.phase==='intro'){rr(70,cardY,940,300,44,'rgba(255,244,220,.97)','#c9972b',6);
+   wrap(D.title,540,cardY+92,64,'#4a0f1a',900,860,78,2);
+   txt('طبيبتان ضد طبيبين — أربعة على الحلبة!',540,cardY+238,44,'#7a1e2b',800);}
+ else if(st.phase==='q'||st.phase==='a'){const r=D.rounds[st.round];
+   rr(55,cardY,970,330,44,'rgba(255,244,220,.97)','#c9972b',6);
+   rr(310,cardY+22,460,62,31,'#7a1e2b');txt('الجولة '+(st.round+1)+' — '+r.kind,540,cardY+54,40,'#fff4dc',900);
+   wrap(r.q,540,cardY+128,52,'#241726',800,880,64,3);
+   if(st.phase==='a'){const u=back(lt/0.45);g.save();g.translate(540,cardY+268);g.scale(u,u);rr(-440,-46,880,92,46,'#1e6b52','#f2c14e',5);wrap(r.a,0,2,46,'#ffffff',900,830,54,2);g.restore()}}
+ else if(st.phase==='winner'){rr(70,cardY,940,300,44,'rgba(30,107,82,.96)','#f2c14e',7);
+   txt('🏆 الفائز',540,cardY+84,72,'#f2c14e',900);
+   wrap(D.contestants[D.champion].name,540,cardY+176,66,'#ffffff',900,860,76,1);
+   txt('النقاط: '+scores.join(' — '),540,cardY+252,44,'#fff4dc',800);}
+ else{rr(70,cardY,940,320,44,'rgba(74,15,26,.97)','#c9972b',7);
+   txt('اشتركوا بالقناة!',540,cardY+104,84,'#fff4dc',900);
+   txt('لا تنسوا تشتركوا بالقناة',540,cardY+196,56,'#f2c14e',900);
+   txt('تابع قناة ميد برو',540,cardY+272,60,'#ffffff',900);}
+ // stage floor
+ g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(540,1510,560,120,0,0,7);g.fill();
+ g.strokeStyle='rgba(242,193,78,.55)';g.lineWidth=5;g.beginPath();g.ellipse(540,1510,500,96,0,0,7);g.stroke();
+ // contestants
+ const xs=[150,410,670,930];
+ D.contestants.forEach((c,i)=>{
+   const isWinner=st.phase==='a'&&D.winners[st.round]===i;
+   const isChamp=(st.phase==='winner'||st.phase==='cta')&&D.champion===i;
+   const talk=(st.phase==='a'&&isWinner&&lt>0.5)?1:0;
+   const press=st.phase==='a'&&isWinner?ease(lt/0.35)*(lt<1.1?1:Math.max(0,1-(lt-1.1)/0.4)):0;
+   const celebrate=(isWinner&&lt>0.8)?clamp((lt-0.8)/0.4,0,1):(isChamp?1:0);
+   const sad=(st.phase==='a'&&!isWinner&&lt>0.8)?0.7:((st.phase==='winner'&&!isChamp)?0.5:0);
+   person(xs[i],1120,0.98,c,t,{talk,press,celebrate,sad,active:isWinner||isChamp});
+   // podium + buzzer + name + score
+   rr(xs[i]-112,1388,224,150,26,c.color,'#c9972b',5);
+   const buzzY=1408+(press>0.6?8:0);
+   g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(xs[i],1448,58,14,0,0,7);g.fill();
+   g.fillStyle=press>0.6?'#ff5252':'#c1272d';g.beginPath();g.ellipse(xs[i],buzzY+22,56,34,0,Math.PI,0);g.quadraticCurveTo(xs[i]+56,buzzY+34,xs[i],buzzY+36);g.quadraticCurveTo(xs[i]-56,buzzY+34,xs[i]-56,buzzY+22);g.fill();
+   g.fillStyle='rgba(255,255,255,.5)';g.beginPath();g.ellipse(xs[i]-18,buzzY+2,17,8,-0.5,0,7);g.fill();
+   if(press>0.6){g.strokeStyle='#f2c14e';g.lineWidth=5;for(let k=0;k<8;k++){const a=k/8*Math.PI*2+t*3;g.beginPath();g.moveTo(xs[i]+Math.cos(a)*66,buzzY+16+Math.sin(a)*30);g.lineTo(xs[i]+Math.cos(a)*86,buzzY+16+Math.sin(a)*44);g.stroke()}}
+   wrap(c.name,xs[i],1478,34,'#ffffff',900,210,40,2);
+   for(let k=0;k<4;k++){g.fillStyle=scores[i]>k*10?'#f2c14e':'rgba(255,255,255,.28)';g.beginPath();g.arc(xs[i]-48+k*32,1558,11,0,7);g.fill()}
+   txt(String(scores[i]),xs[i],1606,40,'#f2c14e',900);
+ });
+ confetti(t,T.paras[9][0]+0.2);
+ crowd(t,st.phase==='a'||st.phase==='winner'?1:0.35);
+ // captions: words of current para, page of 4
+ const words=T.words.filter((w,i)=>T.paraOf[i]===p);
+ if(words.length){const idx=words.findIndex(w=>t>=w[1]-0.05&&t<w[2]+0.25);const cur=idx>=0?idx:(t<words[0][1]?0:words.length-1);
+  const ps=Math.floor(cur/4)*4,page=words.slice(ps,ps+4);
+  rr(60,1648,960,118,40,'rgba(23,11,16,.93)','#c9972b',4);
+  g.save();g.font='800 54px Thmanyah, sans-serif';const ws=page.map(w=>g.measureText(w[0]).width);const tot=ws.reduce((a,b)=>a+b,0)+30*(page.length-1);let x=540+tot/2;
+  page.forEach((w,i)=>{const act=ps+i===cur;txt(w[0],x-ws[i]/2,1708,act?60:54,act?'#f2c14e':'#fff4dc',act?900:700);x-=ws[i]+30});g.restore()}
+ g.fillStyle='rgba(255,255,255,.22)';g.fillRect(0,H-14,W,14);g.fillStyle='#c9972b';g.fillRect(0,H-14,W*clamp(t/T.duration,0,1),14);
+};
+</script>
+<script>
+const proxy={t:0};const tl=gsap.timeline({paused:true});
+tl.to(proxy,{t:81.54,duration:81.54,ease:"none",onUpdate:()=>window.renderFrame(proxy.t)},0);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
+window.renderFrame(0);
+</script></body></html>
