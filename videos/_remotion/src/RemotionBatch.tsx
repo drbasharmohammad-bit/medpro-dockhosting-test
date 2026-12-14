@@ -137,7 +137,7 @@ export const RemotionBatch: React.FC<Props> = (props) => {
       </div>
       <Rise delay={from + 1.8} style={{marginTop: 60, width: "100%"}}>
         <div dir="rtl" style={{background: "#fff", border: "3px solid #eadfc8", borderRadius: 36,
-          padding: "36px 44px", fontSize: 52, fontWeight: 700, color: INK, textAlign: "center", lineHeight: 1.5}}>
+          padding: "36px 44px", fontSize: paraWords.length > 12 ? 43 : 52, fontWeight: 700, color: INK, textAlign: "center", lineHeight: 1.5}}>
           {si === 1 ? props.cards[0][1] : props.cards[3][1]} <span style={{color: GOLD}}>✓</span>
         </div>
       </Rise>
@@ -190,18 +190,13 @@ export const RemotionBatch: React.FC<Props> = (props) => {
   } else {
     visual = (<>
       <Pop delay={from + 0.15}>
-        <Img src={staticFile("logo.png")} style={{width: 320, height: 320, borderRadius: 74,
+        <Img src={staticFile("logo.png")} style={{width: 250, height: 250, borderRadius: 74,
           boxShadow: "0 36px 80px rgba(110,20,35,0.35)"}} />
       </Pop>
-      <Headline delay={from + 0.6} size={96}>اشتركوا <span style={{color: MAROON}}>بالقناة!</span></Headline>
+      <Headline delay={from + 0.6} size={84}>اشتركوا <span style={{color: MAROON}}>بالقناة!</span></Headline>
       <Rise delay={from + 1.3} style={{marginTop: 40}}>
         <div dir="rtl" style={{background: MAROON, color: "#fff", fontSize: 60, fontWeight: 700,
           padding: "26px 76px", borderRadius: 999, boxShadow: "0 24px 50px rgba(110,20,35,0.35)"}}>تابع قناة ميد برو</div>
-      </Rise>
-      <Rise delay={from + 2.0} style={{marginTop: 44}}>
-        <div dir="rtl" style={{fontSize: 50, fontWeight: 700, color: MUTED, textAlign: "center"}}>
-          التطبيق موجود في البايو <span style={{color: GOLD}}>✦</span>
-        </div>
       </Rise>
     </>);
   }
@@ -220,7 +215,7 @@ export const RemotionBatch: React.FC<Props> = (props) => {
       <div style={{position: "absolute", top: 52, left: 0, right: 0, display: "flex",
         justifyContent: "center", alignItems: "center", gap: 20}}>
         <Img src={staticFile("logo.png")} style={{width: 76, height: 76, borderRadius: 18}} />
-        <div style={{fontSize: 52, fontWeight: 700, color: MAROON}}>Med Pro</div>
+        <div style={{fontSize: paraWords.length > 12 ? 43 : 52, fontWeight: 700, color: MAROON}}>Med Pro</div>
       </div>
       <div style={{position: "absolute", top: 185, left: 80, right: 80, bottom: 560,
         display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center"}}>
@@ -241,7 +236,7 @@ export const RemotionBatch: React.FC<Props> = (props) => {
             const active = t >= w.start && t < w.end + 0.12;
             const past = t >= w.end + 0.12;
             return (
-              <span key={i} style={{display: "inline-block", fontSize: 52, fontWeight: 700,
+              <span key={i} style={{display: "inline-block", fontSize: paraWords.length > 12 ? 43 : 52, fontWeight: 700,
                 padding: "2px 13px", margin: "3px 2px", borderRadius: 16,
                 color: active ? "#ffffff" : past ? INK : "#b6a69c",
                 background: active ? MAROON : "transparent", scale: active ? 1.1 : 1}}>
