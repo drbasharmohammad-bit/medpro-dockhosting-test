@@ -1,0 +1,90 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:Thmanyah;font-weight:400 900;src:url(assets/thmanyah-bold.otf)}
+html,body{margin:0;background:#111}
+#stage{position:relative;width:720px;height:1280px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#1d1d1b 0%,#141413 55%,#0b0b0b 100%);transform-origin:0 0}
+svg{position:absolute;inset:0}
+#cap{position:absolute;left:55px;right:55px;top:955px;direction:rtl;text-align:center;font-family:Thmanyah;font-weight:700;font-size:40px;line-height:1.55;color:#5c5c58}
+#cap span{display:inline-block;margin:0 6px}#cap .on{color:#f2f0ea}
+#cap .key.on{color:#f5d90a;text-shadow:0 0 14px rgba(245,217,10,.55)}
+#dots{position:absolute;bottom:26px;left:0;right:0;display:flex;justify-content:center;gap:9px}
+#dots i{width:7px;height:7px;border-radius:50%;background:#3a3a37}#dots i.on{background:#e9e6dc;box-shadow:0 0 6px #fff8}
+#prog{position:absolute;bottom:0;left:0;height:9px;background:#f5d90a;width:0}
+#hud{position:absolute;top:64px;left:0;right:0;text-align:center;font-family:ui-monospace,Menlo,monospace;font-weight:600;letter-spacing:3px;font-size:21px;color:#7fd6cc;text-shadow:0 0 10px rgba(79,183,173,.6)}
+#title{position:absolute;top:104px;left:40px;right:40px;text-align:center;direction:rtl;font-family:Thmanyah;font-weight:800;font-size:44px;line-height:1.35;color:#f2f0ea}
+#q{position:absolute;top:150px;left:0;right:0;text-align:center;font-family:Thmanyah;font-weight:800;font-size:140px;color:#f5d90a;text-shadow:0 0 30px rgba(245,217,10,.7);opacity:0}
+#logo{position:absolute;top:400px;left:0;right:0;text-align:center;opacity:0}
+#logo b{display:inline-block;font-family:Thmanyah;font-weight:800;font-size:92px;color:#f5d90a;text-shadow:0 0 26px rgba(245,217,10,.65)}
+#logo small{display:block;font-family:Thmanyah;font-weight:700;font-size:34px;color:#7fd6cc;margin-top:10px}
+
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0b0b}
+#root{position:relative;width:1080px;height:1920px}
+#stage{transform:scale(1.5)}</style></head>
+<body><div id="root" data-composition-id="main" data-start="0" data-duration="58.15" data-fps="30" data-width="1080" data-height="1920">
+<div id="stage">
+<svg viewBox="0 0 720 1280" width="720" height="1280"><defs>
+<pattern id="ht" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#f5d90a"/></pattern>
+<pattern id="htp" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#ff5c7a"/></pattern>
+<pattern id="htt" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1" fill="#4fb7ad"/></pattern>
+<pattern id="dotgrid" width="2.6" height="2.6" patternUnits="userSpaceOnUse"><circle cx="1.3" cy="1.3" r="1.15" fill="#fff"/></pattern>
+<mask id="dotMask" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="1280"><rect width="720" height="1280" fill="url(#dotgrid)"/></mask>
+<linearGradient id="bot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0d0c" stop-opacity="0"/><stop offset=".35" stop-color="#0d0d0c" stop-opacity=".92"/><stop offset="1" stop-color="#0d0d0c" stop-opacity=".97"/></linearGradient>
+</defs>
+<g mask="url(#dotMask)"><g id="artRoot"><g id="cam"><path class="d" d="M255,300 L465,300 L450,500 C445,580 275,580 270,500 Z" fill="url(#ht)" stroke="#f5d90a" stroke-width="3"/>
+<path class="d" d="M255,340 C180,340 175,450 262,470 M465,340 C540,340 545,450 458,470" fill="none" stroke="#4fb7ad" stroke-width="3"/>
+<path class="d" d="M360,580 L360,690 M270,720 L450,720 M300,690 L420,690 L435,720 L285,720 Z" fill="none" stroke="#e8c63a" stroke-width="3"/>
+<circle class="d" cx="360" cy="430" r="52" fill="none" stroke="#ff5c7a" stroke-width="3"/><g id="parts"></g></g></g></g>
+<rect x="0" y="850" width="720" height="430" fill="url(#bot)"/></svg>
+<div id="hud"></div><div id="title">ركلة أم قفاز؟! كيك بوكسينغ ضد ملاكمة</div><div id="q">؟</div>
+<div id="logo"><b>Med Pro</b><small>اشتركوا بالقناة — تابع قناة ميد برو</small></div>
+<div id="cap"></div><div id="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="prog"></div></div>
+<script>
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),prog=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const mk=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);(parent||document.querySelector('svg')).appendChild(e);return e};
+const CAPS=[{"a": 0.35, "w": [{"t": "حلبة", "s": 0.35, "k": 0}, {"t": "قتالية", "s": 0.7, "k": 1}, {"t": "اليوم", "s": 1.19, "k": 0}, {"t": "ركلة", "s": 1.68, "k": 0}, {"t": "ساق", "s": 2.03, "k": 0}, {"t": "قوية", "s": 2.31, "k": 0}, {"t": "ولكمة", "s": 2.73, "k": 0}, {"t": "قفاز", "s": 3.15, "k": 0}, {"t": "سريعة", "s": 3.5, "k": 0}]}, {"a": 4.54, "w": [{"t": "أنا", "s": 4.54, "k": 0}, {"t": "كيك", "s": 4.79, "k": 0}, {"t": "بوكسينغ", "s": 5.04, "k": 1}, {"t": "أبو", "s": 5.55, "k": 0}, {"t": "ركلة", "s": 5.8, "k": 0}, {"t": "ساقاي", "s": 6.18, "k": 0}, {"t": "ويداي", "s": 6.56, "k": 0}, {"t": "يضربان", "s": 6.94, "k": 0}, {"t": "من", "s": 7.38, "k": 0}, {"t": "كل", "s": 7.57, "k": 0}, {"t": "اتجاه", "s": 7.76, "k": 0}]}, {"a": 8.68, "w": [{"t": "وأنا", "s": 8.68, "k": 0}, {"t": "ملاكمة", "s": 9.06, "k": 1}, {"t": "أبو", "s": 9.59, "k": 0}, {"t": "قفاز", "s": 9.89, "k": 0}, {"t": "يدان", "s": 10.35, "k": 0}, {"t": "فقط", "s": 10.72, "k": 0}, {"t": "لكن", "s": 11.03, "k": 0}, {"t": "دقة", "s": 11.33, "k": 0}, {"t": "وسرعة", "s": 11.63, "k": 0}, {"t": "لا", "s": 12.09, "k": 0}, {"t": "ترحمان", "s": 12.31, "k": 0}]}, {"a": 13.4, "w": [{"t": "الكيك", "s": 13.4, "k": 0}, {"t": "بوكسينغ", "s": 13.82, "k": 1}, {"t": "يدرّب", "s": 14.39, "k": 0}, {"t": "توازناً", "s": 14.81, "k": 0}, {"t": "ومرونة", "s": 15.38, "k": 0}, {"t": "وركلات", "s": 15.87, "k": 0}, {"t": "عالية", "s": 16.37, "k": 0}, {"t": "مذهلة", "s": 16.79, "k": 0}]}, {"a": 17.77, "w": [{"t": "والملاكمة", "s": 17.77, "k": 1}, {"t": "تدرّب", "s": 18.53, "k": 0}, {"t": "خطوات", "s": 18.99, "k": 0}, {"t": "قدم", "s": 19.44, "k": 0}, {"t": "ودفاع", "s": 19.75, "k": 0}, {"t": "رأس", "s": 20.21, "k": 0}, {"t": "ورد", "s": 20.51, "k": 0}, {"t": "فعل", "s": 20.82, "k": 0}, {"t": "خاطف", "s": 21.12, "k": 0}]}, {"a": 22.06, "w": [{"t": "فخي", "s": 22.06, "k": 0}, {"t": "ركلات", "s": 22.38, "k": 1}, {"t": "بلا", "s": 22.87, "k": 0}, {"t": "واقي", "s": 23.19, "k": 0}, {"t": "ساق", "s": 23.6, "k": 0}, {"t": "فعظمي", "s": 24.0, "k": 0}, {"t": "يدفع", "s": 24.49, "k": 0}, {"t": "الثمن", "s": 24.89, "k": 0}, {"t": "كدمات", "s": 25.38, "k": 0}]}, {"a": 26.43, "w": [{"t": "وفخي", "s": 26.43, "k": 0}, {"t": "ضربات", "s": 26.77, "k": 0}, {"t": "رأس", "s": 27.18, "k": 0}, {"t": "متكررة", "s": 27.46, "k": 1}, {"t": "فدماغي", "s": 28.01, "k": 0}, {"t": "ليس", "s": 28.49, "k": 0}, {"t": "هدف", "s": 28.76, "k": 0}, {"t": "تدريب", "s": 29.04, "k": 0}]}, {"a": 30.0, "w": [{"t": "واقي", "s": 30.0, "k": 0}, {"t": "رأس", "s": 30.4, "k": 0}, {"t": "وأسنان", "s": 30.72, "k": 0}, {"t": "وساق", "s": 31.28, "k": 0}, {"t": "ومدرب", "s": 31.69, "k": 0}, {"t": "صارم", "s": 32.17, "k": 0}, {"t": "يحمونني", "s": 32.57, "k": 1}, {"t": "دائماً", "s": 33.21, "k": 0}]}, {"a": 34.34, "w": [{"t": "وحدود", "s": 34.34, "k": 0}, {"t": "خفيفة", "s": 34.8, "k": 0}, {"t": "للهواة", "s": 35.25, "k": 0}, {"t": "وراحة", "s": 35.79, "k": 0}, {"t": "فورية", "s": 36.25, "k": 0}, {"t": "عند", "s": 36.7, "k": 0}, {"t": "أي", "s": 37.01, "k": 0}, {"t": "دوخة", "s": 37.24, "k": 0}, {"t": "تحمياني", "s": 37.62, "k": 1}]}, {"a": 38.79, "w": [{"t": "من", "s": 38.79, "k": 0}, {"t": "يفوز", "s": 39.0, "k": 0}, {"t": "من", "s": 39.43, "k": 0}, {"t": "يقاتل", "s": 39.64, "k": 0}, {"t": "بذكاء", "s": 40.07, "k": 0}, {"t": "ويخرج", "s": 40.49, "k": 0}, {"t": "سليماً", "s": 40.92, "k": 1}, {"t": "من", "s": 41.41, "k": 0}, {"t": "الحلبة", "s": 41.63, "k": 0}]}, {"a": 42.67, "w": [{"t": "اتفقنا", "s": 42.67, "k": 1}, {"t": "ركلة", "s": 43.33, "k": 0}, {"t": "ولكمة", "s": 43.73, "k": 0}, {"t": "وحماية", "s": 44.3, "k": 0}, {"t": "رأس", "s": 44.87, "k": 0}, {"t": "أولاً", "s": 45.2, "k": 0}]}, {"a": 46.25, "w": [{"t": "الحلبة", "s": 46.25, "k": 0}, {"t": "تحكم", "s": 46.73, "k": 0}, {"t": "الركلة", "s": 47.15, "k": 0}, {"t": "والقفاز", "s": 47.64, "k": 0}, {"t": "بطلا", "s": 48.2, "k": 0}, {"t": "قتال", "s": 48.54, "k": 0}, {"t": "والسلامة", "s": 48.96, "k": 1}, {"t": "أولاً", "s": 49.59, "k": 0}]}, {"a": 50.56, "w": [{"t": "اشتركوا", "s": 50.56, "k": 1}, {"t": "بالقناة", "s": 50.99, "k": 0}, {"t": "لا", "s": 51.48, "k": 0}, {"t": "تنسوا", "s": 51.64, "k": 0}, {"t": "تشتركوا", "s": 51.97, "k": 0}, {"t": "بالقناة", "s": 52.4, "k": 0}, {"t": "وتابع", "s": 52.89, "k": 0}, {"t": "قناة", "s": 53.21, "k": 0}, {"t": "ميد", "s": 53.48, "k": 0}, {"t": "برو", "s": 53.7, "k": 0}, {"t": "حالات", "s": 53.97, "k": 0}, {"t": "أغرب", "s": 54.29, "k": 0}, {"t": "داخل", "s": 54.57, "k": 0}, {"t": "تطبيق", "s": 54.84, "k": 0}, {"t": "ميد", "s": 55.16, "k": 0}, {"t": "برو", "s": 55.38, "k": 0}, {"t": "التطبيق", "s": 55.65, "k": 0}, {"t": "موجود", "s": 56.08, "k": 0}, {"t": "في", "s": 56.41, "k": 0}, {"t": "البايو", "s": 56.57, "k": 0}]}],LABELS=["ARENA", "ARENA \u00b7 1", "ARENA \u00b7 2", "ARENA \u00b7 3", "ARENA \u00b7 4", "ARENA \u00b7 5", "ARENA \u00b7 6", "ARENA \u00b7 7", "ARENA \u00b7 8", "ARENA \u00b7 9", "ARENA \u00b7 10", "ARENA \u00b7 11", "MED PRO"],DUR=58.15;
+const S=CAPS.map(c=>c.a);
+
+function art(t,si,p){const sc=1+.035*Math.sin(t*3.4)+.05*p;
+ const root=$('artRoot');root.setAttribute('transform',`translate(360,540) scale(${sc}) translate(-360,-540)`);
+ const ecg=$('ecg');if(ecg)ecg.style.strokeDashoffset=(-t*120)%700;
+ const btn=$('btn');if(btn)btn.setAttribute('r',128+10*Math.sin(t*5));
+ const hh=$('handH');if(hh)hh.setAttribute('transform',`rotate(${t*24} 360 520)`);
+ const hm=$('handM');if(hm)hm.setAttribute('transform',`rotate(${t*120} 360 520)`);
+ const cap=$('capsule');if(cap)cap.setAttribute('transform',`rotate(${Math.sin(t*2)*7} 360 520)`);
+ ['steam1','steam2'].forEach((id,i)=>{const e=$(id);if(e)e.setAttribute('opacity',.45+.45*Math.sin(t*3+i*2))});
+}
+
+for(let i=0;i<26;i++)mk('circle',{r:2.4,fill:'#f5d90a',class:'pt'},$('parts'));
+const dps=[...document.querySelectorAll('.d')].map(p=>{try{const L=p.getTotalLength();p.style.strokeDasharray=L+' '+L;return[p,L]}catch(e){return[p,0]}});
+let cur=-1;
+window.render=function(t){
+ const si=Math.max(0,CAPS.findIndex((c,i)=>t<(CAPS[i+1]?CAPS[i+1].a:DUR)));
+ const dp=prog(t,.2,S[1]||4);
+ dps.forEach(([p,L])=>{if(L&&p.id!=='ecg')p.style.strokeDashoffset=L*(1-dp)});
+ const zoom=1+.03*prog(t,0,DUR)+.16*ease(prog(t,S[9]||S[4],(S[9]||S[4])+1.2))-.16*ease(prog(t,S[12],S[12]+1));
+ $('cam').setAttribute('transform',`translate(360,540) scale(${zoom}) translate(-360,-540)`);
+ art(t,si,prog(t,S[si],(CAPS[si+1]?CAPS[si+1].a:DUR)));
+ document.querySelectorAll('.pt').forEach((c,i)=>{const a=t*.5+i*2.4;c.setAttribute('cx',360+Math.cos(a)*(215+40*Math.sin(i)));c.setAttribute('cy',535+Math.sin(a*1.3)*295);c.setAttribute('opacity',.25+.5*Math.abs(Math.sin(t+i)))});
+ $('hud').textContent=LABELS[si].slice(0,Math.floor(prog(t,S[si],S[si]+.7)*LABELS[si].length))+(prog(t,S[si],S[si]+.7)<1?'▌':'');
+ $('title').style.opacity=si===0?1:Math.max(0,1-prog(t,S[1],S[1]+.6));
+ $('q').style.opacity=(si===3||si===7)?prog(t,S[si]+.4,S[si]+.9)*(1-prog(t,(CAPS[si+1]?CAPS[si+1].a:DUR)-.4,CAPS[si+1]?CAPS[si+1].a:DUR)):0;
+ $('logo').style.opacity=si===12?prog(t,S[12]+.2,S[12]+1):0;
+ $('cam').style.opacity=si===12?1-.78*prog(t,S[12],S[12]+1):1;
+ document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('on',i===si));
+ $('prog').style.width=(Math.min(1,t/DUR)*720)+'px';
+ const cap=$('cap');
+ if(si!==cur){cur=si;cap.innerHTML=CAPS[si].w.map(w=>`<span class="${w.k?'key':''}">${w.t}</span>`).join(' ')}
+ [...cap.children].forEach((s,j)=>s.classList.toggle('on',t>=CAPS[si].w[j].s));
+};
+window.renderFrame=window.render;render(0);
+</script>
+<audio class="clip" data-start="0" data-duration="58.15" data-track-index="5" src="voice.mp3"></audio>
+</div>
+<script>
+const proxy={t:0};const tl=gsap.timeline({paused:true});
+tl.to(proxy,{t:58.15,duration:58.15,ease:"none",onUpdate:()=>window.render(proxy.t)},0);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
+</script></body></html>
