@@ -5,7 +5,7 @@ on:
       video:
         description: "ignored label; matrix below defines the batch"
         required: false
-        default: "batch51-53"
+        default: "batch54"
   push:
     branches: [render-medpro]
     paths: [".render-trigger"]
@@ -20,7 +20,16 @@ jobs:
       max-parallel: 20
       matrix:
         video:
-          - g524-myth-shaving-thicker
+          - g531-market-sweet-potato
+          - g532-pharmacy-dandruff-shampoo
+          - g533-arena-vertical-jump
+          - g534-myth-lemon-fat
+          - g535-kitchen-baba-ghanoush
+          - g536-body-cold-nose
+          - g537-court-cotton-swab
+          - g538-era-cardiac-catheter
+          - g539-organ-ovary-uterus
+          - g540-redbutton-hot-car
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,15 +40,15 @@ jobs:
       - name: Install ffmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Render with Remotion (caption/remotion-original)
-        working-directory: videos/_caption53
+        working-directory: videos/_remotion54
         run: |
           npm install --no-audit --no-fund
-          npx remotion render src/index.ts CaptionBatch out.mp4 --props="props/${{ matrix.video }}.json" --crf=17
+          npx remotion render src/index.ts RemotionBatch out.mp4 --props="props/${{ matrix.video }}.json" --crf=17
       - name: Verify and compress
         run: |
-          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name -of default=noprint_wrappers=1 "videos/_caption53/out.mp4"
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name -of default=noprint_wrappers=1 "videos/_remotion54/out.mp4"
           mkdir -p renders
-          ffmpeg -y -loglevel error -i "videos/_caption53/out.mp4" -vf scale=1080:1920:flags=lanczos -r 30 -c:v libx264 -profile:v high -level 4.2 -preset medium -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "renders/${{ matrix.video }}.mp4"
+          ffmpeg -y -loglevel error -i "videos/_remotion54/out.mp4" -vf scale=1080:1920:flags=lanczos -r 30 -c:v libx264 -profile:v high -level 4.2 -preset medium -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "renders/${{ matrix.video }}.mp4"
           ls -la "renders/${{ matrix.video }}.mp4"
       - uses: actions/upload-artifact@v4
         with:
