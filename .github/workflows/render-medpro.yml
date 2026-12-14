@@ -20,17 +20,6 @@ jobs:
       max-parallel: 20
       matrix:
         video:
-          - g301-market-fig
-          - g302-pharmacy-calcium
-          - g303-arena-squash
-          - g304-myth-nails-breathe
-          - g305-kitchen-protein
-          - g306-body-sun-sneeze
-          - g307-court-socks-sleep
-          - g308-era-thermometer
-          - g309-organ-sweat-sebaceous
-          - g310-redbutton-coin
-          - d12r-hakawati-talk-die
           - s11-shorts-motion
     steps:
       - uses: actions/checkout@v4
