@@ -30,16 +30,7 @@ jobs:
           - g358-era-heart-surgery
           - g359-organ-appendix-colon
           - g360-redbutton-anaphylaxis
-          - g361-market-plum
-          - g362-pharmacy-glucose-strips
-          - g363-arena-boxing-karate
           - g364-myth-sugar-hyper
-          - g365-kitchen-foul
-          - g366-body-burping
-          - g367-court-eating-screen
-          - g368-era-organ-transplant
-          - g369-organ-kidney-bladder
-          - g370-redbutton-heatstroke
     steps:
       - uses: actions/checkout@v4
         with:
