@@ -141,7 +141,7 @@ export const CaptionBatch: React.FC<Props> = (props) => {
   for (let i = 0; i < sceneT.length; i++) if (t >= sceneT[i]) si = i;
   const from = sceneT[si];
   const enter = spring({frame: frame - from * FPS, fps: FPS, config: {damping: 14, mass: 0.9}});
-  const pulse = 1 + Math.sin(t * 3.4) * 0.04;
+  const pulse = 1 + Math.sin(t * 3.4) * 0.07; // wave8-fix g524 QA motion
   const idx = Math.min(3, Math.max(0, Math.floor((si - 2) / 2)));
 
   let visual: React.ReactNode = null;
@@ -229,11 +229,11 @@ export const CaptionBatch: React.FC<Props> = (props) => {
 
   return (
     <AbsoluteFill style={{background: `radial-gradient(130% 80% at 50% -10%, #711c33 0%, ${MAROON} 46%, #20050d 100%)`, overflow: "hidden"}}>
-      {Array.from({length: 42}).map((_, i) => {
-        const x = ((i * 263) % 1080) + Math.sin(t * 0.7 + i) * 22;
-        const y = 1920 - (((i * 397) % 1920) + t * (26 + (i % 5) * 9)) % 1920;
-        const r = 2 + (i % 4);
-        return <div key={i} style={{position: "absolute", left: x, top: y, width: r, height: r, borderRadius: r, background: GOLD, opacity: 0.16 + (i % 4) * 0.07, boxShadow: "0 0 10px rgba(232,182,76,.8)"}} />;
+      {Array.from({length: 110}).map((_, i) => {
+        const x = ((i * 263) % 1080) + Math.sin(t * 1.3 + i) * 46;
+        const y = 1920 - (((i * 397) % 1920) + t * (58 + (i % 5) * 17)) % 1920;
+        const r = 3 + (i % 5) * 2;
+        return <div key={i} style={{position: "absolute", left: x, top: y, width: r, height: r, borderRadius: r, background: GOLD, opacity: 0.3 + (i % 4) * 0.13, boxShadow: "0 0 10px rgba(232,182,76,.8)"}} />;
       })}
       <div dir="rtl" style={{position: "absolute", top: 70, left: 0, right: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: 20}}>
         <Img src={staticFile("logo.png")} style={{width: 86, height: 86, borderRadius: 22, border: "1.5px solid rgba(232,182,76,.6)"}} />
