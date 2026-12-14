@@ -5,7 +5,7 @@ on:
       video:
         description: "ignored label; matrix below defines the batch"
         required: false
-        default: "batch"
+        default: "batch41-42"
   push:
     branches: [render-medpro]
     paths: [".render-trigger"]
@@ -14,22 +14,22 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       max-parallel: 20
       matrix:
         video:
-          - g421-market-pumpkin
-          - g422-pharmacy-elastic-bandage
-          - g423-arena-wrestling
-          - g424-myth-spicy-ulcer
-          - g425-kitchen-barley
-          - g426-body-sleep-paralysis
-          - g427-court-heavy-lifting
-          - g428-era-cpr
-          - g429-organ-cornea-lens
-          - g430-redbutton-carbon-monoxide
+          - g411-market-cabbage
+          - g412-pharmacy-hot-bottle
+          - g413-arena-skateboard
+          - g414-myth-brain-ten
+          - g415-kitchen-quinoa
+          - g416-body-metallic-taste
+          - g417-court-wrist-rest
+          - g418-era-ambulance
+          - g419-organ-thymus-lymph
+          - g420-redbutton-frostbite
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,21 +39,16 @@ jobs:
           node-version: 22
       - name: Install ffmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - name: Shared font
+      - name: Render with Remotion (caption/remotion-original)
+        working-directory: videos/_remotion
         run: |
-          mkdir -p "videos/${{ matrix.video }}/assets"
-          cp videos/_shared/thmanyah-bold.otf "videos/${{ matrix.video }}/assets/thmanyah-bold.otf"
-      - name: Render with HyperFrames
-        working-directory: videos/${{ matrix.video }}
-        env:
-          HYPERFRAMES_NO_TELEMETRY: "1"
-          DO_NOT_TRACK: "1"
-        run: npx --yes hyperframes render -o out.mp4
+          npm install --no-audit --no-fund
+          npx remotion render src/index.ts RemotionBatch out.mp4 --props="props/${{ matrix.video }}.json" --crf=17
       - name: Verify and compress
         run: |
-          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name -of default=noprint_wrappers=1 "videos/${{ matrix.video }}/out.mp4"
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name -of default=noprint_wrappers=1 "videos/_remotion/out.mp4"
           mkdir -p renders
-          ffmpeg -y -loglevel error -i "videos/${{ matrix.video }}/out.mp4" -vf scale=1080:1920:flags=lanczos -r 30 -c:v libx264 -profile:v high -level 4.2 -preset medium -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "renders/${{ matrix.video }}.mp4"
+          ffmpeg -y -loglevel error -i "videos/_remotion/out.mp4" -vf scale=1080:1920:flags=lanczos -r 30 -c:v libx264 -profile:v high -level 4.2 -preset medium -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "renders/${{ matrix.video }}.mp4"
           ls -la "renders/${{ matrix.video }}.mp4"
       - uses: actions/upload-artifact@v4
         with:
