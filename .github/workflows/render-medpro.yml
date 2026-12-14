@@ -5,7 +5,7 @@ on:
       video:
         description: "ignored label; matrix below defines the batch"
         required: false
-        default: "batch"
+        default: "batch46"
   push:
     branches: [render-medpro]
     paths: [".render-trigger"]
@@ -14,47 +14,50 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: 10
       matrix:
         video:
-          - g441-market-turnip
-          - g442-pharmacy-dose-dial
-          - g443-arena-ripple
-          - g444-myth-thermostat
-          - g445-kitchen-falafel
-          - g446-body-arcade
-          - g447-court-sunbathing
-          - g448-era-heart-engine
-          - g449-organ-pressure
-          - g450-redbutton-push
+          - g451-market-radish
+          - g452-pharmacy-insulin-pen
+          - g453-arena-sprint
+          - g454-myth-left-brain
+          - g455-kitchen-vegetable-soup
+          - g456-body-bone-remodel
+          - g457-court-sun-eyes
+          - g458-era-iron-lung
+          - g459-organ-heart-lung
+          - g460-redbutton-snake
     steps:
       - uses: actions/checkout@v4
         with:
           ref: render-medpro
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
+      - uses: oven-sh/setup-bun@v2
       - name: Install ffmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - name: Shared font
-        run: |
-          mkdir -p "videos/${{ matrix.video }}/assets"
-          cp videos/_shared/thmanyah-bold.otf "videos/${{ matrix.video }}/assets/thmanyah-bold.otf"
-      - name: Render with HyperFrames
-        working-directory: videos/${{ matrix.video }}
+      - name: Render prompt-to-motion original pipeline
+        working-directory: videos/_prompt46
         env:
-          HYPERFRAMES_NO_TELEMETRY: "1"
-          DO_NOT_TRACK: "1"
-        run: npx --yes hyperframes render -o out.mp4
-      - name: Verify and compress
+          STEP: "14"
+          FPS: "30"
+          SCALE: "1"
+          CRF: "17"
         run: |
-          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name -of default=noprint_wrappers=1 "videos/${{ matrix.video }}/out.mp4"
-          mkdir -p renders
-          ffmpeg -y -loglevel error -i "videos/${{ matrix.video }}/out.mp4" -vf scale=1080:1920:flags=lanczos -r 30 -c:v libx264 -profile:v high -level 4.2 -preset medium -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "renders/${{ matrix.video }}.mp4"
-          ls -la "renders/${{ matrix.video }}.mp4"
+          export CHROME_PATH="$(which google-chrome || which chromium || which chromium-browser)"
+          echo "chrome $CHROME_PATH"; "$CHROME_PATH" --version || true
+          (cd app && bun install --no-summary)
+          pipeline/render.sh "projects/${{ matrix.video }}"
+      - name: Mux voice CRF17 and verify
+        working-directory: videos/_prompt46
+        run: |
+          P="projects/${{ matrix.video }}"
+          (cd "$P/out/chunks" && ls c*.mp4 | sed "s/^/file '/;s/$/'/" > list.txt)
+          ffmpeg -v error -y -f concat -safe 0 -i "$P/out/chunks/list.txt" -c copy "$P/out/picture.mp4"
+          mkdir -p ../../renders
+          ffmpeg -y -loglevel error -i "$P/out/picture.mp4" -i "$P/audio/voiceover.mp3" -map 0:v -map 1:a -vf scale=1080:1920:flags=lanczos -r 30 -c:v libx264 -profile:v high -level 4.2 -preset medium -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart "../../renders/${{ matrix.video }}.mp4"
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name -of default=noprint_wrappers=1 "../../renders/${{ matrix.video }}.mp4"
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.video }}
