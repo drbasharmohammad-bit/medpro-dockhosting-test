@@ -1,0 +1,112 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>@font-face{font-family:Thmanyah;src:url(assets/thmanyah-bold.otf);font-weight:400 900}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#f6efe3}
+#root{position:relative;width:1080px;height:1920px}
+#fig{position:absolute;left:40px;top:330px;width:1000px;height:690px;object-fit:cover;border-radius:36px}
+canvas{position:absolute;left:0;top:0;display:block;width:1080px;height:1920px}</style></head>
+<body><div id="root" data-composition-id="main" data-start="0" data-duration="52.13" data-fps="30" data-width="1080" data-height="1920">
+<video id="fig" class="clip" data-start="0" data-duration="52.13" data-track-index="1" src="assets/figure.mp4" muted playsinline></video>
+<canvas id="c" width="1080" height="1920"></canvas>
+<audio class="clip" data-start="0" data-duration="52.13" data-track-index="5" src="voice.mp3"></audio>
+</div>
+<script>const W=1080,H=1920,FPS=30,DURATION=52.13;
+const WORDS=[{"w": "أقراص", "start": 0.35, "end": 0.84}, {"w": "فلافل", "start": 0.84, "end": 1.34}, {"w": "ذهبية", "start": 1.34, "end": 1.83}, {"w": "تقفز", "start": 1.83, "end": 2.24}, {"w": "في", "start": 2.24, "end": 2.49}, {"w": "مقلاة", "start": 2.49, "end": 2.98}, {"w": "وحاسوب", "start": 2.98, "end": 3.56}, {"w": "الشيف", "start": 3.56, "end": 4.05}, {"w": "يحسب", "start": 4.05, "end": 4.54}, {"w": "أنا", "start": 5.09, "end": 5.41}, {"w": "الفلافل", "start": 5.41, "end": 6.11}, {"w": "حمص", "start": 6.11, "end": 6.42}, {"w": "وفول", "start": 6.42, "end": 6.82}, {"w": "وأعشاب", "start": 6.82, "end": 7.36}, {"w": "وبروتين", "start": 7.36, "end": 7.99}, {"w": "نباتي", "start": 7.99, "end": 8.46}, {"w": "جميل", "start": 8.46, "end": 8.93}, {"w": "أنا", "start": 9.41, "end": 9.73}, {"w": "زقزوق", "start": 9.73, "end": 10.31}, {"w": "إذن", "start": 10.31, "end": 10.64}, {"w": "آكل", "start": 10.64, "end": 10.96}, {"w": "عشرين", "start": 10.96, "end": 11.45}, {"w": "قرصاً", "start": 11.45, "end": 11.95}, {"w": "بلا", "start": 11.95, "end": 12.27}, {"w": "حساب", "start": 12.27, "end": 12.76}, {"w": "القلي", "start": 13.24, "end": 13.67}, {"w": "العميق", "start": 13.67, "end": 14.17}, {"w": "يضيف", "start": 14.17, "end": 14.52}, {"w": "زيتاً", "start": 14.52, "end": 14.95}, {"w": "وسعرات", "start": 14.95, "end": 15.52}, {"w": "الاعتدال", "start": 15.52, "end": 16.15}, {"w": "حكم", "start": 16.15, "end": 16.51}, {"w": "أخبزك", "start": 16.99, "end": 17.41}, {"w": "بالفرن", "start": 17.41, "end": 17.89}, {"w": "أو", "start": 17.89, "end": 18.1}, {"w": "القلاية", "start": 18.1, "end": 18.65}, {"w": "الهوائية", "start": 18.65, "end": 19.28}, {"w": "أخف", "start": 19.28, "end": 19.63}, {"w": "نعم", "start": 20.11, "end": 20.45}, {"w": "قرمشة", "start": 20.45, "end": 20.85}, {"w": "مقبولة", "start": 20.85, "end": 21.33}, {"w": "وزيت", "start": 21.33, "end": 21.67}, {"w": "أقل", "start": 21.67, "end": 21.94}, {"w": "بكثير", "start": 21.94, "end": 22.35}, {"w": "غالباً", "start": 22.35, "end": 22.89}, {"w": "ومع", "start": 23.37, "end": 23.69}, {"w": "خبز", "start": 23.69, "end": 24.0}, {"w": "أبيض", "start": 24.0, "end": 24.4}, {"w": "وبطاطا", "start": 24.4, "end": 24.95}, {"w": "مقلية", "start": 24.95, "end": 25.43}, {"w": "وطحينة", "start": 25.43, "end": 25.98}, {"w": "كثيرة", "start": 25.98, "end": 26.54}, {"w": "وجبة", "start": 27.02, "end": 27.39}, {"w": "تثقل", "start": 27.39, "end": 27.84}, {"w": "خضار", "start": 27.84, "end": 28.21}, {"w": "وسلطة", "start": 28.21, "end": 28.66}, {"w": "وطحينة", "start": 28.66, "end": 29.18}, {"w": "معتدلة", "start": 29.18, "end": 29.7}, {"w": "توازنها", "start": 29.7, "end": 30.37}, {"w": "أليافك", "start": 30.85, "end": 31.36}, {"w": "تشبعني", "start": 31.36, "end": 31.88}, {"w": "وتبطئ", "start": 31.88, "end": 32.32}, {"w": "سكر", "start": 32.32, "end": 32.62}, {"w": "الدم", "start": 32.62, "end": 33.06}, {"w": "البقوليات", "start": 33.54, "end": 34.22}, {"w": "تشبع", "start": 34.22, "end": 34.56}, {"w": "فعلاً", "start": 34.56, "end": 35.04}, {"w": "مع", "start": 35.04, "end": 35.24}, {"w": "ماء", "start": 35.24, "end": 35.52}, {"w": "كافٍ", "start": 35.52, "end": 35.86}, {"w": "لهضم", "start": 35.86, "end": 36.2}, {"w": "مريح", "start": 36.2, "end": 36.61}, {"w": "فلافل", "start": 37.09, "end": 37.54}, {"w": "ذكية", "start": 37.54, "end": 38.0}, {"w": "قرمشة", "start": 38.0, "end": 38.46}, {"w": "بلا", "start": 38.46, "end": 38.76}, {"w": "إفراط", "start": 38.76, "end": 39.3}, {"w": "وصفة", "start": 39.78, "end": 40.17}, {"w": "المطبخ", "start": 40.17, "end": 40.8}, {"w": "فلافل", "start": 40.8, "end": 41.27}, {"w": "فرن", "start": 41.27, "end": 41.59}, {"w": "وسلطة", "start": 41.59, "end": 42.06}, {"w": "وطحينة", "start": 42.06, "end": 42.61}, {"w": "معتدلة", "start": 42.61, "end": 43.24}, {"w": "شبع", "start": 43.24, "end": 43.56}, {"w": "ذكي", "start": 43.56, "end": 43.95}, {"w": "اشتركوا", "start": 44.43, "end": 44.87}, {"w": "بالقناة", "start": 44.87, "end": 45.37}, {"w": "لا", "start": 45.37, "end": 45.53}, {"w": "تنسوا", "start": 45.53, "end": 45.86}, {"w": "تشتركوا", "start": 45.86, "end": 46.3}, {"w": "بالقناة", "start": 46.3, "end": 46.8}, {"w": "وتابع", "start": 46.8, "end": 47.13}, {"w": "قناة", "start": 47.13, "end": 47.4}, {"w": "ميد", "start": 47.4, "end": 47.62}, {"w": "برو", "start": 47.62, "end": 47.9}, {"w": "حالات", "start": 47.9, "end": 48.23}, {"w": "أغرب", "start": 48.23, "end": 48.51}, {"w": "داخل", "start": 48.51, "end": 48.78}, {"w": "تطبيق", "start": 48.78, "end": 49.11}, {"w": "ميد", "start": 49.11, "end": 49.33}, {"w": "برو", "start": 49.33, "end": 49.61}, {"w": "التطبيق", "start": 49.61, "end": 50.05}, {"w": "موجود", "start": 50.05, "end": 50.38}, {"w": "في", "start": 50.38, "end": 50.54}, {"w": "البايو", "start": 50.54, "end": 50.98}];
+const PARA_OF=[0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 11, 11, 11, 11, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12];
+const SCENE_T=[0.3, 5.04, 9.36, 13.19, 16.94, 20.06, 23.32, 26.97, 30.8, 33.49, 37.04, 39.73, 44.38];
+const DATA={"series": "مطبخ التشخيص", "coverQ": "قرمشة صحية؟!", "coverW": "فلافل المطبخ", "color": "#c98a1b", "chips": [["حمص وفول", "بروتين نباتي"], ["قلي عميق", "زيت وسعرات"], ["فرن هوائي", "أخف غالباً"], ["ألياف بقول", "شبع أطول"]], "cards": [["عشرون قرصاً", "إفراط واضح"], ["سلطة خضار", "توازن الوجبة"], ["طحينة معتدلة", "دهون محسوبة"], ["ماء كافٍ", "هضم مريح"]], "characters": ["الفلافل", "زقزوق"], "skillLabel": "مهارة anatomy — شكلها الأصلي المتحرك"};
+const cv=document.getElementById('c');const g=cv.getContext('2d');
+const logo=new Image();let logoReady=false;logo.onload=()=>{logoReady=true;};logo.src='assets/logo.png';
+
+const D=DATA;
+const C={maroon:"#7a1e2b",maroonD:"#4a0f1a",gold:"#c9972b",goldHi:"#f2c14e",cream:"#fff4dc",ink:"#241726",paper:"#f6efe3"};
+function rr(x,y,w,h,r,fill,stroke,lw){g.beginPath();g.roundRect(x,y,w,h,r);if(fill){g.fillStyle=fill;g.fill();}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw||5;g.stroke();}}
+function txt(s,x,y,size,color,weight){g.save();g.direction="rtl";g.font=(weight||700)+" "+size+"px Thmanyah, sans-serif";g.fillStyle=color;g.textAlign="center";g.textBaseline="middle";g.fillText(s,x,y);g.restore();}
+function pop(lt,delay){const u=Math.min(1,Math.max(0,(lt-delay)/0.35));return 1-Math.pow(1-u,3);}
+function paraAt(t){let p=0;for(let i=0;i<SCENE_T.length;i++)if(t>=SCENE_T[i])p=i;return p;}
+window.renderFrame=function(t){
+  const si=paraAt(t), lt=t-SCENE_T[si];
+  // ivory paper bg with maroon/gold accents (impeccable wave6)
+  const grad=g.createLinearGradient(0,0,0,H);grad.addColorStop(0,"#fbf6ea");grad.addColorStop(1,"#f0e2c8");
+  g.fillStyle=grad;g.fillRect(0,0,W,H);
+  g.fillStyle=D.color;g.fillRect(0,0,W,18);
+  // header banner
+  const hu=pop(lt,0.05);
+  g.save();g.translate(540,175);g.scale(0.92+0.08*hu,0.92+0.08*hu);g.translate(-540,-175);
+  rr(45,55,990,240,48,C.maroon,C.gold,6);
+  txt(D.coverW,540,140,92,C.cream,900);
+  txt(D.coverQ+" — "+D.series,540,240,52,C.goldHi);
+  g.restore();
+  // figure window: transparent hole showing recorded original figure video
+  g.clearRect(40,330,1000,690);
+  rr(40,330,1000,690,36,null,C.gold,7);
+  rr(40,330,1000,64,36,"rgba(36,23,38,.88)",null,0);
+  txt(D.skillLabel,540,363,40,C.cream);
+  // chips/cards card
+  let card=null,cardFill="#ffffff";
+  if(si===0){card=D.chips[0];cardFill="#fff3b0";}
+  else if(si>=1&&si<=10){const idx=(si-1)>>1;card=(si%2===1)?D.chips[idx]:D.cards[idx];cardFill=(si%2===1)?"#ffffff":"#fff3b0";}
+  else if(si===11){card=D.chips[3];cardFill="#fff3b0";}
+  if(si===12){
+    rr(70,1060,940,300,52,C.maroon,C.gold,7);
+    txt("اشتركوا بالقناة!",540,1155,96,C.cream,900);
+    txt("تابع قناة ميد برو",540,1275,72,C.goldHi,900);
+    if(logoReady)g.drawImage(logo,440,700,200,200);
+  }else if(card){
+    const cu=pop(lt,0.25);
+    g.save();g.translate(540,1195);g.scale(0.94+0.06*cu,0.94+0.06*cu);g.translate(-540,-1195);
+    rr(70,1055,940,280,48,cardFill,D.color,6);
+    txt(card[0],540,1145,76,C.maroonD,900);
+    txt(card[1],540,1255,62,"#33302e");
+    g.restore();
+  }
+  // speaker capsules (voice matches character gender/age, meta documented)
+  const speaker=(si>=1&&si<=10)?(si%2===1?0:1):(si===11?0:-1);
+  [[D.characters[0],300,C.maroon,0],[D.characters[1],780,"#2f6f6a",1]].forEach(([name,x,col,i])=>{
+    const on=speaker===i||si===12;
+    g.save();g.font="700 42px Thmanyah, sans-serif";
+    const w=Math.min(440,g.measureText(name).width+76);
+    rr(x-w/2,1372,w,76,38,on?col:"rgba(36,23,38,.35)",on?C.gold:null,on?5:0);
+    txt(name,x,1412,42,C.cream);
+    if(on){g.beginPath();g.arc(x,1352,10+Math.sin(t*6)*2.5,0,7);g.fillStyle=C.gold;g.fill();}
+    g.restore();
+  });
+  // Med Pro pill separated above captions
+  rr(290,1508,500,50,25,C.maroon,4);
+  g.save();g.direction="ltr";g.font="700 32px Thmanyah, sans-serif";g.fillStyle=C.cream;
+  g.textAlign="center";g.textBaseline="middle";g.fillText("Med Pro • تابع قناة ميد برو",540,1535);g.restore();
+  // word captions, page of 3, active gold + filling underline
+  const words=WORDS.filter((w,i)=>PARA_OF[i]===si);
+  if(words.length){
+    const idx=words.findIndex(w=>t>=w.start-0.05&&t<w.end+0.25);
+    const cur=idx>=0?idx:(t<words[0].start?0:words.length-1);
+    const pageStart=Math.floor(cur/3)*3;
+    const page=words.slice(pageStart,pageStart+3);
+    rr(70,1592,940,150,42,"rgba(36,23,38,.92)",5);
+    g.save();g.font="700 64px Thmanyah, sans-serif";
+    const widths=page.map(w=>g.measureText(w.w).width);
+    const total=widths.reduce((a,b)=>a+b,0)+36*(page.length-1);
+    let x=540+total/2;
+    page.forEach((w,i)=>{
+      const active=pageStart+i===cur;
+      txt(w.w,x-widths[i]/2,1662,active?70:64,active?C.goldHi:C.cream);
+      if(active){const u=Math.min(1,Math.max(0,(t-w.start)/Math.max(.1,w.end-w.start)));
+        rr(x-widths[i],1712,widths[i]*u,8,4,C.gold,0);}
+      x-=widths[i]+36;
+    });
+    g.restore();
+  }
+  // scene dots bottom + progress
+  const dw=(SCENE_T.length-1)*46;
+  for(let i=0;i<SCENE_T.length;i++){g.beginPath();g.arc(540-dw/2+i*46,1838,i===si?11:6.5,0,7);
+    g.fillStyle=i===si?C.gold:"rgba(36,23,38,.4)";g.fill();}
+  g.fillStyle="rgba(36,23,38,.22)";g.fillRect(0,H-14,W,14);
+  g.fillStyle=C.gold;g.fillRect(0,H-14,W*Math.min(1,t/DURATION),14);
+};
+</script>
+<script>
+const proxy={t:0};const tl=gsap.timeline({paused:true});
+tl.to(proxy,{t:52.13,duration:52.13,ease:"none",onUpdate:()=>window.renderFrame(proxy.t)},0);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
+document.fonts.ready.then(()=>tl.seek(0));
+</script></body></html>
