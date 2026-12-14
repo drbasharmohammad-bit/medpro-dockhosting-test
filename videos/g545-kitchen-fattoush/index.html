@@ -1,0 +1,1066 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>@font-face{font-family:Thmanyah;src:url(assets/thmanyah-bold.otf);font-weight:400 900}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#b8d0ec}
+#root{position:relative;width:1080px;height:1920px}canvas{display:block;width:1080px;height:1920px}</style></head>
+<body><div id="root" data-composition-id="main" data-start="0" data-duration="51.06" data-fps="30" data-width="1080" data-height="1920">
+<canvas id="c" width="1080" height="1920"></canvas>
+<audio class="clip" data-start="0" data-duration="51.06" data-track-index="5" src="voice.mp3"></audio>
+</div>
+<script>const W=1080,H=1920,FPS=30,DURATION=51.06;
+const WORDS=[{"w": "صحن", "start": 0.35, "end": 0.67}, {"w": "فتوش", "start": 0.67, "end": 1.07}, {"w": "ملون", "start": 1.07, "end": 1.46}, {"w": "يقرمش", "start": 1.46, "end": 1.94}, {"w": "في", "start": 1.94, "end": 2.18}, {"w": "مطبخ", "start": 2.18, "end": 2.58}, {"w": "التشخيص", "start": 2.58, "end": 3.29}, {"w": "أنا", "start": 3.84, "end": 4.2}, {"w": "شيف", "start": 4.2, "end": 4.55}, {"w": "أبو", "start": 4.55, "end": 4.91}, {"w": "سماق", "start": 4.91, "end": 5.44}, {"w": "خضار", "start": 5.44, "end": 5.88}, {"w": "وخس", "start": 5.88, "end": 6.23}, {"w": "وسماق", "start": 6.23, "end": 6.76}, {"w": "وخبز", "start": 6.76, "end": 7.2}, {"w": "محمص", "start": 7.2, "end": 7.73}, {"w": "أنا", "start": 8.21, "end": 8.51}, {"w": "زقزوق", "start": 8.51, "end": 9.04}, {"w": "أزيد", "start": 9.04, "end": 9.41}, {"w": "الخبز", "start": 9.41, "end": 9.86}, {"w": "المقلي", "start": 9.86, "end": 10.38}, {"w": "والزيت", "start": 10.38, "end": 10.91}, {"w": "حتى", "start": 10.91, "end": 11.21}, {"w": "يلمع", "start": 11.21, "end": 11.58}, {"w": "الصحن", "start": 11.58, "end": 12.1}, {"w": "حينها", "start": 12.58, "end": 13.03}, {"w": "تتحول", "start": 13.03, "end": 13.47}, {"w": "السلطة", "start": 13.47, "end": 13.98}, {"w": "الخفيفة", "start": 13.98, "end": 14.57}, {"w": "إلى", "start": 14.57, "end": 14.86}, {"w": "سعرات", "start": 14.86, "end": 15.31}, {"w": "مقلية", "start": 15.31, "end": 15.82}, {"w": "أحمص", "start": 16.3, "end": 16.61}, {"w": "الخبز", "start": 16.61, "end": 16.99}, {"w": "بالفرن", "start": 16.99, "end": 17.42}, {"w": "بدل", "start": 17.42, "end": 17.67}, {"w": "القلي", "start": 17.67, "end": 18.11}, {"w": "قرمشة", "start": 18.59, "end": 19.11}, {"w": "أخف", "start": 19.11, "end": 19.46}, {"w": "وطعم", "start": 19.46, "end": 19.9}, {"w": "رائع", "start": 19.9, "end": 20.42}, {"w": "مع", "start": 20.42, "end": 20.68}, {"w": "زيت", "start": 20.68, "end": 21.03}, {"w": "زيتون", "start": 21.03, "end": 21.56}, {"w": "معتدل", "start": 21.56, "end": 22.17}, {"w": "والسماق", "start": 22.65, "end": 23.25}, {"w": "والليمون", "start": 23.25, "end": 24.01}, {"w": "مجرد", "start": 24.01, "end": 24.38}, {"w": "حموضة", "start": 24.38, "end": 24.91}, {"w": "نكهة", "start": 25.39, "end": 25.77}, {"w": "وحموضة", "start": 25.77, "end": 26.31}, {"w": "تقلل", "start": 26.31, "end": 26.69}, {"w": "حاجتك", "start": 26.69, "end": 27.14}, {"w": "للملح", "start": 27.14, "end": 27.6}, {"w": "والصلصات", "start": 27.6, "end": 28.28}, {"w": "الثقيلة", "start": 28.28, "end": 28.97}, {"w": "أضيف", "start": 29.45, "end": 29.83}, {"w": "خضاراً", "start": 29.83, "end": 30.35}, {"w": "أكثر", "start": 30.35, "end": 30.73}, {"w": "وخبزاً", "start": 30.73, "end": 31.26}, {"w": "أقل", "start": 31.26, "end": 31.63}, {"w": "تماماً", "start": 32.11, "end": 32.79}, {"w": "حجم", "start": 32.79, "end": 33.12}, {"w": "وشبع", "start": 33.12, "end": 33.55}, {"w": "وألياف", "start": 33.55, "end": 34.14}, {"w": "بلا", "start": 34.14, "end": 34.47}, {"w": "إفراط", "start": 34.47, "end": 35.07}, {"w": "فتوش", "start": 35.55, "end": 35.97}, {"w": "ذكي", "start": 35.97, "end": 36.39}, {"w": "خضار", "start": 36.39, "end": 36.82}, {"w": "كثيرة", "start": 36.82, "end": 37.33}, {"w": "وخبز", "start": 37.33, "end": 37.75}, {"w": "محمص", "start": 37.75, "end": 38.18}, {"w": "معتدل", "start": 38.18, "end": 38.77}, {"w": "مطبخي", "start": 39.25, "end": 39.75}, {"w": "يقول", "start": 39.75, "end": 40.25}, {"w": "حمّص", "start": 40.25, "end": 40.67}, {"w": "لا", "start": 40.67, "end": 40.92}, {"w": "تقلي", "start": 40.92, "end": 41.43}, {"w": "وكثّر", "start": 41.43, "end": 41.93}, {"w": "الخضار", "start": 41.93, "end": 42.6}, {"w": "اشتركوا", "start": 43.08, "end": 43.54}, {"w": "بالقناة", "start": 43.54, "end": 44.06}, {"w": "لا", "start": 44.06, "end": 44.23}, {"w": "تنسوا", "start": 44.23, "end": 44.57}, {"w": "تشتركوا", "start": 44.57, "end": 45.03}, {"w": "بالقناة", "start": 45.03, "end": 45.55}, {"w": "وتابع", "start": 45.55, "end": 45.89}, {"w": "قناة", "start": 45.89, "end": 46.18}, {"w": "ميد", "start": 46.18, "end": 46.41}, {"w": "برو", "start": 46.41, "end": 46.7}, {"w": "حالات", "start": 46.7, "end": 47.04}, {"w": "أغرب", "start": 47.04, "end": 47.33}, {"w": "داخل", "start": 47.33, "end": 47.62}, {"w": "تطبيق", "start": 47.62, "end": 47.96}, {"w": "ميد", "start": 47.96, "end": 48.19}, {"w": "برو", "start": 48.19, "end": 48.48}, {"w": "التطبيق", "start": 48.48, "end": 48.94}, {"w": "موجود", "start": 48.94, "end": 49.28}, {"w": "في", "start": 49.28, "end": 49.45}, {"w": "البايو", "start": 49.45, "end": 49.91}];
+const PARA_OF=[0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 11, 11, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12];
+const SCENE_T=[0.3, 3.79, 8.16, 12.53, 16.25, 18.54, 22.6, 25.34, 29.4, 32.06, 35.5, 39.2, 43.03];
+const DATA={"series": "مطبخ التشخيص", "seriesKey": "kitchen", "coverQ": "خفيفة أم مقلية؟!", "coverW": "الفتوش", "color": "#558b2f", "chips": [["خضار وخس", "ألياف وشبع"], ["خبز مقلي", "سعرات زائدة"], ["تحميص فرن", "قرمشة أخف"], ["سماق وليمون", "ملح أقل"]], "cards": [["خطة زقزوق", "زيت يلمع؟"], ["الحقيقة", "اعتدال يربح"], ["زيت زيتون", "كمية محسوبة"], ["صحن ملون", "فيتامينات متنوعة"]], "characters": ["شيف أبو سماق", "زقزوق"]};
+const cv=document.getElementById('c');const g=cv.getContext('2d');
+const logo=new Image();let logoReady=false;logo.onload=()=>{logoReady=true;};logo.src='assets/logo.png';
+// ../../skills/claude-animated-shorts-mromi/templates/bridge/toon.ts
+var INK = "#241726";
+var SKIN = "#ffe2c2";
+var WHITE = "#ffffff";
+var MOUTH = "#5a1e28";
+var TONGUE = "#e86e78";
+var SH_SKIN = [0.96, 0.86, 0.84];
+var SH_CLOTH = [0.64, 0.66, 0.74];
+var SH_FELT = [0.62, 0.62, 0.7];
+var rad = (d) => d * Math.PI / 180;
+var clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+var mul = (c, m) => {
+  const n = parseInt(c.slice(1), 16);
+  const ch = (v, k) => Math.min(255, Math.round(v * k)).toString(16).padStart(2, "0");
+  return `#${ch(n >> 16 & 255, m[0])}${ch(n >> 8 & 255, m[1])}${ch(n & 255, m[2])}`;
+};
+var shade = (c, k) => mul(c, [k, k, k]);
+var mix = (a, b, t) => {
+  const A = parseInt(a.slice(1), 16), B = parseInt(b.slice(1), 16);
+  const ch = (s) => Math.round((A >> s & 255) * (1 - t) + (B >> s & 255) * t).toString(16).padStart(2, "0");
+  return `#${ch(16)}${ch(8)}${ch(0)}`;
+};
+var rnd = (seed, k) => {
+  const x = Math.sin(seed * 127.1 + k * 311.7) * 43758.5453;
+  return x - Math.floor(x);
+};
+var rotPts = (pts, a, cx, cy) => pts.map(([x, y]) => [cx + (x - cx) * Math.cos(a) - (y - cy) * Math.sin(a), cy + (x - cx) * Math.sin(a) + (y - cy) * Math.cos(a)]);
+var rotAbout = (q, a, c) => rotPts([q], a, c[0], c[1])[0];
+var lerp2 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+var curve = (a, k, b, n = 10) => {
+  const c = [2 * k[0] - (a[0] + b[0]) / 2, 2 * k[1] - (a[1] + b[1]) / 2], out = [];
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, s = 1 - t;
+    out.push([s * s * a[0] + 2 * s * t * c[0] + t * t * b[0], s * s * a[1] + 2 * s * t * c[1] + t * t * b[1]]);
+  }
+  return out;
+};
+var RIFLEMAN = { jacket: "#357650", pants: "#3d4440", boots: INK, hat: "shako", belt: "#f1efe6", buttons: "#d9dde0", rifle: true };
+var OFFICER = { ...RIFLEMAN, hat: "shako_tall", buttons: "#e8c45a", sash: "#c0353a", sword: true, moustache: "#4a3020", rifle: false, belt: null, build: "stout" };
+var Pen = class {
+  g;
+  ol = 12;
+  /** [angle, cx, cy] rotation about (cx, cy), optional post-translation [.., dx, dy] */
+  rot = null;
+  constructor(g2) {
+    this.g = g2;
+  }
+  P(x, y) {
+    if (!this.rot) return [x, y];
+    const r = this.rot, a = r[0], cx = r[1], cy = r[2], dx = r.length > 3 ? r[3] : 0, dy = r.length > 4 ? r[4] : 0, c = Math.cos(a), s = Math.sin(a);
+    return [cx + (x - cx) * c - (y - cy) * s + dx, cy + (x - cx) * s + (y - cy) * c + dy];
+  }
+  path(pts, close) {
+    const g2 = this.g;
+    g2.beginPath();
+    pts.forEach((p, i) => {
+      const [x, y] = this.P(p[0], p[1]);
+      if (i) g2.lineTo(x, y);
+      else g2.moveTo(x, y);
+    });
+    if (close) g2.closePath();
+  }
+  /** filled shape with an ink outline; fill=null draws the outline only */
+  poly(pts, fill, ol) {
+    const g2 = this.g, w = ol ?? this.ol;
+    this.path(pts, true);
+    if (fill) {
+      g2.fillStyle = fill;
+      g2.fill();
+    }
+    if (w) {
+      g2.lineWidth = w;
+      g2.strokeStyle = INK;
+      g2.lineJoin = "round";
+      g2.stroke();
+    }
+  }
+  ell(cx, cy, rx, ry, fill, ol, a0 = 0, a1 = 360, rot = 0) {
+    this.poly(ellPts(cx, cy, rx, ry, a0, a1, rot), fill, ol);
+  }
+  /** thick round-capped limb with an ink rim (effects, rope) */
+  line(pts, fill, w, ink = true) {
+    const g2 = this.g;
+    g2.lineCap = "round";
+    g2.lineJoin = "round";
+    if (ink) {
+      this.path(pts, false);
+      g2.strokeStyle = INK;
+      g2.lineWidth = w + 2 * this.ol * 0.9;
+      g2.stroke();
+    }
+    this.path(pts, false);
+    g2.strokeStyle = fill;
+    g2.lineWidth = w;
+    g2.stroke();
+  }
+  stroke(pts, w, fill = INK) {
+    const g2 = this.g;
+    g2.lineCap = "round";
+    g2.lineJoin = "round";
+    this.path(pts, false);
+    g2.strokeStyle = fill;
+    g2.lineWidth = w;
+    g2.stroke();
+  }
+  arc(cx, cy, rx, ry, a0, a1, w, fill = INK) {
+    const pts = [];
+    for (let i = 0; i <= 24; i++) pts.push([cx + rx * Math.cos(rad(a0 + (a1 - a0) * i / 24)), cy + ry * Math.sin(rad(a0 + (a1 - a0) * i / 24))]);
+    this.stroke(pts, w, fill);
+  }
+  dot(cx, cy, r, fill = INK) {
+    const [x, y] = this.P(cx, cy);
+    this.g.beginPath();
+    this.g.arc(x, y, r, 0, Math.PI * 2);
+    this.g.fillStyle = fill;
+    this.g.fill();
+  }
+  /** draw with a closed shape as clip */
+  clip(pts, fn) {
+    const g2 = this.g;
+    g2.save();
+    this.path(pts, true);
+    g2.clip();
+    fn();
+    g2.restore();
+  }
+  /** flat fill + soft crescent on the side away from the light (light = canvas angle the light comes FROM).
+   *  Radial ramp centred `shift` R toward the light: flat out to ~0.6 R on the far side, full shadow by ~0.8 R. */
+  shadedFill(pts, base, shadow, light, R, shift = 0.45, r0 = 1.05, r1 = 1.25) {
+    const g2 = this.g, n = pts.length;
+    let cx = 0, cy = 0;
+    for (const [x, y] of pts) {
+      cx += x / n;
+      cy += y / n;
+    }
+    const [gx, gy] = this.P(cx + Math.cos(light) * shift * R, cy + Math.sin(light) * shift * R);
+    const gr = g2.createRadialGradient(gx, gy, 0, gx, gy, r1 * R);
+    gr.addColorStop(0, base);
+    gr.addColorStop(r0 / r1, base);
+    gr.addColorStop(1, shadow);
+    this.path(pts, true);
+    g2.fillStyle = gr;
+    g2.fill();
+  }
+  /** broad gradient across a shape along the light: lit edge = base, far edge = shadow (torsos, coats) */
+  gradFill(pts, base, shadow, light, flat = 0.22) {
+    const g2 = this.g, dx = Math.cos(light), dy = Math.sin(light), n = pts.length;
+    let cx = 0, cy = 0, lo = Infinity, hi = -Infinity;
+    for (const [x, y] of pts) {
+      cx += x / n;
+      cy += y / n;
+      const d = x * dx + y * dy;
+      lo = Math.min(lo, d);
+      hi = Math.max(hi, d);
+    }
+    const dc = cx * dx + cy * dy;
+    const [ax, ay] = this.P(cx + dx * (hi - dc), cy + dy * (hi - dc)), [bx, by] = this.P(cx + dx * (lo - dc), cy + dy * (lo - dc));
+    const gr = g2.createLinearGradient(ax, ay, bx, by);
+    gr.addColorStop(0, base);
+    gr.addColorStop(flat, base);
+    gr.addColorStop(1, shadow);
+    this.path(pts, true);
+    g2.fillStyle = gr;
+    g2.fill();
+  }
+  /** thick-thin ink ring: w(θ) = w0 (1 + k cos(θ − thick)), θ from the contour centroid (canvas angles) */
+  inkRing(pts, w0, thick, k = 0.45, col = INK) {
+    const n = pts.length;
+    let cx = 0, cy = 0;
+    for (const [x, y] of pts) {
+      cx += x / n;
+      cy += y / n;
+    }
+    const out = [], inn = [];
+    pts.forEach((q, i) => {
+      const a = pts[(i + n - 1) % n], b = pts[(i + 1) % n];
+      let nx = b[1] - a[1], ny = a[0] - b[0];
+      const l = Math.hypot(nx, ny) || 1;
+      nx /= l;
+      ny /= l;
+      const h = 0.5 * w0 * (1 + k * Math.cos(Math.atan2(q[1] - cy, q[0] - cx) - thick));
+      out.push([q[0] + nx * h, q[1] + ny * h]);
+      inn.push([q[0] - nx * h, q[1] - ny * h]);
+    });
+    const g2 = this.g;
+    const trace = (r) => {
+      r.forEach(([x0, y0], i) => {
+        const [x, y] = this.P(x0, y0);
+        if (i) g2.lineTo(x, y);
+        else g2.moveTo(x, y);
+      });
+      g2.closePath();
+    };
+    g2.beginPath();
+    trace(out);
+    trace(inn.reverse());
+    g2.fillStyle = col;
+    g2.fill("evenodd");
+  }
+  /** flat strap with a thin ink rim (cross belts, sash, rifle, handles) */
+  band(pts, fill, w, rim, cap = "butt") {
+    const g2 = this.g;
+    g2.lineCap = cap;
+    g2.lineJoin = "round";
+    this.path(pts, false);
+    g2.strokeStyle = INK;
+    g2.lineWidth = w + 2 * rim;
+    g2.stroke();
+    this.path(pts, false);
+    g2.strokeStyle = fill;
+    g2.lineWidth = w;
+    g2.stroke();
+    g2.lineCap = "round";
+  }
+};
+var ellPts = (cx, cy, rx, ry, a0 = 0, a1 = 360, rot = 0, n = 48) => {
+  const r = rad(rot), pts = [];
+  for (let i = 0; i <= n; i++) {
+    const a = rad(a0 + (a1 - a0) * i / n), x = rx * Math.cos(a), y = ry * Math.sin(a);
+    pts.push([cx + x * Math.cos(r) - y * Math.sin(r), cy + x * Math.sin(r) + y * Math.cos(r)]);
+  }
+  return pts;
+};
+var taper = (p, a, b, wa, wb, col = INK) => {
+  const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
+  p.poly([
+    [a[0] + nx * wa / 2, a[1] + ny * wa / 2],
+    [b[0] + nx * wb / 2, b[1] + ny * wb / 2],
+    [b[0] - nx * wb / 2, b[1] - ny * wb / 2],
+    [a[0] - nx * wa / 2, a[1] - ny * wa / 2]
+  ], col, 0);
+  p.dot(a[0], a[1], wa / 2, col);
+  p.dot(b[0], b[1], wb / 2, col);
+};
+var blobPts = (cx, cy, B, n = 72) => {
+  const ph = [rnd(B.seed, 11), rnd(B.seed, 12), rnd(B.seed, 13)].map((v) => v * Math.PI * 2);
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    const t = i / n * Math.PI * 2, c = Math.cos(t), s = Math.sin(t), e = 2 / (s < 0 ? B.nTop : B.nBot);
+    let X = Math.sign(c) * Math.abs(c) ** e;
+    const Y = Math.sign(s) * Math.abs(s) ** e;
+    X *= (1 + B.egg * Y) * (1 + B.asym * Math.sign(X));
+    const r = 1 + B.noise * (Math.cos(2 * t + ph[0]) + 0.7 * Math.cos(3 * t + ph[1]) + 0.5 * Math.cos(4 * t + ph[2]));
+    const x = B.a * X * r, y = B.b * Y * r;
+    pts.push([cx + x * Math.cos(B.rot) - y * Math.sin(B.rot), cy + x * Math.sin(B.rot) + y * Math.cos(B.rot)]);
+  }
+  return pts;
+};
+var headBlob = (seed, a = 118, facing = 0) => ({
+  a,
+  b: a * (0.94 + 0.08 * (rnd(seed, 1) - 0.5)),
+  nTop: 1.75 + 0.3 * (rnd(seed, 2) - 0.5),
+  nBot: 2.3 + 0.3 * (rnd(seed, 3) - 0.5),
+  egg: -0.12 + 0.06 * (rnd(seed, 4) - 0.5),
+  asym: (0.06 + 0.04 * rnd(seed, 5)) * (facing || (rnd(seed, 6) < 0.5 ? -1 : 1)),
+  rot: rad(8 * (rnd(seed, 7) - 0.5)),
+  noise: 8e-3,
+  seed
+});
+var thickAngle = (light) => Math.atan2(-Math.sin(light) + 0.8, -Math.cos(light));
+var DEF_LIGHT = rad(-120);
+var FACE = {
+  neutral: { eye: ["lid", "lid"], brow: [0, -1], mouth: "dash" },
+  stern: { eye: ["lid", "lid"], brow: [3, -2], mouth: "frown" },
+  grin: { eye: ["happy", "happy"], brow: [-3, -3], mouth: "grin" },
+  laugh: { eye: ["squeeze", "squeeze"], brow: [-4, -4], mouth: "laugh" },
+  whistle: { eye: ["dash", "dash"], brow: [-2, -4], mouth: "o" },
+  nervous: { eye: ["small", "small"], brow: [-3, 2], mouth: "wave" },
+  shock: { eye: ["shock", "shock"], brow: [-7, -6], mouth: "O" },
+  relief: { eye: ["happy", "happy"], brow: [-2, 1], mouth: "smileWide" },
+  relief_open: { eye: ["happy", "happy"], brow: [-2, 1], mouth: "grin" },
+  dazed: { eye: ["spiral", "spiral"], brow: [-3, 2], mouth: "wave" },
+  pained: { eye: ["squeeze", "lid"], brow: [-3, 2], mouth: "teeth" },
+  smile: { eye: ["dot", "dot"], brow: [0, -1], mouth: "smirk" },
+  smile_closed: { eye: ["happy", "happy"], brow: [0, -1], mouth: "smile" },
+  lick: { eye: ["dot", "dot"], brow: [0, -1], mouth: "lick" }
+};
+var halfLid = (k) => k === "dot" || k === "small" ? "lid" : k === "lid" ? "slit" : k === "shock" ? "shockHalf" : k;
+var eyeKind = (k, lid) => lid >= 1 && k !== "happy" && k !== "squeeze" && k !== "spiral" ? "dash" : lid > 0 ? halfLid(k) : k;
+var lidOf = (b) => b === true ? 1 : Number(b) || 0;
+var eye = (p, kind, x, ey, u, side, look, skin) => {
+  const lx = x + look * 3 * u, lw = 3.8 * u;
+  switch (kind) {
+    case "dot":
+      p.ell(lx, ey, 3.8 * u, 5.5 * u, INK, 0);
+      break;
+    case "small":
+      p.ell(lx, ey, 3 * u, 4.4 * u, INK, 0);
+      break;
+    case "lid":
+      p.ell(lx, ey - u, 7 * u, 6 * u, INK, 0, 0, 180);
+      p.stroke([[x - 9 * u, ey - u], [x + 9 * u, ey - u]], lw);
+      break;
+    case "slit":
+      p.ell(lx, ey, 7 * u, 2.6 * u, INK, 0, 0, 180);
+      p.stroke([[x - 9 * u, ey], [x + 9 * u, ey]], lw);
+      break;
+    case "happy":
+      p.arc(x, ey + 3 * u, 8 * u, 6 * u, 200, 340, lw);
+      break;
+    case "dash":
+      p.stroke([[x - 8.5 * u, ey], [x + 8.5 * u, ey]], lw);
+      break;
+    case "squeeze":
+      p.stroke([[x + 6 * u * side, ey - 5 * u], [x - 6 * u * side, ey], [x + 6 * u * side, ey + 5 * u]], lw);
+      break;
+    case "shock":
+    case "shockHalf":
+      p.ell(x, ey, 11 * u, 11 * u, WHITE, 2.6 * u);
+      p.dot(lx - side * 1.5 * u, ey + 1.5 * u, 3 * u);
+      if (kind === "shockHalf") {
+        p.ell(x, ey, 11 * u, 11 * u, skin, 0, 180, 360);
+        p.stroke([[x - 11 * u, ey], [x + 11 * u, ey]], 2.6 * u);
+      }
+      break;
+    default: {
+      const s = [];
+      for (let t = 1; t < 15; t++) s.push([x + Math.cos(t * 0.9) * t * 0.55 * u, ey + Math.sin(t * 0.9) * t * 0.55 * u]);
+      p.stroke(s, 2.4 * u);
+    }
+  }
+};
+var dmouth = (p, mx, y, rx, ry, u, tongue = false) => {
+  p.ell(mx, y, rx, ry, MOUTH, 0, 0, 180);
+  p.clip([[mx - rx, y], [mx + rx, y], [mx + rx, y + 3 * u], [mx - rx, y + 3 * u]], () => p.ell(mx, y, rx, ry, WHITE, 0, 0, 180));
+  if (tongue) p.ell(mx + 2 * u, y + 0.62 * ry, 0.4 * rx, 0.28 * ry, TONGUE, 0);
+  p.ell(mx, y, rx, ry, null, 3 * u, 0, 180);
+};
+var mouth = (p, kind, mx, my, u, k = 1) => {
+  const mw = 4 * u;
+  switch (kind) {
+    case "dash":
+      p.stroke([[mx - 5.5 * u * k, my], [mx + 5.5 * u * k, my - 0.8 * u]], mw);
+      break;
+    case "frown":
+      p.arc(mx, my + 3 * u, 6.5 * u * k, 3.5 * u, 200, 340, mw);
+      break;
+    case "smirk":
+      p.arc(mx + u, my - 3 * u, 7 * u * k, 4 * u, 10, 150, mw);
+      break;
+    case "smile":
+      p.arc(mx, my - 3 * u, 8 * u * k, 4.5 * u, 20, 160, mw);
+      break;
+    case "smileWide":
+      p.arc(mx, my - 4 * u, 11 * u * k, 6 * u, 15, 165, mw);
+      break;
+    case "grin":
+      dmouth(p, mx, my - u, 12 * u * k, 8 * u, u);
+      break;
+    case "laugh":
+      dmouth(p, mx, my, 16 * u * k, 11 * u, u, true);
+      break;
+    case "o":
+      p.ell(mx + 4 * u, my, 3.5 * u, 4 * u, MOUTH, 2.8 * u);
+      break;
+    case "O":
+      p.ell(mx, my + 2 * u, 9 * u * k, 11 * u, MOUTH, 3.2 * u);
+      break;
+    case "wave": {
+      const s = [];
+      for (let i = 0; i <= 12; i++) s.push([mx - 9 * u * k + i * 1.5 * u * k, my + 1.5 * u * Math.sin(i * 1.3)]);
+      p.stroke(s, 3 * u);
+      break;
+    }
+    case "teeth":
+      p.poly([[mx - 12 * u * k, my - 4 * u], [mx + 12 * u * k, my - 4 * u], [mx + 11 * u * k, my + 4 * u], [mx - 11 * u * k, my + 4 * u]], WHITE, 3 * u);
+      for (const j of [-1, 0, 1]) p.stroke([[mx + j * 6 * u * k, my - 4 * u], [mx + j * 6 * u * k, my + 4 * u]], 1.5 * u);
+      break;
+    case "lick":
+      p.arc(mx, my - 3 * u, 8 * u * k, 4.5 * u, 20, 160, mw);
+      p.ell(mx + 6 * u * k, my + 3 * u, 3.6 * u, 4.6 * u, TONGUE, 2.4 * u);
+      break;
+  }
+};
+var faceFront = (p, cx, cy, W2, expr, facing, look, lid, brim, skin, moustache, stout = false) => {
+  const u = W2 / 100, F = FACE[expr], fx = cx + 7 * u * facing;
+  const ex = (F.eye[0] === "shock" ? 12 : 13) * u, ey = cy;
+  for (const side of [-1, 1]) {
+    const x = fx + side * ex;
+    const kind = eyeKind(F.eye[(facing ? side === facing : side > 0) ? 1 : 0], lid);
+    eye(p, kind, x, ey, u, side, look, skin);
+    const [dI, dO] = F.brow, by = ey - (brim ? 17 : 20) * u;
+    if (kind === "shock" || kind === "shockHalf") p.arc(x, by - 6 * u, 9 * u, 3 * u, 200, 340, 4 * u);
+    else taper(p, [x - side * 8.5 * u, by + dI * u], [x + side * 8.5 * u, by + dO * u], 5 * u, 2.5 * u);
+  }
+  const mx = cx + 8 * u * facing, my = cy + 20 * u;
+  mouth(p, F.mouth, mx, my, u);
+  if (moustache) for (const s of [-1, 1])
+    taper(p, [mx + s * 1.5 * u, cy + 12.5 * u], [mx + s * (stout ? 19 : 15) * u, cy + (stout ? 10.5 : 15) * u], stout ? 5.5 * u : 4.5 * u, 1.6 * u, moustache);
+  if (expr === "nervous") p.ell(cx + 40 * u * (facing || 1), cy - 22 * u, 3 * u, 5 * u, "#9fd4ff", 2 * u);
+};
+var BONNET = "#e9cf8f";
+var BONNET_BRIM = "#d6b46a";
+var hatBehind = (p, o, H2, cx, hc, light, thick, ow, side) => {
+  if (o.hat !== "bonnet") return;
+  const bb = blobPts(cx - (side ? 12 : 0) * (H2.a / 50), hc - 0.07 * 2 * H2.b, { ...H2, a: H2.a * 1.17, b: H2.b * 1.13, asym: 0, egg: 0.04, seed: H2.seed + 3 });
+  p.shadedFill(bb, BONNET, mul(BONNET, SH_CLOTH), light, H2.a * 1.17);
+  p.inkRing(bb, ow * 0.85, thick);
+};
+var hatOn = (p, o, hp, H2, cx, hc, light, seed, facing, side) => {
+  const W2 = 2 * H2.a, HH = 2 * H2.b, u = W2 / 100, crown = hc - H2.b, ow = 0.85 * 5 * u;
+  const a = H2.rot + rad(4 * (rnd(seed, 20) - 0.5));
+  const R = (pts) => rotPts(pts, a, cx, hc);
+  const sag = (yb, wb) => {
+    const base = [];
+    for (let i = 0; i <= 12; i++) {
+      const t = i / 12;
+      base.push([cx + wb * (2 * t - 1), yb + 3 * u * (1 - (2 * t - 1) ** 2)]);
+    }
+    return base;
+  };
+  if (o.hat === "shako" || o.hat === "shako_tall") {
+    const tall = o.hat === "shako_tall", yb = crown + 0.25 * HH, ht = (tall ? 0.66 : 0.56) * HH, wb = 46 * u, wt = 52 * u;
+    const body = R([...sag(yb, wb).reverse(), [cx - wt, yb - ht], [cx + wt, yb - ht]]);
+    p.shadedFill(body, "#3a3d47", "#24262d", light, wt, 0.4);
+    if (tall) p.clip(body, () => p.band(R([[cx - wt - 5 * u, yb - ht + 0.07 * HH], [cx + wt + 5 * u, yb - ht + 0.07 * HH]]), "#e8c45a", 0.06 * HH, 1.5 * u));
+    p.poly(body, null, ow);
+    const deg = a * 180 / Math.PI;
+    if (side) {
+      p.poly(R([[cx + 36 * u, yb - 1 * u], [cx + 60 * u, yb + 8 * u], [cx + 34 * u, yb + 6 * u]]), "#16171b", 2.5 * u);
+      const [tx, ty] = R([[cx + 24 * u, yb - ht - 6 * u]])[0];
+      p.ell(tx, ty, 7 * u, 7 * u, "#2b7a4b", 2.5 * u);
+    } else {
+      const [px, py] = R([[cx + 3 * u * facing, yb + 3 * u]])[0];
+      p.ell(px, py, 34 * u, 0.045 * HH, "#16171b", 2.5 * u, 0, 180, deg);
+      const [bx, by] = R([[cx, yb - 0.45 * ht]])[0];
+      p.ell(bx, by, 7 * u, 6 * u, tall ? "#e8c45a" : "#c9ccd2", 2 * u, 0, 360, deg);
+      p.arc(bx, by, 3.5 * u, 2.8 * u, 200, 500, 1.6 * u);
+      const [tx, ty] = R([[cx, yb - ht - 6 * u]])[0];
+      p.ell(tx, ty, 7 * u, 7 * u, "#2b7a4b", 2.5 * u);
+    }
+  } else if (o.hat === "cap" || o.hat === "hair") {
+    const cut = crown + (o.hat === "cap" ? 0.3 : 0.42) * HH;
+    const keep = (x, y) => y < cut || side && o.hat === "hair" && x < cx - 6 * u && y < hc + 0.42 * H2.b;
+    const n = hp.length, startIdx = Math.max(0, hp.findIndex(([x, y], i) => keep(x, y) && !keep(hp[(i + n - 1) % n][0], hp[(i + n - 1) % n][1])));
+    const arc = [...hp.slice(startIdx), ...hp.slice(0, startIdx)].filter(([x, y]) => keep(x, y)).map(([x, y]) => [cx + (x - cx) * 1.03, hc + (y - hc) * 1.03]);
+    if (arc.length < 3) return;
+    if (o.hat === "hair") {
+      const [x0, y0] = arc[arc.length - 1], [x1, y1] = arc[0];
+      for (let i = 1; i < 6; i++) arc.push([x0 + (x1 - x0) * i / 6, y0 + (y1 - y0) * i / 6 + (i % 2 ? 4 * u : 0)]);
+    }
+    const col = o.hat === "cap" ? o.cap : o.hair;
+    p.shadedFill(arc, col, mul(col, SH_FELT), light, H2.a, 0.35);
+    p.poly(arc, null, ow);
+    if (o.hat === "hair") {
+      const s = side ? -1 : facing || 1;
+      p.stroke([[cx + s * 10 * u, cut - 30 * u], [cx + s * 2 * u, cut - 12 * u]], 1.2 * u);
+    }
+    if (o.hat === "cap") {
+      const deg = a * 180 / Math.PI;
+      if (side) p.poly(R([[cx + 40 * u, cut - 2 * u], [cx + 74 * u, cut + 4 * u], [cx + 40 * u, cut + 6 * u]]), shade(col, 0.8), ow);
+      else {
+        const s = facing || (rnd(seed, 21) < 0.5 ? -1 : 1), [px, py] = R([[cx + s * 4 * u, cut + 1.5 * u]])[0];
+        p.ell(px, py, 32 * u, 0.06 * HH, shade(col, 0.8), ow, 0, 180, deg);
+      }
+    }
+  } else if (o.hat === "tophat") {
+    const yb = crown + 0.22 * HH, ht = 0.8 * HH, wb = 0.31 * W2, wt = 0.33 * W2, col = "#2e2a36";
+    const body = R([...sag(yb, wb).reverse(), [cx - wt, yb - ht], [cx + wt, yb - ht]]);
+    p.shadedFill(body, col, mul(col, SH_FELT), light, wt, 0.4);
+    p.clip(body, () => p.band(R([[cx - wt - 4 * u, yb - 0.13 * HH], [cx + wt + 4 * u, yb - 0.13 * HH]]), shade(o.jacket, 0.9), 0.14 * HH, 0.8 * u));
+    p.poly(body, null, ow);
+    const [bx, by] = R([[cx, yb + 1 * u]])[0];
+    p.ell(bx, by, 0.45 * W2, 0.05 * HH, "#1d1b22", ow, 0, 360, a * 180 / Math.PI);
+  } else if (o.hat === "bonnet") {
+    const [bx, by] = R([[cx + (side ? 6 * u : 0), crown + 0.16 * HH]])[0];
+    p.arc(bx, by, 0.5 * W2, 0.2 * HH, 200, 340, 7 * u, BONNET_BRIM);
+    p.arc(bx, by, 0.5 * W2 + 3.5 * u, 0.2 * HH + 3.5 * u, 200, 340, 1.2 * u);
+    const cy = hc + H2.b * 0.98;
+    p.stroke([[cx - 14 * u, cy - 4 * u], [cx, cy + 2 * u], [cx + 14 * u, cy - 4 * u]], 2 * u, BONNET_BRIM);
+  }
+};
+var BUILD = {
+  adult: { a: 118, torso: 1.1, legs: 1.4, tw: 0.8 },
+  stout: { a: 118, torso: 1.15, legs: 1.32, tw: 0.92 },
+  kid: { a: 112, torso: 0.85, legs: 1, tw: 0.72 }
+};
+var footStroke = (p, a, b, w, col) => {
+  if (col !== INK) p.stroke([a, b], w + 3, INK);
+  p.stroke([a, b], w, col);
+};
+var bodyFront = (p, o, opts) => {
+  const {
+    phase = 0,
+    expr = "neutral",
+    mode = "march",
+    look = 0,
+    blink: blink2 = false,
+    lift = 60,
+    prop = null,
+    tilt = 0,
+    headTilt = 0,
+    wave,
+    light = DEF_LIGHT,
+    facing = 0,
+    seed = 1
+  } = opts;
+  const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink2);
+  const H2 = headBlob(seed, Bd.a, facing), W2 = 2 * H2.a, HH = 2 * H2.b, u = W2 / 100;
+  const tall = (1 + Bd.torso + Bd.legs) * HH, sole = 975;
+  const bob = mode === "march" ? 0.025 * tall * Math.cos(2 * two * phase) : mode === "stroll" ? 0.015 * tall * Math.cos(2 * two * phase) : 0;
+  const torsoBot = mode === "sit" ? sole - 0.2 * HH : sole - Bd.legs * HH + bob;
+  const chin = torsoBot - Bd.torso * HH, hc = chin - H2.b, crown = hc - H2.b, hipY = torsoBot - 0.12 * HH;
+  const thick = thickAngle(light), ow = 5 * u;
+  const legCol = mix(o.pants, INK, 0.55), armCol = mix(o.jacket, INK, 0.5), footCol = o.boots;
+  const legW = 5.8 * u, footW = 7.5 * u;
+  p.rot = null;
+  if (mode === "sit") {
+    for (const side of [-1, 1]) {
+      const h = [300 + side * 15 * u, hipY], k = [300 + side * 36 * u, hipY + 0.2 * HH], f = [300 + side * 44 * u, sole - 8 * u];
+      p.stroke(curve(h, k, f), legW, legCol);
+      footStroke(p, [f[0] - side * 2 * u, f[1]], [f[0] + side * 12 * u, f[1] - 5 * u], footW, footCol);
+    }
+  } else if (mode === "fall") {
+    const legs = [
+      [[300 - 15 * u, hipY], [300 - 46 * u, hipY + 0.5 * HH], [300 - 70 * u, hipY + 0.72 * HH]],
+      [[300 + 15 * u, hipY], [300 + 50 * u, hipY + 0.45 * HH], [300 + 76 * u, hipY + 0.22 * HH]]
+    ];
+    legs.forEach(([h, k, f], i) => {
+      p.stroke(curve(h, k, f), legW, legCol);
+      footStroke(p, f, [f[0] + (i ? 14 : -14) * u, f[1] + (i ? -6 : 4) * u], footW, footCol);
+    });
+  } else if (o.dress) {
+    for (const side of [-1, 1]) {
+      const fx = 300 + side * 12 * u, fy = sole - 4 * u;
+      p.stroke([[fx, sole - 0.4 * HH], [fx + side * u, fy]], legW, legCol);
+      footStroke(p, [fx - side * 3 * u, fy], [fx + side * 12 * u, fy + u], footW, footCol);
+    }
+  } else {
+    const L = mode === "march" ? lift * 1.25 : mode === "stroll" ? lift * 0.55 : 0;
+    for (const [side, ph] of [[-1, 0], [1, 0.5]]) {
+      const up = Math.max(0, Math.sin(two * (phase + ph))) * L;
+      const hx = 300 + side * 15 * u, fx = 300 + side * 22 * u, fy = sole - 4 * u - up;
+      const k = [(hx + fx) / 2 + side * (1.5 * u + up * 0.16), (hipY + fy) / 2 - up * 0.08];
+      p.stroke(curve([hx, hipY], k, [fx, fy]), legW, legCol);
+      footStroke(p, [fx - side * 3 * u, fy], [fx + side * 13 * u, fy + 0.5 * u], footW, footCol);
+    }
+  }
+  const sway = mode === "march" ? 1.6 * Math.sin(two * phase) : mode === "stroll" ? 1 * Math.sin(two * phase) : 0;
+  const A = tilt + sway;
+  p.rot = A ? [rad(A), 300, hipY] : null;
+  const dress = !!o.dress && mode !== "sit" && mode !== "fall";
+  const T = {
+    a: Bd.tw / 2 * W2 / 1.06,
+    b: 0.5 * (torsoBot - (chin - 0.25 * HH)),
+    nTop: 2.2,
+    nBot: 2.6,
+    egg: o.build === "stout" ? 0.17 : 0.12,
+    asym: 0.04 * facing,
+    rot: 0,
+    noise: 6e-3,
+    seed: seed + 7
+  };
+  const tcx = 300 + 3 * u * facing, tcy = torsoBot - T.b, tp = blobPts(tcx, tcy, T);
+  const sh = (side) => [tcx + side * 0.85 * T.a, chin + 0.12 * HH];
+  const hang = (side, fwd) => {
+    const S = sh(side), ex = tcx + side * (1.12 * T.a + 4 * u);
+    const hx = ex + side * 3 * u - side * 6 * u * Math.max(0, fwd) + side * 4 * u * Math.max(0, -fwd);
+    return [S, [ex, S[1] + 0.48 * HH], [hx, chin + 1.04 * HH - Math.abs(fwd) * 9 * u]];
+  };
+  const sw = mode === "march" || mode === "stroll" ? Math.sin(two * phase) : 0;
+  const R0 = [300 + 47 * u, torsoBot + 0.12 * HH], R1 = [300 + 64 * u, crown - 0.32 * HH];
+  const rifle = !!o.rifle && (mode === "march" || mode === "stand" || mode === "stroll");
+  const arms = [];
+  if (mode === "sit") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.1 * T.a + 6 * u), sh(side)[1] + 0.4 * HH], [tcx + side * (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]], front: false });
+  else if (mode === "fall") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.15 * T.a + 12 * u), sh(side)[1] - 0.25 * HH], [tcx + side * (1.3 * T.a + 24 * u), sh(side)[1] - 0.68 * HH]], front: false });
+  else {
+    arms.push({ pts: prop === "shako" ? hang(-1, 0) : hang(-1, -sw), front: false });
+    if (rifle) {
+      const G = lerp2(R0, R1, 0.1);
+      arms.push({ pts: [sh(1), [tcx + 1.12 * T.a + 5 * u, sh(1)[1] + 0.45 * HH], G], front: false });
+    } else if (wave !== void 0) {
+      const S = sh(1);
+      arms.push({ pts: [S, [tcx + 1.1 * T.a + 10 * u + 3 * u * wave, S[1] - 0.22 * HH], [tcx + 1.18 * T.a + 16 * u + 12 * u * wave, S[1] - 0.6 * HH]], front: false });
+    } else if (prop === "icecream") {
+      const S = sh(1);
+      arms.push({ pts: [S, [tcx + 1.05 * T.a + 4 * u, S[1] + 0.45 * HH], [tcx + 0.5 * T.a, S[1] + 0.4 * HH]], front: true });
+    } else if (Array.isArray(prop)) {
+      const S = sh(1), k = clamp(prop[1], 0, 1);
+      const E = lerp2([tcx + 1.1 * T.a + 10 * u, S[1] - 0.15 * HH], [tcx + 1.2 * T.a + 10 * u, S[1] + 0.3 * HH], k);
+      const Hd = lerp2([tcx + 1.15 * T.a + 14 * u, S[1] - 0.55 * HH], [tcx + 1.45 * T.a + 22 * u, S[1] + 0.35 * HH], k);
+      arms.push({ pts: [S, E, Hd], front: true });
+    } else arms.push({ pts: hang(1, sw), front: false });
+  }
+  const drawArm = (a) => {
+    p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol);
+    p.dot(a.pts[2][0], a.pts[2][1], 5.5 * u);
+  };
+  if (rifle) {
+    p.band([R0, R1], "#7a4b2a", 5 * u, 1.5 * u, "round");
+    p.band([lerp2(R0, R1, 0.6), R1], "#8d949c", 2.4 * u, 1.2 * u, "round");
+  }
+  if (o.sword && mode !== "sit") {
+    const s0 = [tcx - 0.75 * T.a, torsoBot - 0.2 * HH];
+    p.band([s0, [s0[0] - Math.sin(rad(25)) * 0.8 * HH, s0[1] + Math.cos(rad(25)) * 0.8 * HH]], "#c9ccd2", 3 * u, 1.2 * u, "round");
+  }
+  for (const a of arms) if (!a.front) drawArm(a);
+  if (dress) {
+    const D = { a: 0.5 * W2 * 0.98, b: 0.5 * (sole - 0.35 * HH - (chin - 0.2 * HH)), nTop: 2, nBot: 3, egg: 0.35, asym: 0.03 * facing, rot: 0, noise: 6e-3, seed: seed + 9 };
+    const dp = blobPts(300, sole - 0.35 * HH - D.b, D);
+    p.gradFill(dp, o.dress, mul(o.dress, SH_CLOTH), light);
+    p.inkRing(dp, ow, thick);
+    const Sw = { a: 0.37 * W2, b: 0.3 * HH, nTop: 2.2, nBot: 2.4, egg: 0.1, asym: 0, rot: 0, noise: 6e-3, seed: seed + 8 };
+    const sp = blobPts(300, chin + 0.12 * HH, Sw);
+    p.gradFill(sp, o.jacket, mul(o.jacket, SH_CLOTH), light);
+    p.inkRing(sp, ow * 0.9, thick);
+  } else {
+    p.gradFill(tp, o.jacket, mul(o.jacket, SH_CLOTH), light);
+    p.clip(tp, () => {
+      if (o.belt) {
+        for (const s of [-1, 1]) p.band([[tcx - s * 0.75 * T.a, chin - 0.05 * HH], [tcx + s * 0.8 * T.a, torsoBot - 0.1 * HH]], o.belt, 5.5 * u, 1.8 * u);
+        const xc = tcx + 0.025 * T.a, yc = chin - 0.05 * HH + (torsoBot - 0.1 * HH - (chin - 0.05 * HH)) * (0.75 / 1.55);
+        p.poly([[xc - 3.5 * u, yc - 3.5 * u], [xc + 3.5 * u, yc - 3.5 * u], [xc + 3.5 * u, yc + 3.5 * u], [xc - 3.5 * u, yc + 3.5 * u]], "#d9dde0", 1.5 * u);
+      }
+      if (o.sash) p.band([[tcx - 1.3 * T.a, torsoBot - 0.32 * HH], [tcx + 1.3 * T.a, torsoBot - 0.32 * HH]], o.sash, 0.13 * HH, 1.8 * u);
+      for (let i = 0; i < 4; i++) {
+        const y = chin + 0.12 * HH + i * 0.2 * HH;
+        if (o.sash && Math.abs(y - (torsoBot - 0.32 * HH)) < 0.08 * HH) continue;
+        p.dot(tcx + 2 * u * facing, y, 2.2 * u + 0.8 * u, INK);
+        p.dot(tcx + 2 * u * facing, y, 2.2 * u, o.buttons ?? shade(o.jacket, 0.7));
+      }
+    });
+    if (o.sash) {
+      const s = facing || 1;
+      p.poly([[tcx + s * 0.55 * T.a, torsoBot - 0.3 * HH], [tcx + s * 0.75 * T.a, torsoBot + 0.05 * HH], [tcx + s * 0.45 * T.a, torsoBot + 0.02 * HH]], o.sash, 1.6 * u);
+    }
+    p.inkRing(tp, ow, thick);
+  }
+  for (const a of arms) if (a.front) {
+    drawArm(a);
+    const [hx, hy] = a.pts[2];
+    if (prop === "icecream") {
+      p.poly([[hx - 8 * u, hy - 12 * u], [hx + 8 * u, hy - 12 * u], [hx, hy + 7 * u]], "#e0a35a", 1.8 * u);
+      p.ell(hx, hy - 19 * u, 11 * u, 10 * u, "#f7c6d9", 2.2 * u);
+      p.dot(hx, hy, 5.5 * u);
+    } else if (Array.isArray(prop)) {
+      const ang = rad(-70 + 105 * clamp(prop[1], 0, 1));
+      const Rh = (pts) => rotPts(pts, ang, hx, hy);
+      p.band(Rh([[hx, hy + 12 * u], [hx, hy - 44 * u]]), "#8a5a34", 5 * u, 1.5 * u, "round");
+      p.poly(Rh([[hx - 12 * u, hy - 58 * u], [hx + 20 * u, hy - 58 * u], [hx + 20 * u, hy - 42 * u], [hx - 12 * u, hy - 42 * u]]), "#7d848c", 2.2 * u);
+      p.dot(hx, hy, 5.5 * u);
+    }
+  }
+  if (prop === "shako") {
+    const [hx, hy] = arms[0].pts[2];
+    p.poly([[hx - 14 * u, hy + 3 * u], [hx + 14 * u, hy + 3 * u], [hx + 16 * u, hy + 30 * u], [hx - 16 * u, hy + 30 * u]], "#3a3d47", 2.2 * u);
+    p.ell(hx, hy + 31 * u, 3.5 * u, 3.5 * u, "#2b7a4b", 1.5 * u);
+    p.dot(hx, hy, 5.5 * u);
+  }
+  const Ah = A + headTilt, [cpx, cpy] = rotAbout([300, chin], rad(A), [300, hipY]);
+  p.rot = Ah ? [rad(Ah), 300, chin, cpx - 300, cpy - chin] : null;
+  hatBehind(p, o, H2, 300, hc, light, thick, ow, false);
+  const hp = blobPts(300, hc, H2);
+  p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H2.a);
+  p.inkRing(hp, ow, thick);
+  hatOn(p, o, hp, H2, 300, hc, light, seed, facing, false);
+  const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
+  faceFront(p, 300, hc, W2, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");
+  p.rot = null;
+};
+
+// assets/words.json
+
+// assets/logo.png
+
+var clamp01 = (x) => Math.max(0, Math.min(1, x));
+var smooth = (x) => {
+  const u = clamp01(x);
+  return u * u * (3 - 2 * u);
+};
+var easeOut = (u) => 1 - (1 - clamp01(u)) ** 4;
+var lerp = (a, b, k) => a + (b - a) * k;
+var pop = (t, at, d = 0.45) => {
+  const u = clamp01((t - at) / d);
+  return u <= 0 ? 0 : 1 + 2.2 * (u - 1) ** 3 + 1.2 * (u - 1) ** 2;
+};
+var blink = (t, seed) => (t * 0.55 + seed * 0.37) % 1 > 0.94 ? 1 : 0;
+var C = {
+  ink: INK,
+  sky1: "#3e7fd2",
+  sky2: "#b8d0ec",
+  cream: "#fdf6e9",
+  ivory: "#fffaf0",
+  maroon: "#6d142e",
+  maroonD: "#4a0e1e",
+  gold: "#e8b64c",
+  goldHi: "#f7d488",
+  teal: "#2f8f86",
+  green: "#5d9a4a",
+  red: "#d64541",
+  orange: "#f08a2c"
+};
+function rr(x, y, w, h, r, fill, lw = 7) {
+  g.beginPath();
+  g.roundRect(x, y, w, h, r);
+  g.fillStyle = fill;
+  g.fill();
+  if (lw) {
+    g.lineWidth = lw;
+    g.strokeStyle = C.ink;
+    g.lineJoin = "round";
+    g.stroke();
+  }
+}
+function circ(x, y, r, fill, lw = 7) {
+  g.beginPath();
+  g.arc(x, y, r, 0, Math.PI * 2);
+  g.fillStyle = fill;
+  g.fill();
+  if (lw) {
+    g.lineWidth = lw;
+    g.strokeStyle = C.ink;
+    g.stroke();
+  }
+}
+function poly(pts, fill, lw = 7) {
+  g.beginPath();
+  pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]));
+  g.closePath();
+  g.fillStyle = fill;
+  g.fill();
+  if (lw) {
+    g.lineWidth = lw;
+    g.strokeStyle = C.ink;
+    g.lineJoin = "round";
+    g.stroke();
+  }
+}
+function line(x1, y1, x2, y2, col, lw) {
+  g.beginPath();
+  g.moveTo(x1, y1);
+  g.lineTo(x2, y2);
+  g.strokeStyle = col;
+  g.lineWidth = lw;
+  g.lineCap = "round";
+  g.stroke();
+}
+function txt(s, x, y, size, col, align = "center", weight = 700, dir = "rtl") {
+  g.save();
+  g.direction = dir;
+  g.font = `${weight} ${size}px Thmanyah, sans-serif`;
+  g.textAlign = align;
+  g.textBaseline = "middle";
+  g.fillStyle = col;
+  g.fillText(s, x, y);
+  g.restore();
+}
+function sky(top = C.sky1, bot = C.sky2) {
+  const gr = g.createLinearGradient(0, 0, 0, H);
+  gr.addColorStop(0, top);
+  gr.addColorStop(0.62, bot);
+  gr.addColorStop(1, "#e9e2c8");
+  g.fillStyle = gr;
+  g.fillRect(0, 0, W, H);
+}
+function cloud(x, y, s, a = 0.95) {
+  g.save();
+  g.globalAlpha = a;
+  circ(x, y, 52 * s, "#ffffff", 0);
+  circ(x + 58 * s, y + 8 * s, 40 * s, "#ffffff", 0);
+  circ(x - 58 * s, y + 10 * s, 38 * s, "#ffffff", 0);
+  rr(x - 95 * s, y, 190 * s, 42 * s, 21 * s, "#ffffff", 0);
+  g.restore();
+}
+function ground(y, col = "#7fae56", col2 = "#679347") {
+  poly([[0, y], [W, y - 60], [W, H], [0, H]], col, 0);
+  poly([[0, y + 190], [W, y + 110], [W, H], [0, H]], col2, 0);
+  line(0, y, W, y - 60, C.ink, 6);
+}
+function house(x, y, w, h, wall, roof) {
+  rr(x, y - h, w, h, 8, wall, 7);
+  poly([[x - 18, y - h], [x + w / 2, y - h - w * 0.42], [x + w + 18, y - h]], roof, 7);
+  for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++)
+    rr(x + 22 + i * (w / 2), y - h + 34 + j * (h / 2.4), w / 4.4, h / 4.2, 6, "#cfe6f7", 5);
+  rr(x + w / 2 - 24, y - 96, 48, 96, 8, "#7a4b2a", 6);
+}
+function tree(x, y, s) {
+  line(x, y, x, y - 120 * s, "#7a4b2a", 20 * s);
+  circ(x, y - 185 * s, 78 * s, "#4e8a3d");
+  circ(x - 62 * s, y - 130 * s, 54 * s, "#5d9a4a");
+  circ(x + 62 * s, y - 130 * s, 54 * s, "#679f4f");
+}
+function hospital(x, y, w, h) {
+  rr(x, y - h, w, h, 14, "#f4ead2", 8);
+  rr(x - 14, y - h - 34, w + 28, 44, 12, C.maroon, 7);
+  circ(x + w / 2, y - h - 92, 52, "#ffffff", 7);
+  rr(x + w / 2 - 13, y - h - 128, 26, 72, 6, C.red, 0);
+  rr(x + w / 2 - 36, y - h - 105, 72, 26, 6, C.red, 0);
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++)
+    rr(x + 34 + i * (w / 3), y - h + 46 + j * (h / 3.4), w / 5.2, h / 5.4, 8, "#bfe0f2", 5);
+  rr(x + w / 2 - 52, y - 150, 104, 150, 12, "#3b6ea5", 7);
+  line(x + w / 2, y - 150, x + w / 2, y, C.ink, 5);
+}
+function flagDE(x, y, w, t) {
+  line(x, y, x, y - w * 2.5, "#5a4632", 9);
+  const wave = Math.sin(t * 3.2) * 7;
+  const cols = ["#26221f", "#d64541", "#f2c230"];
+  cols.forEach((c, i) => poly([
+    [x, y - w * 2.5 + i * w * 0.34],
+    [x + w, y - w * 2.5 + i * w * 0.34 + wave],
+    [x + w, y - w * 2.5 + (i + 1) * w * 0.34 + wave],
+    [x, y - w * 2.5 + (i + 1) * w * 0.34]
+  ], c, 5));
+}
+function burst(x, y, r, t, col = "#fff3b0") {
+  const pts = [];
+  for (let i = 0; i < 20; i++) {
+    const a = i / 20 * Math.PI * 2 + t * 0.25, rad2 = i % 2 ? r * 0.62 : r;
+    pts.push([x + Math.cos(a) * rad2, y + Math.sin(a) * rad2]);
+  }
+  poly(pts, col, 6);
+}
+function bubble(x, y, w, h, tailX, tailY, fill = "#ffffff") {
+  poly([[x + w * 0.3, y + h - 6], [tailX, tailY], [x + w * 0.55, y + h - 6]], fill, 6);
+  rr(x, y, w, h, 42, fill, 7);
+}
+var DOCTOR = { jacket: "#fdfdf6", pants: "#2f6f6a", boots: INK, hat: "hair", hair: "#3a2a1c", buttons: "#e8b64c", skin: "#f5c9a0" };
+var DOCTOR_F = { jacket: "#8c3b4a", dress: "#a34a5e", pants: "#3b3f52", boots: "#4a2c1c", hat: "hair", hair: "#241726", skin: "#ffe2c2" };
+var PATIENT = { jacket: "#f08a2c", pants: "#3b5b9a", boots: "#4a3426", hat: "hair", hair: "#b9b3a8", skin: "#ecd0b6", build: "stout" };
+var STUDENT = { jacket: "#3f6fb5", pants: "#3b3f52", boots: "#f4f1ea", hat: "cap", cap: "#e2453c", skin: "#c99067" };
+var GERMAN_DOC = { jacket: "#fdfdf6", pants: "#3b3f52", boots: INK, hat: "hair", hair: "#d9a441", moustache: "#b98a3a", buttons: "#3b6ea5", skin: "#ffe2c2" };
+function char(x, groundY, height, o, expr, t, opts = {}) {
+  g.save();
+  g.beginPath();
+  g.ellipse(x, groundY + 8, height * 0.21, height * 0.035, 0, 0, Math.PI * 2);
+  g.fillStyle = "rgba(30,20,40,.28)";
+  g.fill();
+  g.restore();
+  g.save();
+  g.translate(x, groundY);
+  g.scale(height / 1e3, height / 1e3);
+  g.translate(-300, -975);
+  const p = new Pen(g);
+  bodyFront(p, o, {
+    expr,
+    mode: opts.mode ?? "stand",
+    phase: opts.phase ?? t * 0.9 % 1,
+    blink: blink(t, opts.seed ?? 1),
+    wave: opts.wave,
+    seed: opts.seed ?? 1,
+    tilt: opts.tilt ?? Math.sin(t * 1.7 + (opts.seed ?? 1)) * 1.4,
+    look: opts.look ?? 0,
+    lift: 46
+  });
+  g.restore();
+}
+function stethoscope(x, y, s) {
+  g.save();
+  g.strokeStyle = C.ink;
+  g.lineWidth = 9 * s;
+  g.lineCap = "round";
+  g.beginPath();
+  g.arc(x, y, 44 * s, Math.PI * 0.15, Math.PI * 0.85);
+  g.stroke();
+  line(x + 40 * s, y + 30 * s, x + 58 * s, y + 86 * s, C.ink, 9 * s);
+  g.restore();
+  circ(x + 62 * s, y + 96 * s, 17 * s, "#c9ccd2", 6);
+}
+function phone(x, y, w, rot = 0) {
+  const h = w * 1.95;
+  g.save();
+  g.translate(x, y);
+  g.rotate(rot);
+  rr(-w / 2 - 10, -h / 2 - 10, w + 20, h + 20, 52, C.maroonD, 8);
+  rr(-w / 2, -h / 2, w, h, 42, C.ivory, 0);
+  rr(-w / 2, -h / 2, w, 92, 42, C.maroon, 0);
+  rr(-w / 2, -h / 2 + 52, w, 40, 0, C.maroon, 0);
+  txt("Med Pro", 0, -h / 2 + 47, 44, C.goldHi, "center", 700, "ltr");
+  g.restore();
+  return { x, y, w, h };
+}
+function caseLines(cx, top, w, t, start, lines) {
+  lines.forEach((s, i) => {
+    const u = easeOut((t - start - i * 0.55) / 0.4);
+    if (u <= 0) return;
+    g.save();
+    g.globalAlpha = u;
+    g.translate((1 - u) * -46, 0);
+    txt(s, cx - w / 2 + 26, top + i * 62, 40, "#33302e", "left", 500, "ltr");
+    g.restore();
+  });
+}
+
+const D=DATA;
+const OUTFITS={
+ market:[{jacket:"#5d9a4a",pants:"#3b3f52",boots:INK,hat:"cap",cap:"#e8b64c",skin:"#f5c9a0"},
+         {jacket:"#f08a2c",pants:"#3b5b9a",boots:"#4a3426",hat:"hair",hair:"#3a2a1c",skin:"#ffe2c2"}],
+ pharmacy:[{jacket:"#fdfdf6",pants:"#2f6f6a",boots:INK,hat:"hair",hair:"#3a2a1c",buttons:"#e8b64c",skin:"#f5c9a0"},
+           {jacket:"#3f6fb5",pants:"#3b3f52",boots:"#f4f1ea",hat:"cap",cap:"#e2453c",skin:"#c99067"}],
+ arena:[{jacket:"#6d142e",pants:"#26221f",boots:INK,hat:"hair",hair:"#241726",buttons:"#e8b64c",skin:"#ecd0b6",build:"stout"},
+        {jacket:"#d64541",pants:"#26221f",boots:"#f4f1ea",hat:"cap",cap:"#3f6fb5",skin:"#c99067"}],
+ myth:[{jacket:"#31204a",pants:"#26221f",boots:INK,hat:"hair",hair:"#b9b3a8",buttons:"#e8b64c",skin:"#ecd0b6"},
+       {jacket:"#f2c230",pants:"#3b5b9a",boots:"#4a3426",hat:"hair",hair:"#3a2a1c",skin:"#ffe2c2"}],
+ kitchen:[{jacket:"#fdfdf6",pants:"#8c2438",boots:INK,hat:"cap",cap:"#fdfdf6",buttons:"#d64541",skin:"#f5c9a0",build:"stout"},
+          {jacket:"#2f8f86",pants:"#3b3f52",boots:"#4a3426",hat:"hair",hair:"#241726",skin:"#c99067"}],
+ body:[{jacket:"#c94f5e",pants:"#6d142e",boots:INK,hat:"hair",hair:"#6d142e",buttons:"#f7d488",skin:"#ffe2c2"},
+       {jacket:"#3f6fb5",pants:"#3b3f52",boots:"#f4f1ea",hat:"cap",cap:"#e2453c",skin:"#f5c9a0"}],
+ court:[{jacket:"#26221f",pants:"#26221f",boots:INK,hat:"hair",hair:"#b9b3a8",buttons:"#e8b64c",skin:"#ecd0b6",build:"stout"},
+        {jacket:"#f08a2c",pants:"#3b5b9a",boots:"#4a3426",hat:"hair",hair:"#3a2a1c",skin:"#ffe2c2"}],
+ era:[{jacket:"#5a4632",pants:"#3d3428",boots:INK,hat:"hair",hair:"#b9b3a8",moustache:"#b9b3a8",skin:"#ecd0b6"},
+      {jacket:"#fdfdf6",pants:"#2f6f6a",boots:INK,hat:"hair",hair:"#3a2a1c",buttons:"#3b6ea5",skin:"#f5c9a0"}],
+ organ:[{jacket:"#c94f5e",pants:"#6d142e",boots:INK,hat:"hair",hair:"#6d142e",skin:"#ffe2c2"},
+        {jacket:"#2f8f86",pants:"#1f5a54",boots:INK,hat:"hair",hair:"#1f5a54",skin:"#ecd0b6"}],
+ redbutton:[{jacket:"#d92323",pants:"#26221f",boots:INK,hat:"cap",cap:"#26221f",buttons:"#f7d488",skin:"#f5c9a0"},
+            {jacket:"#f2c230",pants:"#3b5b9a",boots:"#4a3426",hat:"hair",hair:"#3a2a1c",skin:"#ffe2c2"}],
+};
+const EXPRS=["grin","nervous","happy","shock","relief_open","dazed","laugh","neutral"];
+function world(t,si){
+  sky(si===12?"#3e7fd2":"#3e7fd2","#b8d0ec");
+  cloud(180+((t*14)%1300)-100,205,1);
+  cloud(920-((t*10)%1300)+100,330,0.8,0.9);
+  circ(935,175,62,"#f7d488",7);
+  house(24,1210,225,325,"#e8d9b8","#b5653f");
+  house(838,1185,218,300,"#d9c8e8","#7b5ac9");
+  hospital(305,1265,470,545);
+  ground(1265);
+  tree(115,1330,1.05); tree(982,1320,0.92);
+}
+function banner(t,lt,text,sub){
+  const u=pop(lt,0.15);
+  if(u<=0)return;
+  g.save();g.translate(540,318);g.scale(u,u);g.rotate(-0.02);
+  rr(-445,-92,890,184,46,C.maroon,8);
+  txt(text,0,-26,84,C.cream);
+  txt(sub,0,52,46,C.goldHi);
+  g.restore();
+}
+function chipBubble(x,y,lt,delay,lines,tailX,tailY,fill){
+  const u=pop(lt,delay);
+  if(u<=0)return;
+  g.save();g.translate(x,y);g.scale(u,u);g.translate(-x,-y);
+  bubble(x-265,y-88,530,176,tailX,tailY,fill||"#ffffff");
+  txt(lines[0],x,y-34,56,C.maroonD);
+  txt(lines[1],x,y+40,50,"#33302e");
+  g.restore();
+}
+function nameTag(x,y,text,col){
+  g.save();g.beginPath();g.arc(x,y,58+Math.sin(performance.now()/300)*4,0,7);
+  g.strokeStyle="rgba(242,193,78,.75)";g.lineWidth=5;g.setLineDash([14,10]);g.stroke();g.setLineDash([]);g.restore();
+  g.save();g.font="700 40px Thmanyah, sans-serif";
+  const w=Math.min(430,g.measureText(text).width+64);
+  rr(x-w/2,y-34,w,68,34,col||C.maroon,6);
+  txt(text,x,y+2,40,C.cream);
+  g.restore();
+}
+function sceneFor(si,t){
+  const lt=t-SCENE_T[si];
+  world(t,si);
+  const outfits=OUTFITS[D.seriesKey]||OUTFITS.market;
+  const speakerB=(si>=1&&si<=10&&si%2===0)||si===11;
+  const exprA=EXPRS[si%EXPRS.length], exprB=EXPRS[(si+3)%EXPRS.length];
+  if(si===12){
+    char(255,1560,640,outfits[0],"grin",t,{seed:3,look:1,wave:Math.sin(t*6)*0.9});
+    char(825,1560,640,outfits[1],"laugh",t,{seed:7,look:-1,wave:Math.sin(t*6+2)*0.9});
+    burst(540,640,170+Math.sin(t*5)*14,t);
+    if(logoReady)g.drawImage(logo,410,510,260,260);
+    banner(t,lt,"اشتركوا بالقناة!","تابع قناة ميد برو — التطبيق في البايو");
+    return;
+  }
+  burst(speakerB?780:300,1050,120+Math.sin(t*6)*16,t);
+  const walkIn=si===0?easeOut(lt/1.5):1;
+  const ax=lerp(90,300,walkIn), bx=780;
+  char(ax,1560,690,outfits[0],speakerB?"neutral":exprA,t,
+       {mode:si===0&&lt<1.5?"stroll":"stand",seed:3,look:1,
+        wave:!speakerB?Math.sin(t*5.2)*0.75:undefined});
+  char(bx,1560,690,outfits[1],speakerB?exprB:"neutral",t,
+       {seed:7,look:-1,wave:speakerB?Math.sin(t*5.2)*0.75:undefined});
+  nameTag(300,1586,D.characters[0],C.maroon);
+  nameTag(780,1586,D.characters[1],"#2f6f6a");
+  if(si===0){
+    banner(t,lt,D.coverW,D.coverQ+" — "+D.series);
+    chipBubble(540,690,lt,1.0,D.chips[0],300,900,"#fff3b0");
+  }else if(si===1||si===10){
+    banner(t,lt,si===1?D.series:"الخلاصة العملية",D.coverW);
+    const ch=si===1?D.chips[0]:D.chips[3];
+    chipBubble(540,650,lt,0.5,ch,300,900,"#ffffff");
+    chipBubble(540,900,lt,1.4,si===1?D.cards[0]:D.cards[3],780,1080,"#fff3b0");
+  }else if(si>=2&&si<=9){
+    const idx=(si-2)>>1;
+    banner(t,lt,D.series,D.coverW);
+    if(si%2===0){
+      chipBubble(540,650,lt,0.45,D.chips[idx],780,900,"#ffffff");
+      burst(540,905,74+Math.sin(t*6)*8,t);
+      txt("؟",540,908,84,C.maroonD,"center",700,"ltr");
+    }else{
+      chipBubble(540,650,lt,0.45,D.cards[idx],300,900,"#fff3b0");
+      chipBubble(540,905,lt,1.35,["✓ "+D.chips[idx][0],D.chips[idx][1]],780,1080,"#ffffff");
+    }
+  }else if(si===11){
+    banner(t,lt,"الحكم النهائي",D.coverW);
+    chipBubble(540,680,lt,0.6,["اتفقنا ✓",D.chips[3][0]+" — "+D.chips[3][1]],540,920,"#fff3b0");
+    burst(540,940,90+Math.sin(t*6)*10,t);
+  }
+}
+function captions(t){
+  let para=0;
+  for(let i=0;i<SCENE_T.length;i++)if(t>=SCENE_T[i])para=i;
+  const words=WORDS.filter((w,i)=>PARA_OF[i]===para);
+  if(!words.length)return;
+  const idx=words.findIndex(w=>t>=w.start-0.05&&t<w.end+0.25);
+  const cur=idx>=0?idx:(t<words[0].start?0:words.length-1);
+  const pageStart=Math.floor(cur/3)*3;
+  const page=words.slice(pageStart,pageStart+3);
+  g.save();
+  rr(90,1692,900,118,40,"rgba(36,23,38,.88)",5);
+  g.font="700 62px Thmanyah, sans-serif";
+  const widths=page.map(w=>g.measureText(w.w).width);
+  const total=widths.reduce((a,b)=>a+b,0)+34*(page.length-1);
+  let x=540+total/2;
+  page.forEach((w,i)=>{
+    const active=pageStart+i===cur;
+    txt(w.w,x-widths[i]/2,1752,active?68:62,active?C.goldHi:C.cream);
+    if(active){const u=Math.min(1,Math.max(0,(t-w.start)/Math.max(.1,w.end-w.start)));
+      rr(x-widths[i],1792,widths[i]*u,7,4,C.gold,0);}
+    x-=widths[i]+34;
+  });
+  g.restore();
+}
+window.renderFrame=function(t){
+  let si=0;for(let i=0;i<SCENE_T.length;i++)if(t>=SCENE_T[i])si=i;
+  const lt=t-SCENE_T[si];
+  // gliding camera: gentle push-in + roll, crossfade between scenes (s8)
+  const push=1+Math.min(0.045,lt*0.008);
+  g.save();
+  g.translate(540,960);g.scale(push,push);g.rotate(Math.sin(t*0.35)*0.004);g.translate(-540,-960);
+  if(si>0&&lt<0.45){
+    const p=smooth(lt/0.45);
+    g.save();g.globalAlpha=1-p;sceneFor(si-1,t);g.restore();
+    g.save();g.globalAlpha=p;sceneFor(si,t);g.restore();
+  }else sceneFor(si,t);
+  g.restore();
+  // wave9: Med Pro pill separated above captions, dots bottom, progress
+  rr(290,1640,500,46,23,C.maroon,4);
+  g.save();g.direction="ltr";g.font="700 30px Thmanyah, sans-serif";g.fillStyle=C.cream;
+  g.textAlign="center";g.textBaseline="middle";
+  g.fillText("Med Pro • تابع قناة ميد برو",540,1665);g.restore();
+  captions(t);
+  const dw=(SCENE_T.length-1)*46;
+  for(let i=0;i<SCENE_T.length;i++){g.beginPath();g.arc(540-dw/2+i*46,1852,i===si?11:6.5,0,7);
+    g.fillStyle=i===si?C.gold:"rgba(36,23,38,.45)";g.fill();}
+  g.fillStyle="rgba(36,23,38,.25)";g.fillRect(0,H-14,W,14);
+  g.fillStyle=C.gold;g.fillRect(0,H-14,W*Math.min(1,t/DURATION),14);
+};
+</script>
+<script>
+const proxy={t:0};const tl=gsap.timeline({paused:true});
+tl.to(proxy,{t:51.06,duration:51.06,ease:"none",onUpdate:()=>window.renderFrame(proxy.t)},0);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
+document.fonts.ready.then(()=>tl.seek(0));
+</script></body></html>
