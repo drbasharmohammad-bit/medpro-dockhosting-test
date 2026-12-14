@@ -1,0 +1,112 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>@font-face{font-family:Thmanyah;src:url(assets/thmanyah-bold.otf);font-weight:400 900}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#f6efe3}
+#root{position:relative;width:1080px;height:1920px}
+#fig{position:absolute;left:40px;top:330px;width:1000px;height:690px;object-fit:cover;border-radius:36px}
+canvas{position:absolute;left:0;top:0;display:block;width:1080px;height:1920px}</style></head>
+<body><div id="root" data-composition-id="main" data-start="0" data-duration="54.6" data-fps="30" data-width="1080" data-height="1920">
+<video id="fig" class="clip" data-start="0" data-duration="54.6" data-track-index="1" src="assets/figure.mp4" muted playsinline></video>
+<canvas id="c" width="1080" height="1920"></canvas>
+<audio class="clip" data-start="0" data-duration="54.6" data-track-index="5" src="voice.mp3"></audio>
+</div>
+<script>const W=1080,H=1920,FPS=30,DURATION=54.6;
+const WORDS=[{"w": "مستقبل", "start": 0.35, "end": 0.88}, {"w": "صغير", "start": 0.88, "end": 1.26}, {"w": "على", "start": 1.26, "end": 1.56}, {"w": "خلية", "start": 1.56, "end": 1.94}, {"w": "عصبية", "start": 1.94, "end": 2.4}, {"w": "يفتح", "start": 2.4, "end": 2.78}, {"w": "ويغلق", "start": 2.78, "end": 3.23}, {"w": "كقفل", "start": 3.23, "end": 3.61}, {"w": "ذكي", "start": 3.61, "end": 3.99}, {"w": "أنا", "start": 4.54, "end": 4.81}, {"w": "مستقبل", "start": 4.81, "end": 5.28}, {"w": "الدوبامين", "start": 5.28, "end": 6.02}, {"w": "أستقبل", "start": 6.02, "end": 6.49}, {"w": "الإشارة", "start": 6.49, "end": 7.02}, {"w": "فتتحرك", "start": 7.02, "end": 7.5}, {"w": "العضلات", "start": 7.5, "end": 8.03}, {"w": "بسلاسة", "start": 8.03, "end": 8.57}, {"w": "أنا", "start": 9.05, "end": 9.36}, {"w": "زقزوق", "start": 9.36, "end": 9.91}, {"w": "وإذا", "start": 9.91, "end": 10.29}, {"w": "نقص", "start": 10.29, "end": 10.61}, {"w": "الدوبامين", "start": 10.61, "end": 11.38}, {"w": "تصبح", "start": 11.38, "end": 11.77}, {"w": "الحركة", "start": 11.77, "end": 12.32}, {"w": "بطيئة", "start": 12.32, "end": 12.86}, {"w": "نعم", "start": 13.34, "end": 13.7}, {"w": "في", "start": 13.7, "end": 13.91}, {"w": "باركنسون", "start": 13.91, "end": 14.55}, {"w": "تقل", "start": 14.55, "end": 14.84}, {"w": "الإشارة", "start": 14.84, "end": 15.41}, {"w": "فيظهر", "start": 15.41, "end": 15.83}, {"w": "الرعاش", "start": 15.83, "end": 16.33}, {"w": "والتصلب", "start": 16.33, "end": 16.97}, {"w": "وأدوية", "start": 17.45, "end": 17.9}, {"w": "ترفع", "start": 17.9, "end": 18.22}, {"w": "الدوبامين", "start": 18.22, "end": 18.86}, {"w": "تعيد", "start": 18.86, "end": 19.18}, {"w": "الحركة", "start": 19.18, "end": 19.63}, {"w": "كالسحر", "start": 19.63, "end": 20.14}, {"w": "تساعد", "start": 20.62, "end": 21.08}, {"w": "كثيراً", "start": 21.08, "end": 21.69}, {"w": "لكن", "start": 21.69, "end": 22.0}, {"w": "جرعتها", "start": 22.0, "end": 22.53}, {"w": "دقيقة", "start": 22.53, "end": 22.99}, {"w": "وتحتاج", "start": 22.99, "end": 23.52}, {"w": "متابعة", "start": 23.52, "end": 24.06}, {"w": "طبيب", "start": 24.06, "end": 24.51}, {"w": "وزيادة", "start": 24.99, "end": 25.46}, {"w": "الإشارة", "start": 25.46, "end": 25.99}, {"w": "أكثر", "start": 25.99, "end": 26.32}, {"w": "من", "start": 26.32, "end": 26.52}, {"w": "اللازم", "start": 26.52, "end": 26.98}, {"w": "ماذا", "start": 26.98, "end": 27.31}, {"w": "تفعل", "start": 27.31, "end": 27.71}, {"w": "قد", "start": 28.19, "end": 28.43}, {"w": "تسبب", "start": 28.43, "end": 28.82}, {"w": "حركات", "start": 28.82, "end": 29.28}, {"w": "لا", "start": 29.28, "end": 29.52}, {"w": "إرادية", "start": 29.52, "end": 30.06}, {"w": "أو", "start": 30.06, "end": 30.3}, {"w": "اندفاعاً", "start": 30.3, "end": 31.0}, {"w": "وسلوكاً", "start": 31.0, "end": 31.63}, {"w": "غريباً", "start": 31.63, "end": 32.25}, {"w": "إذن", "start": 32.73, "end": 33.02}, {"w": "التوازن", "start": 33.02, "end": 33.62}, {"w": "هو", "start": 33.62, "end": 33.84}, {"w": "السر", "start": 33.84, "end": 34.28}, {"w": "لا", "start": 34.28, "end": 34.5}, {"w": "كثير", "start": 34.5, "end": 34.87}, {"w": "ولا", "start": 34.87, "end": 35.16}, {"w": "قليل", "start": 35.16, "end": 35.61}, {"w": "تماماً", "start": 36.09, "end": 36.64}, {"w": "دماغك", "start": 36.64, "end": 37.05}, {"w": "يحب", "start": 37.05, "end": 37.33}, {"w": "الاعتدال", "start": 37.33, "end": 37.95}, {"w": "في", "start": 37.95, "end": 38.15}, {"w": "كل", "start": 38.15, "end": 38.36}, {"w": "إشارة", "start": 38.36, "end": 38.84}, {"w": "مفتاح", "start": 39.32, "end": 39.76}, {"w": "صغير", "start": 39.76, "end": 40.2}, {"w": "وتوازن", "start": 40.2, "end": 40.71}, {"w": "كبير", "start": 40.71, "end": 41.08}, {"w": "يحرك", "start": 41.08, "end": 41.45}, {"w": "حياتي", "start": 41.45, "end": 41.96}, {"w": "حكم", "start": 42.44, "end": 42.71}, {"w": "الصيدلية", "start": 42.71, "end": 43.4}, {"w": "الدوبامين", "start": 43.4, "end": 44.08}, {"w": "توازن", "start": 44.08, "end": 44.49}, {"w": "دقيق", "start": 44.49, "end": 44.9}, {"w": "والدواء", "start": 44.9, "end": 45.45}, {"w": "بيد", "start": 45.45, "end": 45.72}, {"w": "الطبيب", "start": 45.72, "end": 46.27}, {"w": "اشتركوا", "start": 46.75, "end": 47.2}, {"w": "بالقناة", "start": 47.2, "end": 47.71}, {"w": "لا", "start": 47.71, "end": 47.88}, {"w": "تنسوا", "start": 47.88, "end": 48.21}, {"w": "تشتركوا", "start": 48.21, "end": 48.66}, {"w": "بالقناة", "start": 48.66, "end": 49.17}, {"w": "وتابع", "start": 49.17, "end": 49.51}, {"w": "قناة", "start": 49.51, "end": 49.79}, {"w": "ميد", "start": 49.79, "end": 50.01}, {"w": "برو", "start": 50.01, "end": 50.29}, {"w": "حالات", "start": 50.29, "end": 50.63}, {"w": "أغرب", "start": 50.63, "end": 50.91}, {"w": "داخل", "start": 50.91, "end": 51.19}, {"w": "تطبيق", "start": 51.19, "end": 51.53}, {"w": "ميد", "start": 51.53, "end": 51.76}, {"w": "برو", "start": 51.76, "end": 52.04}, {"w": "التطبيق", "start": 52.04, "end": 52.49}, {"w": "موجود", "start": 52.49, "end": 52.83}, {"w": "في", "start": 52.83, "end": 53.0}, {"w": "البايو", "start": 53.0, "end": 53.45}];
+const PARA_OF=[0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 11, 11, 11, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12];
+const SCENE_T=[0.3, 4.49, 9.0, 13.29, 17.4, 20.57, 24.94, 28.14, 32.68, 36.04, 39.27, 42.39, 46.7];
+const DATA={"series": "صيدلية منتصف الليل", "coverQ": "مفتاح من؟!", "coverW": "مستقبلات الدوبامين", "color": "#7b5ac9", "chips": [["إشارة دوبامين", "حركة سلسة"], ["نقصها", "رعاش وتصلب"], ["جرعة دقيقة", "متابعة طبيب"], ["زيادتها", "حركات لا إرادية"]], "cards": [["قفل ومفتاح", "مستقبل خلية"], ["باركنسون", "إشارة أقل"], ["لا عبث بالجرعة", "خطر حقيقي"], ["توازن الدماغ", "سر الحركة"]], "characters": ["مستقبل الدوبامين", "زقزوق"], "skillLabel": "مهارة anima — شكلها الأصلي المتحرك"};
+const cv=document.getElementById('c');const g=cv.getContext('2d');
+const logo=new Image();let logoReady=false;logo.onload=()=>{logoReady=true;};logo.src='assets/logo.png';
+
+const D=DATA;
+const C={maroon:"#7a1e2b",maroonD:"#4a0f1a",gold:"#c9972b",goldHi:"#f2c14e",cream:"#fff4dc",ink:"#241726",paper:"#f6efe3"};
+function rr(x,y,w,h,r,fill,stroke,lw){g.beginPath();g.roundRect(x,y,w,h,r);if(fill){g.fillStyle=fill;g.fill();}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw||5;g.stroke();}}
+function txt(s,x,y,size,color,weight){g.save();g.direction="rtl";g.font=(weight||700)+" "+size+"px Thmanyah, sans-serif";g.fillStyle=color;g.textAlign="center";g.textBaseline="middle";g.fillText(s,x,y);g.restore();}
+function pop(lt,delay){const u=Math.min(1,Math.max(0,(lt-delay)/0.35));return 1-Math.pow(1-u,3);}
+function paraAt(t){let p=0;for(let i=0;i<SCENE_T.length;i++)if(t>=SCENE_T[i])p=i;return p;}
+window.renderFrame=function(t){
+  const si=paraAt(t), lt=t-SCENE_T[si];
+  // ivory paper bg with maroon/gold accents (impeccable wave6)
+  const grad=g.createLinearGradient(0,0,0,H);grad.addColorStop(0,"#fbf6ea");grad.addColorStop(1,"#f0e2c8");
+  g.fillStyle=grad;g.fillRect(0,0,W,H);
+  g.fillStyle=D.color;g.fillRect(0,0,W,18);
+  // header banner
+  const hu=pop(lt,0.05);
+  g.save();g.translate(540,175);g.scale(0.92+0.08*hu,0.92+0.08*hu);g.translate(-540,-175);
+  rr(45,55,990,240,48,C.maroon,C.gold,6);
+  txt(D.coverW,540,140,92,C.cream,900);
+  txt(D.coverQ+" — "+D.series,540,240,52,C.goldHi);
+  g.restore();
+  // figure window: transparent hole showing recorded original figure video
+  g.clearRect(40,330,1000,690);
+  rr(40,330,1000,690,36,null,C.gold,7);
+  rr(40,330,1000,64,36,"rgba(36,23,38,.88)",null,0);
+  txt(D.skillLabel,540,363,40,C.cream);
+  // chips/cards card
+  let card=null,cardFill="#ffffff";
+  if(si===0){card=D.chips[0];cardFill="#fff3b0";}
+  else if(si>=1&&si<=10){const idx=(si-1)>>1;card=(si%2===1)?D.chips[idx]:D.cards[idx];cardFill=(si%2===1)?"#ffffff":"#fff3b0";}
+  else if(si===11){card=D.chips[3];cardFill="#fff3b0";}
+  if(si===12){
+    rr(70,1060,940,300,52,C.maroon,C.gold,7);
+    txt("اشتركوا بالقناة!",540,1155,96,C.cream,900);
+    txt("تابع قناة ميد برو",540,1275,72,C.goldHi,900);
+    if(logoReady)g.drawImage(logo,440,700,200,200);
+  }else if(card){
+    const cu=pop(lt,0.25);
+    g.save();g.translate(540,1195);g.scale(0.94+0.06*cu,0.94+0.06*cu);g.translate(-540,-1195);
+    rr(70,1055,940,280,48,cardFill,D.color,6);
+    txt(card[0],540,1145,76,C.maroonD,900);
+    txt(card[1],540,1255,62,"#33302e");
+    g.restore();
+  }
+  // speaker capsules (voice matches character gender/age, meta documented)
+  const speaker=(si>=1&&si<=10)?(si%2===1?0:1):(si===11?0:-1);
+  [[D.characters[0],300,C.maroon,0],[D.characters[1],780,"#2f6f6a",1]].forEach(([name,x,col,i])=>{
+    const on=speaker===i||si===12;
+    g.save();g.font="700 42px Thmanyah, sans-serif";
+    const w=Math.min(440,g.measureText(name).width+76);
+    rr(x-w/2,1372,w,76,38,on?col:"rgba(36,23,38,.35)",on?C.gold:null,on?5:0);
+    txt(name,x,1412,42,C.cream);
+    if(on){g.beginPath();g.arc(x,1352,10+Math.sin(t*6)*2.5,0,7);g.fillStyle=C.gold;g.fill();}
+    g.restore();
+  });
+  // Med Pro pill separated above captions
+  rr(290,1508,500,50,25,C.maroon,4);
+  g.save();g.direction="ltr";g.font="700 32px Thmanyah, sans-serif";g.fillStyle=C.cream;
+  g.textAlign="center";g.textBaseline="middle";g.fillText("Med Pro • تابع قناة ميد برو",540,1535);g.restore();
+  // word captions, page of 3, active gold + filling underline
+  const words=WORDS.filter((w,i)=>PARA_OF[i]===si);
+  if(words.length){
+    const idx=words.findIndex(w=>t>=w.start-0.05&&t<w.end+0.25);
+    const cur=idx>=0?idx:(t<words[0].start?0:words.length-1);
+    const pageStart=Math.floor(cur/3)*3;
+    const page=words.slice(pageStart,pageStart+3);
+    rr(70,1592,940,150,42,"rgba(36,23,38,.92)",5);
+    g.save();g.font="700 64px Thmanyah, sans-serif";
+    const widths=page.map(w=>g.measureText(w.w).width);
+    const total=widths.reduce((a,b)=>a+b,0)+36*(page.length-1);
+    let x=540+total/2;
+    page.forEach((w,i)=>{
+      const active=pageStart+i===cur;
+      txt(w.w,x-widths[i]/2,1662,active?70:64,active?C.goldHi:C.cream);
+      if(active){const u=Math.min(1,Math.max(0,(t-w.start)/Math.max(.1,w.end-w.start)));
+        rr(x-widths[i],1712,widths[i]*u,8,4,C.gold,0);}
+      x-=widths[i]+36;
+    });
+    g.restore();
+  }
+  // scene dots bottom + progress
+  const dw=(SCENE_T.length-1)*46;
+  for(let i=0;i<SCENE_T.length;i++){g.beginPath();g.arc(540-dw/2+i*46,1838,i===si?11:6.5,0,7);
+    g.fillStyle=i===si?C.gold:"rgba(36,23,38,.4)";g.fill();}
+  g.fillStyle="rgba(36,23,38,.22)";g.fillRect(0,H-14,W,14);
+  g.fillStyle=C.gold;g.fillRect(0,H-14,W*Math.min(1,t/DURATION),14);
+};
+</script>
+<script>
+const proxy={t:0};const tl=gsap.timeline({paused:true});
+tl.to(proxy,{t:54.6,duration:54.6,ease:"none",onUpdate:()=>window.renderFrame(proxy.t)},0);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
+document.fonts.ready.then(()=>tl.seek(0));
+</script></body></html>
