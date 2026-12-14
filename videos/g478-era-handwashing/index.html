@@ -1,0 +1,90 @@
+<!doctype html><html lang="ar" dir="ltr"><head><meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:Thmanyah;font-weight:400 900;src:url(assets/thmanyah-bold.otf)}
+html,body{margin:0;background:#111}
+#stage{position:relative;width:720px;height:1280px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#1d1d1b 0%,#141413 55%,#0b0b0b 100%);transform-origin:0 0}
+svg{position:absolute;inset:0}
+#cap{position:absolute;left:55px;right:55px;top:955px;direction:rtl;text-align:center;font-family:Thmanyah;font-weight:700;font-size:40px;line-height:1.55;color:#5c5c58}
+#cap span{display:inline-block;margin:0 6px}#cap .on{color:#f2f0ea}
+#cap .key.on{color:#f5d90a;text-shadow:0 0 14px rgba(245,217,10,.55)}
+#dots{position:absolute;bottom:26px;left:0;right:0;display:flex;justify-content:center;gap:9px}
+#dots i{width:7px;height:7px;border-radius:50%;background:#3a3a37}#dots i.on{background:#e9e6dc;box-shadow:0 0 6px #fff8}
+#prog{position:absolute;bottom:0;left:0;height:9px;background:#f5d90a;width:0}
+#hud{position:absolute;top:64px;left:0;right:0;text-align:center;font-family:ui-monospace,Menlo,monospace;font-weight:600;letter-spacing:3px;font-size:21px;color:#7fd6cc;text-shadow:0 0 10px rgba(79,183,173,.6)}
+#title{position:absolute;top:104px;left:40px;right:40px;text-align:center;direction:rtl;font-family:Thmanyah;font-weight:800;font-size:44px;line-height:1.35;color:#f2f0ea}
+#q{position:absolute;top:150px;left:0;right:0;text-align:center;font-family:Thmanyah;font-weight:800;font-size:140px;color:#f5d90a;text-shadow:0 0 30px rgba(245,217,10,.7);opacity:0}
+#logo{direction:rtl;position:absolute;top:400px;left:0;right:0;text-align:center;opacity:0}
+#logo b{display:inline-block;font-family:Thmanyah;font-weight:800;font-size:92px;color:#f5d90a;text-shadow:0 0 26px rgba(245,217,10,.65)}
+#logo small{display:block;font-family:Thmanyah;font-weight:700;font-size:34px;color:#7fd6cc;margin-top:10px}
+
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0b0b}
+#root{position:relative;width:1080px;height:1920px}
+#stage{position:absolute;left:0;top:0;transform:scale(1.5)}</style></head>
+<body><div id="root" data-composition-id="main" data-start="0" data-duration="48.35" data-fps="30" data-width="1080" data-height="1920">
+<div id="stage">
+<svg viewBox="0 0 720 1280" width="720" height="1280"><defs>
+<pattern id="ht" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#f5d90a"/></pattern>
+<pattern id="htp" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#ff5c7a"/></pattern>
+<pattern id="htt" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1" fill="#4fb7ad"/></pattern>
+<pattern id="dotgrid" width="2.6" height="2.6" patternUnits="userSpaceOnUse"><circle cx="1.3" cy="1.3" r="1.15" fill="#fff"/></pattern>
+<mask id="dotMask" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="1280"><rect width="720" height="1280" fill="url(#dotgrid)"/></mask>
+<linearGradient id="bot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0d0c" stop-opacity="0"/><stop offset=".35" stop-color="#0d0d0c" stop-opacity=".92"/><stop offset="1" stop-color="#0d0d0c" stop-opacity=".97"/></linearGradient>
+</defs>
+<g mask="url(#dotMask)"><g id="artRoot"><g id="cam"><circle class="d" cx="360" cy="520" r="205" fill="url(#htt)" stroke="#4fb7ad" stroke-width="3"/>
+<path class="d" id="handH" d="M360,520 L360,385" stroke="#f5d90a" stroke-width="7"/>
+<path class="d" id="handM" d="M360,520 L465,575" stroke="#ff5c7a" stroke-width="5"/>
+<circle class="d" cx="360" cy="520" r="18" fill="#f5d90a"/><g id="parts"></g></g></g></g>
+<rect x="0" y="850" width="720" height="430" fill="url(#bot)"/></svg>
+<div id="hud"></div><div id="title">سخرية من غسل؟! غسل اليدين</div><div id="q">؟</div>
+<div id="logo"><b>Med Pro</b><small>اشتركوا بالقناة — تابع قناة ميد برو</small></div>
+<div id="cap"></div><div id="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="prog"></div></div>
+<script>
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),prog=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const mk=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);(parent||document.querySelector('svg')).appendChild(e);return e};
+const CAPS=[{"a": 0.35, "w": [{"t": "طبيب", "s": 0.35, "k": 0}, {"t": "قديم", "s": 0.67, "k": 0}, {"t": "يضحك", "s": 0.99, "k": 0}, {"t": "على", "s": 1.31, "k": 0}, {"t": "حوض", "s": 1.56, "k": 0}, {"t": "ماء", "s": 1.82, "k": 0}, {"t": "وصابون", "s": 2.08, "k": 1}, {"t": "في", "s": 2.52, "k": 0}, {"t": "مستشفى", "s": 2.71, "k": 0}, {"t": "حديث", "s": 3.16, "k": 0}]}, {"a": 4.09, "w": [{"t": "أنا", "s": 4.09, "k": 0}, {"t": "طبيب", "s": 4.37, "k": 0}, {"t": "قديم", "s": 4.71, "k": 0}, {"t": "أيدي", "s": 5.12, "k": 0}, {"t": "الأطباء", "s": 5.46, "k": 0}, {"t": "نظيفة", "s": 6.01, "k": 0}, {"t": "بطبيعتها", "s": 6.41, "k": 1}, {"t": "لماذا", "s": 7.1, "k": 0}, {"t": "الغسل", "s": 7.51, "k": 0}]}, {"a": 8.46, "w": [{"t": "أنا", "s": 8.46, "k": 0}, {"t": "طبيب", "s": 8.76, "k": 0}, {"t": "حديث", "s": 9.13, "k": 0}, {"t": "جراثيم", "s": 9.57, "k": 1}, {"t": "لا", "s": 10.09, "k": 0}, {"t": "تراها", "s": 10.31, "k": 0}, {"t": "تنتقل", "s": 10.75, "k": 0}, {"t": "من", "s": 11.2, "k": 0}, {"t": "يد", "s": 11.42, "k": 0}, {"t": "ليد", "s": 11.64, "k": 0}]}, {"a": 12.49, "w": [{"t": "سملفيس", "s": 12.49, "k": 1}, {"t": "قال", "s": 12.98, "k": 0}, {"t": "هذا", "s": 13.27, "k": 0}, {"t": "وسخر", "s": 13.55, "k": 0}, {"t": "منه", "s": 13.91, "k": 0}, {"t": "زملاؤه", "s": 14.19, "k": 0}]}, {"a": 15.24, "w": [{"t": "نعم", "s": 15.24, "k": 0}, {"t": "وحمى", "s": 15.56, "k": 0}, {"t": "النفاس", "s": 15.89, "k": 0}, {"t": "انخفضت", "s": 16.34, "k": 0}, {"t": "عنده", "s": 16.8, "k": 0}, {"t": "بغسل", "s": 17.12, "k": 0}, {"t": "اليدين", "s": 17.45, "k": 0}, {"t": "بالكلور", "s": 17.9, "k": 1}]}, {"a": 18.97, "w": [{"t": "يعني", "s": 18.97, "k": 0}, {"t": "أيدينا", "s": 19.33, "k": 1}, {"t": "تحمل", "s": 19.83, "k": 0}, {"t": "مرضاً", "s": 20.19, "k": 0}, {"t": "خفياً", "s": 20.62, "k": 0}]}, {"a": 21.61, "w": [{"t": "بكتيريا", "s": 21.61, "k": 0}, {"t": "وفيروسات", "s": 22.23, "k": 1}, {"t": "تنتقل", "s": 22.92, "k": 0}, {"t": "بلمسة", "s": 23.38, "k": 0}, {"t": "واحدة", "s": 23.84, "k": 0}, {"t": "لمريض", "s": 24.31, "k": 0}, {"t": "ضعيف", "s": 24.77, "k": 0}]}, {"a": 25.71, "w": [{"t": "صابون", "s": 25.71, "k": 1}, {"t": "وماء", "s": 26.21, "k": 0}, {"t": "عشرين", "s": 26.62, "k": 0}, {"t": "ثانية", "s": 27.12, "k": 0}]}, {"a": 28.18, "w": [{"t": "نعم", "s": 28.18, "k": 0}, {"t": "قبل", "s": 28.52, "k": 0}, {"t": "المريض", "s": 28.8, "k": 1}, {"t": "وبعده", "s": 29.28, "k": 0}, {"t": "أبسط", "s": 29.76, "k": 0}, {"t": "إنقاذ", "s": 30.11, "k": 0}, {"t": "في", "s": 30.52, "k": 0}, {"t": "الطب", "s": 30.72, "k": 0}]}, {"a": 31.62, "w": [{"t": "أغسل", "s": 31.62, "k": 0}, {"t": "يديّ", "s": 32.01, "k": 0}, {"t": "احتراماً", "s": 32.4, "k": 1}, {"t": "لمرضاي", "s": 33.1, "k": 0}]}, {"a": 34.2, "w": [{"t": "عادة", "s": 34.2, "k": 0}, {"t": "صغيرة", "s": 34.53, "k": 0}, {"t": "أنقذت", "s": 34.93, "k": 0}, {"t": "ملايين", "s": 35.32, "k": 0}, {"t": "الأرواح", "s": 35.79, "k": 1}]}, {"a": 36.86, "w": [{"t": "لقاء", "s": 36.86, "k": 0}, {"t": "اليوم", "s": 37.23, "k": 0}, {"t": "صابون", "s": 37.76, "k": 0}, {"t": "هزم", "s": 38.2, "k": 0}, {"t": "حمى", "s": 38.5, "k": 0}, {"t": "النفاس", "s": 38.8, "k": 1}]}, {"a": 39.87, "w": [{"t": "اشتركوا", "s": 39.87, "k": 1}, {"t": "بالقناة", "s": 40.36, "k": 0}, {"t": "لا", "s": 40.92, "k": 0}, {"t": "تنسوا", "s": 41.1, "k": 0}, {"t": "تشتركوا", "s": 41.47, "k": 0}, {"t": "بالقناة", "s": 41.97, "k": 0}, {"t": "وتابع", "s": 42.52, "k": 0}, {"t": "قناة", "s": 42.89, "k": 0}, {"t": "ميد", "s": 43.2, "k": 0}, {"t": "برو", "s": 43.44, "k": 0}, {"t": "حالات", "s": 43.75, "k": 0}, {"t": "أغرب", "s": 44.12, "k": 0}, {"t": "داخل", "s": 44.43, "k": 0}, {"t": "تطبيق", "s": 44.74, "k": 0}, {"t": "ميد", "s": 45.11, "k": 0}, {"t": "برو", "s": 45.36, "k": 0}, {"t": "التطبيق", "s": 45.66, "k": 0}, {"t": "موجود", "s": 46.16, "k": 0}, {"t": "في", "s": 46.53, "k": 0}, {"t": "البايو", "s": 46.71, "k": 0}]}],LABELS=["THEN / NOW", "THEN / NOW \u00b7 1", "THEN / NOW \u00b7 2", "THEN / NOW \u00b7 3", "THEN / NOW \u00b7 4", "THEN / NOW \u00b7 5", "THEN / NOW \u00b7 6", "THEN / NOW \u00b7 7", "THEN / NOW \u00b7 8", "THEN / NOW \u00b7 9", "THEN / NOW \u00b7 10", "THEN / NOW \u00b7 11", "MED PRO"],DUR=48.35;
+const S=CAPS.map(c=>c.a);
+
+function art(t,si,p){const sc=1+.035*Math.sin(t*3.4)+.05*p;
+ const root=$('artRoot');root.setAttribute('transform',`translate(360,540) scale(${sc}) translate(-360,-540)`);
+ const ecg=$('ecg');if(ecg)ecg.style.strokeDashoffset=(-t*120)%700;
+ const btn=$('btn');if(btn)btn.setAttribute('r',128+10*Math.sin(t*5));
+ const hh=$('handH');if(hh)hh.setAttribute('transform',`rotate(${t*24} 360 520)`);
+ const hm=$('handM');if(hm)hm.setAttribute('transform',`rotate(${t*120} 360 520)`);
+ const cap=$('capsule');if(cap)cap.setAttribute('transform',`rotate(${Math.sin(t*2)*7} 360 520)`);
+ ['steam1','steam2'].forEach((id,i)=>{const e=$(id);if(e)e.setAttribute('opacity',.45+.45*Math.sin(t*3+i*2))});
+}
+
+for(let i=0;i<26;i++)mk('circle',{r:2.4,fill:'#f5d90a',class:'pt'},$('parts'));
+const dps=[...document.querySelectorAll('.d')].map(p=>{try{const L=p.getTotalLength();p.style.strokeDasharray=L+' '+L;return[p,L]}catch(e){return[p,0]}});
+let cur=-1;
+window.render=function(t){
+ const si=Math.max(0,CAPS.findIndex((c,i)=>t<(CAPS[i+1]?CAPS[i+1].a:DUR)));
+ const dp=prog(t,.2,S[1]||4);
+ dps.forEach(([p,L])=>{if(L&&p.id!=='ecg')p.style.strokeDashoffset=L*(1-dp)});
+ const zoom=1+.03*prog(t,0,DUR)+.16*ease(prog(t,S[9]||S[4],(S[9]||S[4])+1.2))-.16*ease(prog(t,S[12],S[12]+1));
+ $('cam').setAttribute('transform',`translate(360,540) scale(${zoom}) translate(-360,-540)`);
+ art(t,si,prog(t,S[si],(CAPS[si+1]?CAPS[si+1].a:DUR)));
+ document.querySelectorAll('.pt').forEach((c,i)=>{const a=t*.5+i*2.4;c.setAttribute('cx',360+Math.cos(a)*(215+40*Math.sin(i)));c.setAttribute('cy',535+Math.sin(a*1.3)*295);c.setAttribute('opacity',.25+.5*Math.abs(Math.sin(t+i)))});
+ $('hud').textContent=LABELS[si].slice(0,Math.floor(prog(t,S[si],S[si]+.7)*LABELS[si].length))+(prog(t,S[si],S[si]+.7)<1?'▌':'');
+ $('title').style.opacity=si===0?1:Math.max(0,1-prog(t,S[1],S[1]+.6));
+ $('q').style.opacity=(si===3||si===7)?prog(t,S[si]+.4,S[si]+.9)*(1-prog(t,(CAPS[si+1]?CAPS[si+1].a:DUR)-.4,CAPS[si+1]?CAPS[si+1].a:DUR)):0;
+ $('logo').style.opacity=si===12?prog(t,S[12]+.2,S[12]+1):0;
+ $('cam').style.opacity=si===12?1-.78*prog(t,S[12],S[12]+1):1;
+ document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('on',i===si));
+ $('prog').style.width=(Math.min(1,t/DUR)*720)+'px';
+ const cap=$('cap');
+ if(si!==cur){cur=si;cap.innerHTML=CAPS[si].w.map(w=>`<span class="${w.k?'key':''}">${w.t}</span>`).join(' ')}
+ [...cap.children].forEach((s,j)=>s.classList.toggle('on',t>=CAPS[si].w[j].s));
+};
+window.renderFrame=window.render;render(0);
+</script>
+<audio class="clip" data-start="0" data-duration="48.35" data-track-index="5" src="voice.mp3"></audio>
+</div>
+<script>
+const proxy={t:0};const tl=gsap.timeline({paused:true});
+tl.to(proxy,{t:48.35,duration:48.35,ease:"none",onUpdate:()=>window.render(proxy.t)},0);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
+</script></body></html>
