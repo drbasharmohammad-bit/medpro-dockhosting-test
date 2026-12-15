@@ -1,6 +1,8 @@
 name: habibi-tts-test
 on:
-  workflow_dispatch: {}
+  push:
+    branches: [render-medpro]
+    paths: ['habibi-trigger/**']
 jobs:
   test:
     runs-on: ubuntu-latest
