@@ -98,7 +98,7 @@ export function buildShots() {
         const ck = eio(seg(lt, climb, climb + 0.9));
         kid(lerp(820, 760, ck), lerp(880, 820, ck) + Math.sin(lt * 5) * 4 * ck, 0.85, { reach: ck });
         K.warning(150, 380, eob(seg(lt, wob, wob + 0.3)) * 0.9);
-        K.pill('تلفاز يتمايل!', 430, 380, 60, C.red, C.white, lt > wob ? eob(seg(lt, wob, wob + 0.3)) : 0);
+        K.pill('تلفاز يتمايل!', 500, 380, 60, C.red, C.white, lt > wob ? eob(seg(lt, wob, wob + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + wob, 'boing', { gain: 0.5 }); cue(st + climb, 'pop');
   }
@@ -133,7 +133,7 @@ export function buildShots() {
         // dust specks
         for (let i = 0; i < 8; i++) { ctx.save(); ctx.globalAlpha = 0.5; circle(500 + rnd(i * 7) * 400, 560 + rnd(i * 3) * 60, 5, '#C9BFA8'); ctx.restore(); }
         K.woman({ x: 300, y: 950, s: 0.95, arm: K.ARM.wave, armL: K.ARM.wave, finger: null, eyes: 'n', mouth: 'smirk', smirk: true, look: 1 });
-        K.calendar(300, 420, 0.44, '5', 'YEARS', -0.05);
+        K.calendar(845, 350, 0.4, '5', 'YEARS', -0.05);
         K.pill('ثابت منذ سنين', 700, 380, 58, C.ink, C.white, lt > stable ? eob(seg(lt, stable, stable + 0.3)) : 0);
         K.pill('لن يسقط فجأة؟', 540, 1180, 58, C.red, C.white, lt > years ? eob(seg(lt, years, years + 0.3)) : 0);
       } });
@@ -188,11 +188,10 @@ export function buildShots() {
         bg();
         rr(120, 300, 840, 640, 20); ctx.fillStyle = '#EFE9DA'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = '#D8CDB4'; ctx.stroke();
         const mk = eio(seg(lt, mount, mount + 0.7));
-        tv(540, lerp(820, 620, mk), 560, 360, 0);
-        // mount bracket
         ctx.save(); ctx.globalAlpha = mk;
-        rr(470, 380, 140, 60, 12); ctx.fillStyle = C.ink; ctx.fill();
-        line([[540, 440], [540, 480]], C.ink, 18); ctx.restore();
+        rr(420, 410, 240, 80, 14); ctx.fillStyle = C.ink; ctx.fill();
+        rr(500, 490, 80, 60, 10); ctx.fill(); ctx.restore();
+        tv(540, lerp(820, 620, mk), 560, 360, 0);
         strap(300, 520, 190, 430, eio(seg(lt, anti, anti + 0.5)));
         strap(780, 520, 890, 430, eio(seg(lt, anti, anti + 0.5)));
         K.pill('تثبيت جداري', 540, 330, 58, C.ink, C.cyan, lt > mount ? eob(seg(lt, mount, mount + 0.3)) : 0);
@@ -278,15 +277,15 @@ export function buildShots() {
         K.clinicCross(300, 360, 0.85, eob(seg(lt, now, now + 0.35)));
         // neck diagram: head + spine straight, hand X
         const nk = eio(seg(lt, neck, neck + 0.5));
-        ctx.save(); ctx.translate(760, 700); ctx.globalAlpha = clamp(nk * 2);
+        ctx.save(); ctx.translate(730, 730); ctx.globalAlpha = clamp(nk * 2);
         circle(0, -120, 84, C.skin); ell(0, -168, 84, 44, C.hair);
         rr(-26, -40, 52, 90, 16); ctx.fillStyle = C.skin; ctx.fill();
         rr(-110, 50, 220, 60, 24); ctx.fillStyle = '#F5C518'; ctx.fill();
         line([[0, -200], [0, 60]], C.red, 8);
         ctx.restore();
-        if (lt > neck) K.redX(760, 700, eob(seg(lt, neck, neck + 0.3)) * 0.5);
+        if (lt > neck) K.redX(905, 590, eob(seg(lt, neck, neck + 0.3)) * 0.36);
         K.pill('طوارئ فوراً!', 300, 1180, 60, C.red, C.white, lt > now ? eob(seg(lt, now, now + 0.3)) : 0);
-        K.tag('لا تحرك رقبته · Keep Neck Still', 760, 380, 760, 560, 46, lt > neck ? eob(seg(lt, neck, neck + 0.3)) : 0);
+        K.tag('لا تحرك رقبته · Keep Neck Still', 700, 380, 730, 580, 42, lt > neck ? eob(seg(lt, neck, neck + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + now, 'alarm', { gain: 0.6 }); cue(st + neck, 'pop');
   }
