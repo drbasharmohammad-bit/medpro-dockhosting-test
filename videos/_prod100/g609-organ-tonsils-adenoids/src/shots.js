@@ -296,8 +296,8 @@ export function buildShots(E) {
       const gest = Math.sin(lt * 2.2) * 8;
       doctor.pose({ spine: [2, -6, 0], head: [3, -10, 0], shR: [42 + gest, 0, 14], elR: 38, shL: [10, 0, 8], elL: 20, lid: 0 });
       throatGlow.material.opacity = 0.4;
-      cam.position.copy(lerpV(V3(0.3, 1.45, 3.0), V3(0.2, 1.35, 2.6), eio(lt / d))); cam.lookAt(0.2, 1.0, -0.55);
-      E.render(K.scene, cam, { ...KLOOK, focus: cam.position.distanceTo(V3(0.05, 1.0, -0.55)) }); blit();
+      cam.position.copy(lerpV(V3(0.35, 1.5, 3.6), V3(0.3, 1.42, 3.2), eio(lt / d))); cam.lookAt(0.35, 1.02, -0.55);
+      E.render(K.scene, cam, { ...KLOOK, focus: cam.position.distanceTo(V3(0.3, 1.0, -0.55)) }); blit();
       resetThroat(xt);
       const ok = eio(seg(lt, wAt('استئصالهما', 7) - st, wAt('استئصالهما', 7) - st + 0.8));
       xt.shield.material.opacity = ok * (0.22 + 0.08 * Math.sin(lt * 4));
