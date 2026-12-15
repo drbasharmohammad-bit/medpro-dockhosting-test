@@ -17,33 +17,36 @@ function knee(cx, cy, s, o = {}) {
   const blood = o.blood || 0, tear = o.tear || 0, frag = o.fragment || 0, dr = o.drawer || 0;
   if (blood > 0) { ell(0, 0, 138, 96, `rgba(214,60,70,${0.30 * blood})`); ell(34, -14, 82, 58, `rgba(214,60,70,${0.24 * blood})`); }
   line([[38, -58], [-18, 42]], '#3A4A6B', 17);                                   // PCL behind
-  boneLine(-34, -340, -6, -70, 90); boneCircle(-2, -38, 64);                     // femur + condyle
-  ctx.save(); ctx.translate(dr * 64, 0);                                          // tibia (drawer shift)
-  ell(8, 52, 98, 40, BONE); ctx.beginPath(); ctx.ellipse(8, 52, 98, 40, 0, 0, Math.PI * 2); ctx.strokeStyle = P.ink; ctx.lineWidth = 8; ctx.stroke();
+  boneLine(-80, -340, -6, -70, 92); boneCircle(-4, -36, 70);                     // femur + condyle
+  ell(76, -26, 25, 42, BONE); ctx.beginPath(); ctx.ellipse(76, -26, 25, 42, 0, 0, Math.PI * 2); ctx.strokeStyle = P.ink; ctx.lineWidth = 7; ctx.stroke();  // patella
+  if (dr > 0.05) { ctx.save(); ctx.setLineDash([8, 8]); ctx.beginPath(); ctx.ellipse(8, 52, 104, 42, 0, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(28,28,34,0.4)'; ctx.lineWidth = 5; ctx.stroke(); ctx.setLineDash([]); ctx.restore(); }  // ghost of resting tibia
+  ctx.save(); ctx.translate(dr * 88, 0);                                          // tibia (drawer shift)
+  ell(8, 52, 104, 42, BONE); ctx.beginPath(); ctx.ellipse(8, 52, 104, 42, 0, 0, Math.PI * 2); ctx.strokeStyle = P.ink; ctx.lineWidth = 8; ctx.stroke();
   ctx.beginPath(); ctx.moveTo(12, 46); ctx.lineTo(44, 46); ctx.lineTo(28, 16); ctx.closePath(); ctx.fillStyle = BONE; ctx.fill(); ctx.strokeStyle = P.ink; ctx.lineWidth = 6; ctx.stroke();
   boneLine(16, 66, 32, 340, 74);
   ctx.restore();
   const men = o.menHi > 0 ? P.gold : TEAL, mp = o.menHi > 0 ? 1 + 0.07 * Math.sin((o.t || 0) * 7) : 1;
-  ell(62, 20, 44 * mp, 17 * mp, men); ell(-52, 20, 38 * mp, 15 * mp, men);       // meniscus wedges
-  line([[104, -96], [112, 118]], o.colHi > 0.5 ? P.red : '#D9A7B0', o.colHi > 0.5 ? 26 : 15);  // collateral band
-  const A = [-28, -62], B = [30 + dr * 64, 40];                                   // ACL band
+  ell(64, 22, 54 * mp, 21 * mp, men); ell(-54, 22, 46 * mp, 19 * mp, men);       // meniscus wedges
+  line([[94, -112], [102, 132]], o.colHi > 0.5 ? P.red : '#D9A7B0', o.colHi > 0.5 ? 24 : 14);  // collateral band
+  if (o.colHi > 0.5) { circle(94, -112, 10, P.red); circle(102, 132, 10, P.red); }
+  const A = [-30, -64], B = [30 + dr * 88, 40];                                   // ACL band
   const aclCol = o.gold ? P.gold : '#E8A33D';
-  if (o.gold) line([A, B], 'rgba(242,178,62,0.35)', 46);
-  if (tear <= 0) line([A, B], aclCol, 28);
+  if (o.gold) line([A, B], 'rgba(242,178,62,0.35)', 52);
+  if (tear <= 0) line([A, B], aclCol, 34);
   else {
-    const mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2, dx = B[0] - A[0], dy = B[1] - A[1], ln = Math.hypot(dx, dy), g = tear * 52;
+    const mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2, dx = B[0] - A[0], dy = B[1] - A[1], ln = Math.hypot(dx, dy), g = tear * 82;
     const e1 = [mx - dx / ln * g / 2, my - dy / ln * g / 2], e2 = [mx + dx / ln * g / 2, my + dy / ln * g / 2];
-    line([A, e1], aclCol, 28); line([e2, B], aclCol, 28);
-    circle(e1[0], e1[1], 10, BLOOD); circle(e2[0], e2[1], 10, BLOOD);
+    line([A, e1], aclCol, 34); line([e2, B], aclCol, 34);
+    circle(e1[0], e1[1], 12, BLOOD); circle(e2[0], e2[1], 12, BLOOD);
   }
   if (frag > 0) {                                                                 // avulsed bone fragment (myth)
     ctx.save(); ctx.globalAlpha = frag;
     ctx.beginPath(); ctx.arc(B[0], B[1], 32, 0, Math.PI * 2); ctx.setLineDash([9, 8]); ctx.strokeStyle = BLOOD; ctx.lineWidth = 6; ctx.stroke(); ctx.setLineDash([]);
-    boneCircle(B[0] - 38 * frag, B[1] - 34 * frag, 17); ctx.restore();
+    const fx = B[0] - 40 * frag, fy = B[1] - 36 * frag; ctx.beginPath(); ctx.moveTo(fx - 16, fy + 8); ctx.lineTo(fx - 6, fy - 14); ctx.lineTo(fx + 12, fy - 10); ctx.lineTo(fx + 16, fy + 10); ctx.lineTo(fx + 2, fy + 16); ctx.closePath(); ctx.fillStyle = BONE; ctx.fill(); ctx.strokeStyle = P.ink; ctx.lineWidth = 6; ctx.stroke(); ctx.restore();
   }
   if (dr > 0.05) {                                                                // drawer arrow
-    line([[40, 300], [40 + dr * 110, 300]], BLOOD, 15);
-    ctx.beginPath(); const ax = 40 + dr * 110; ctx.moveTo(ax, 300); ctx.lineTo(ax - 26, 282); ctx.lineTo(ax - 26, 318); ctx.closePath(); ctx.fillStyle = BLOOD; ctx.fill();
+    line([[150, 215], [150 + dr * 95, 215]], BLOOD, 16);
+    ctx.beginPath(); const ax = 150 + dr * 95; ctx.moveTo(ax + 24, 215); ctx.lineTo(ax - 6, 194); ctx.lineTo(ax - 6, 236); ctx.closePath(); ctx.fillStyle = BLOOD; ctx.fill();
   }
   ctx.restore();
 }
@@ -57,7 +60,7 @@ function poster(x, y, w, h, night) {
   rr(x, y, w, h, 14); ctx.fillStyle = P.white; ctx.fill(); ctx.strokeStyle = P.ink; ctx.lineWidth = 7; ctx.stroke();
   rr(x, y, w, 64, 14); ctx.fillStyle = P.gold; ctx.fill();
   ctx.font = '700 42px ThmanyahSans'; ctx.fillStyle = P.navy; ctx.direction = 'rtl'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('الركبة', x + w / 2, y + 36); ctx.direction = 'ltr';
-  knee(x + w / 2, y + h / 2 + 44, 0.34, { gold: true });
+  knee(x + w / 2, y + h / 2 + 86, 0.3, { gold: true });
 }
 function examBed(x, y) {
   rr(x - 250, y - 120, 500, 64, 20); ctx.fillStyle = '#4E8D9C'; ctx.fill();
@@ -156,11 +159,18 @@ export function buildShots() {
       clinic(true);
       doctor(DX, GROUND, 840, { glow: true, dir: 1, mood: lt > zm ? 'determined' : 'calm', look: [1, -0.2], blink: blink(t) });
       patient(PX, GROUND, 840, { glow: true, dir: -1, mood: 'worried', look: lt > tq ? [-0.3, -1] : [-1, 0], blink: blink(t + 1), arms: { L: [40, 50], R: [55, 35] } });
-      if (lt > tq) K.thought(715, 430, eob(seg(lt, tq, tq + 0.25)), (x, y) => {
-        boneCircle(x - 52, y + 18, 27);
-        ctx.beginPath(); ctx.arc(x - 52, y + 18, 44, 0, Math.PI * 2); ctx.setLineDash([8, 7]); ctx.strokeStyle = BLOOD; ctx.lineWidth = 6; ctx.stroke(); ctx.setLineDash([]);
-        ctx.font = '700 128px ThmanyahSans'; ctx.fillStyle = BLOOD; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('؟', x + 58, y + 4);
-      }, PX - 40, 760);
+      if (lt > tq) { const bp = eob(seg(lt, tq, tq + 0.25));
+        ctx.save(); circle(745, 712, 13 * bp, P.white); ctx.beginPath(); ctx.arc(745, 712, 13 * bp, 0, Math.PI * 2); ctx.strokeStyle = P.ink; ctx.lineWidth = 5; ctx.stroke();
+        circle(700, 610, 21 * bp, P.white); ctx.beginPath(); ctx.arc(700, 610, 21 * bp, 0, Math.PI * 2); ctx.stroke();
+        ctx.translate(640, 420); ctx.scale(bp, bp);
+        for (const [dx, dy, r] of [[-95, 12, 82], [0, -32, 102], [98, 6, 86], [0, 46, 90]]) circle(dx, dy, r, P.white);
+        ctx.beginPath(); ctx.ellipse(2, 4, 182, 134, 0, 0, Math.PI * 2); ctx.strokeStyle = P.ink; ctx.lineWidth = 7; ctx.stroke();
+        ell(-58, 52, 52, 20, BONE); ctx.beginPath(); ctx.ellipse(-58, 52, 52, 20, 0, 0, Math.PI * 2); ctx.strokeStyle = P.ink; ctx.lineWidth = 6; ctx.stroke();
+        boneLine(-52, 66, -44, 108, 34);
+        ctx.beginPath(); ctx.arc(-62, -6, 40, 0, Math.PI * 2); ctx.setLineDash([8, 7]); ctx.strokeStyle = BLOOD; ctx.lineWidth = 6; ctx.stroke(); ctx.setLineDash([]);
+        ctx.beginPath(); ctx.moveTo(-78, 2); ctx.lineTo(-68, -20); ctx.lineTo(-48, -16); ctx.lineTo(-44, 4); ctx.lineTo(-58, 12); ctx.closePath(); ctx.fillStyle = BONE; ctx.fill(); ctx.strokeStyle = P.ink; ctx.lineWidth = 6; ctx.stroke();
+        ctx.font = '700 132px ThmanyahSans'; ctx.fillStyle = BLOOD; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('؟', 66, 0);
+        ctx.restore(); }
     } });
     cue(st, 'whoosh'); cue(st + tq, 'pop', { gain: 0.7 }); }
 
@@ -170,7 +180,7 @@ export function buildShots() {
       clinic(true);
       diagCard(540, 690, 520, 540, seg(lt, 0.05, 0.4));
       knee(540, 690, 0.58, { gold: true, tear: eio(seg(lt, tm, tm + 0.7)), t });
-      if (lt > js) K.check(558, 714, eob(seg(lt, js, js + 0.25)) * 0.42);
+      if (lt > js) K.check(652, 782, eob(seg(lt, js, js + 0.25)) * 0.4);
       doctor(215, GROUND, 640, { glow: true, dir: 1, mood: 'determined', look: [1, -0.5], blink: blink(t), arms: { L: [-8, 12], R: [80, 8] } });
       patient(865, GROUND, 640, { glow: true, dir: -1, mood: lt > tm && lt < tm + 1.1 ? 'scared' : 'worried', look: [-1, -0.5], blink: lt > tm && lt < tm + 1.1 ? 0 : blink(t + 1) });
       K.stepCard(2, 'تمزّق الجسم', 540, 285, eob(seg(lt, js, js + 0.25)));
@@ -181,9 +191,9 @@ export function buildShots() {
   { const st = cut(4), da = Wd('دائما', 4) - st;
     add({ id: 'S04', at: st, cam: [540, 1020], zoom: 0.04, note: 'patient asserts the myth, big pill', draw(lt, d, t) {
       clinic(true);
-      doctor(DX, GROUND, 840, { glow: true, dir: 1, mood: 'calm', look: [1, -0.1], blink: blink(t), arms: { L: [30, 95], R: [30, 95] } });
+      doctor(DX, GROUND, 840, { glow: true, dir: 1, mood: 'calm', look: [1, -0.1], blink: blink(t), arms: { L: [16, 118], R: [16, 118] } });
       patient(PX, GROUND, 840, { glow: true, dir: -1, mood: 'determined', look: [-1, 0], blink: blink(t + 1), arms: { L: [55, 25], R: [65, 30] }, lean: 4 });
-      K.counterPill('دائمًا', 700, 360, eob(seg(lt, da, da + 0.25)) * 1.55);
+      K.counterPill('دائمًا', 650, 350, eob(seg(lt, da, da + 0.25)) * 1.5);
     } });
     cue(st, 'whoosh'); cue(st + da, 'pop'); }
 
@@ -192,7 +202,7 @@ export function buildShots() {
     add({ id: 'S05', at: st, cam: [540, 1000], zoom: 0.04, note: 'cross on pill, fragment morphs to tear', draw(lt, d, t) {
       clinic(true);
       K.counterPill('دائمًا', 540, 300, eob(seg(lt, 0.1, 0.35)) * 1.35);
-      if (lt > kh) K.cross(540, 300, eob(seg(lt, kh, kh + 0.25)) * 1.15);
+      if (lt > kh) K.cross(672, 242, eob(seg(lt, kh, kh + 0.25)) * 0.8);
       diagCard(540, 690, 520, 540, seg(lt, 0.05, 0.4));
       knee(540, 690, 0.58, { gold: true, fragment: 1 - seg(lt, gh, gh + 0.6), tear: eio(seg(lt, gh, gh + 0.7)), t });
       doctor(215, GROUND, 640, { glow: true, dir: 1, mood: 'determined', look: lt > gh ? [1, -0.5] : [1, -0.6], blink: blink(t), arms: { L: [-8, 12], R: [80, 8] } });
@@ -204,7 +214,7 @@ export function buildShots() {
   { const st = cut(6), fr = Wd('فورا', 6) - st;
     add({ id: 'S06', at: st, cam: [540, 1020], zoom: 0.04, note: 'spinning clock, patient asks urgently', draw(lt, d, t) {
       clinic(true);
-      clockProp(540, 400, eob(seg(lt, 0.15, 0.4)) * 1.05, eio(seg(lt, 0.2, fr)) * Math.PI * 4);
+      clockProp(495, 400, eob(seg(lt, 0.15, 0.4)) * 1.05, eio(seg(lt, 0.2, fr)) * Math.PI * 4);
       doctor(DX, GROUND, 840, { glow: true, dir: 1, mood: 'calm', look: lt > fr ? [1, 0] : [0.4, -0.8], blink: blink(t), arms: lt > fr ? { L: [-8, 12], R: [50, 40] } : undefined });
       patient(PX, GROUND, 840, { glow: true, dir: -1, mood: lt > fr - 0.3 ? 'scared' : 'worried', look: lt > fr ? [-1, 0] : [-0.4, -0.9], blink: lt > fr ? 0 : blink(t + 1),
         arms: lt > fr ? { L: [110, 25], R: [110, 25] } : { L: [40, 50], R: [55, 35] } });
@@ -253,8 +263,8 @@ export function buildShots() {
   { const st = cut(10), tn = Wd('تنخدع', 10) - st, yt = Wd('يتمزق', 10) - st;
     add({ id: 'S10', at: st, cam: [540, 1020], zoom: 0.04, note: 'myth pill crossed, relieved patient, green check', draw(lt, d, t) {
       clinic(false);
-      K.counterPill('دائمًا', 540, 330, eob(seg(lt, tn, tn + 0.25)) * 1.1);
-      if (lt > tn + 0.3) K.cross(540, 330, eob(seg(lt, tn + 0.3, tn + 0.55)) * 0.85);
+      K.counterPill('دائمًا', 450, 330, eob(seg(lt, tn, tn + 0.25)) * 1.05);
+      if (lt > tn + 0.3) K.cross(568, 282, eob(seg(lt, tn + 0.3, tn + 0.55)) * 0.62);
       if (lt > yt) K.check(540, 560, eob(seg(lt, yt, yt + 0.3)) * 1.35);
       doctor(DX, GROUND, 840, { dir: 1, mood: 'happy', look: [1, 0], blink: blink(t), arms: lt > yt ? { L: [-8, 12], R: [125, 20] } : undefined });
       patient(PX, GROUND, 840, { dir: -1, mood: lt > yt ? 'happy' : 'determined', look: lt > yt ? [0, 0] : [-1, 0], blink: blink(t + 1),
