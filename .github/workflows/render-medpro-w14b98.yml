@@ -14,6 +14,7 @@ jobs:
       max-parallel: 20
       matrix:
         video:
+          - g1000-market-thousand
           - g991-redbutton-peanut-allergy
           - g992-myth-dim-light
           - g993-pharmacy-expiry
