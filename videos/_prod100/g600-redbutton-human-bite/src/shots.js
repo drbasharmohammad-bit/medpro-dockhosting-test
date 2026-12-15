@@ -58,7 +58,7 @@ export function buildShots() {
         K.lips(320, 520, 0.95, { sore: 0, open: 0.8 });
         K.bacteriaRods(320, 520, 0.95, 5, eio(seg(lt, bk, bk + 0.6)), t);
         K.finger(800, 720, 1.05, { marks: 1, red: 0.7, joint: eio(seg(lt, mf, mf + 0.6)) }, t);
-        K.tag('مفصل الإصبع · Joint', 640, 290, 800, 680, 50, lt > mf ? eob(seg(lt, mf, mf + 0.3)) : 0);
+        K.tag('مفصل الإصبع · Joint', 660, 470, 800, 680, 50, lt > mf ? eob(seg(lt, mf, mf + 0.3)) : 0);
         K.pill('فم مليء بكتيريا', 320, 300, 56, C.ink, C.yellow, lt > bk ? eob(seg(lt, bk, bk + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + bk, 'pop', { gain: 0.6 }); cue(st + mf, 'alarm', { dur: 0.6, gain: 0.35 }); }
