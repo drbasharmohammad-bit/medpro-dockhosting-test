@@ -1,0 +1,26 @@
+name: habibi-voice-test
+on:
+  push:
+    branches: [render-medpro]
+    paths: ['.habibi-test-trigger']
+  workflow_dispatch:
+jobs:
+  synth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Install
+        run: |
+          pip install -q habibi-tts faster-whisper
+          habibi-tts_infer-cli --help | head -40 || true
+      - name: Synthesize test sentences
+        working-directory: voice/habibi
+        run: python synth_test.py
+      - name: ASR gate (medium)
+        working-directory: voice/habibi
+        run: python asr_gate.py
+      - uses: actions/upload-artifact@v4
+        with: { name: habibi-test, path: voice/habibi/out }
