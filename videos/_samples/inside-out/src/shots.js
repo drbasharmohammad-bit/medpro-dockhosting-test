@@ -36,7 +36,7 @@ export function buildShots() {
         K.xray(t);
         const g = eio(seg(lt, acl, acl + 0.5)) * (0.8 + 0.2 * Math.sin(lt * 6));
         K.knee(540, 730, 1.0, { xray: true, aclGlow: g, effusion: eio(seg(lt, blood, blood + 0.8)) * 0.8 });
-        K.tag('المتصالب الأمامي · ACL', 540, 295, 555, 655, 62, lt > acl ? eob(seg(lt, acl, acl + 0.3)) : 0);
+        K.tag('المتصالب الأمامي · ACL', 540, 295, 556, 715, 62, lt > acl ? eob(seg(lt, acl, acl + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + acl, 'pop'); cue(st + blood, 'plop', { gain: 0.6 });
   }
@@ -63,7 +63,7 @@ export function buildShots() {
         const fr = 1 - eio(seg(lt, 0.15, 0.75));
         const tr = eio(seg(lt, tear, body + 0.3));
         K.knee(540, 730, 1.0, { frag: fr, tear: tr, aclGlow: 0.25 });
-        K.tag('جسم الرباط', 540, 300, 545, 690, 62, lt > body ? eob(seg(lt, body, body + 0.3)) : 0);
+        K.tag('جسم الرباط', 540, 300, 556, 720, 62, lt > body ? eob(seg(lt, body, body + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + 0.7, 'thud', { gain: 0.6 }); cue(st + tear, 'pop'); cue(st + body, 'pop', { gain: 0.7 });
   }
@@ -147,8 +147,8 @@ export function buildShots() {
         bg();
         const mh = eio(seg(lt, men, men + 0.5)), ch = eio(seg(lt, col, col + 0.5));
         K.knee(520, 760, 0.95, { tear: 0.7, meniscusHi: mh, collHi: ch, aclGlow: 0.25 });
-        K.tag('الغضروف الهلالي', 330, 330, 600, 700, 54, lt > men ? eob(seg(lt, men, men + 0.3)) : 0);
-        K.tag('الأربطة الجانبية', 760, 330, 730, 700, 54, lt > col ? eob(seg(lt, col, col + 0.3)) : 0);
+        K.tag('الغضروف الهلالي', 330, 330, 610, 790, 54, lt > men ? eob(seg(lt, men, men + 0.3)) : 0);
+        K.tag('الأربطة الجانبية', 760, 330, 711, 740, 54, lt > col ? eob(seg(lt, col, col + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + men, 'sparkle', { dur: 0.8, gain: 0.7 }); cue(st + men, 'pop'); cue(st + col, 'sparkle', { dur: 0.8, gain: 0.7 }); cue(st + col, 'pop');
   }
@@ -193,13 +193,13 @@ export function buildShots() {
     add({ id: 'S12', at: st, cam: [540, 760], zoom: 0.1, note: 'brand end card: subscribe + Med Pro app',
       draw(lt) {
         ctx.fillStyle = C.navy; ctx.fillRect(-300, -300, W + 600, H + 600);
-        K.knee(540, 470, 0.6, { xray: true, tear: 0.85, aclGlow: 0.6 });
+        K.knee(540, 515, 0.58, { xray: true, tear: 0.85, aclGlow: 0.6 });
         if (lt > sub) bigText('اشتركوا بالقناة', 540, 850, 118, C.yellow, 0, eob(seg(lt, sub, sub + 0.35)));
         if (lt > app) {
           bigText('تطبيق ميد برو', 540, 1000, 84, C.white, 0, eob(seg(lt, app, app + 0.3)));
           K.pill('الرابط بالبايو', 540, 1140, 60, C.yellow, C.ink, eob(seg(lt, app + 0.25, app + 0.55)));
         }
-        K.pill('Med Pro', 540, 230, 56, C.yellow, C.ink, eob(seg(lt, 0.1, 0.45)));
+        K.pill('Med Pro', 540, 185, 56, C.yellow, C.ink, eob(seg(lt, 0.1, 0.45)));
       } });
     cue(st, 'whoosh'); cue(st + sub, 'pop'); cue(st + app, 'pop'); cue(st + app + 0.3, 'sparkle', { dur: 1.0, gain: 0.6 });
   }
