@@ -1,0 +1,21 @@
+{
+ "name": "Med Pro",
+ "handle": "MED PRO",
+ "url": "",
+ "colors": {
+  "ink": "#F6EFE3",
+  "ink2": "#EFE3D0",
+  "graphite": "#A98F66",
+  "ash": "#77644C",
+  "bone": "#2E1B12",
+  "signal": "#7A1E2B",
+  "ember": "#B03A48",
+  "blood": "#4A0F1A",
+  "acid": "#C9972B"
+ },
+ "fonts": {
+  "display": "Kufi",
+  "mono": "ArSans",
+  "body": "ArSans"
+ }
+}
