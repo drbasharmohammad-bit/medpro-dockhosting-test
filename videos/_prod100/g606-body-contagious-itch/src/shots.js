@@ -109,15 +109,15 @@ export function buildShots() {
     add({ id: 'S2', at: st, cam: [540, 740], note: 'clean forearm under magnifier, ؟ on أحكها',
       draw(lt) {
         bg();
-        forearm(500, 700, 1.15, 0.15 * eio(seg(lt, armW, armW + 0.5)));
+        forearm(450, 680, 1.1, 0.15 * eio(seg(lt, armW, armW + 0.5)));
         // magnifier
-        const mx = 500 + Math.sin(lt * 1.6) * 130;
-        ctx.save(); ctx.beginPath(); ctx.arc(mx, 700, 150, 0, TAU); ctx.clip();
-        forearm(500, 700, 1.7, 0.1); ctx.restore();
-        ctx.beginPath(); ctx.arc(mx, 700, 150, 0, TAU); ctx.lineWidth = 16; ctx.strokeStyle = C.ink; ctx.stroke();
-        line([[mx + 106, 806], [mx + 200, 920]], C.ink, 30);
-        K.woman({ x: 820, y: 1010, s: 0.72, eyes: lt > why ? 'wide' : 'n', brow: lt > why ? 1 : 0.4, mouth: lt > why ? 'o' : 'flat' });
-        K.tag('جلد نظيف · Clean Skin', 350, 340, 430, 660, 52, lt > armW ? eob(seg(lt, armW, armW + 0.3)) : 0);
+        const mx = 450 + Math.sin(lt * 1.6) * 110;
+        ctx.save(); ctx.beginPath(); ctx.arc(mx, 680, 150, 0, TAU); ctx.clip();
+        forearm(450, 680, 1.65, 0.1); ctx.restore();
+        ctx.beginPath(); ctx.arc(mx, 680, 150, 0, TAU); ctx.lineWidth = 16; ctx.strokeStyle = C.ink; ctx.stroke();
+        line([[mx + 106, 786], [mx + 200, 900]], C.ink, 30);
+        K.woman({ x: 855, y: 1070, s: 0.7, eyes: lt > why ? 'wide' : 'n', brow: lt > why ? 1 : 0.4, mouth: lt > why ? 'o' : 'flat' });
+        K.tag('جلد نظيف · Clean Skin', 350, 340, 400, 640, 52, lt > armW ? eob(seg(lt, armW, armW + 0.3)) : 0);
         if (lt > why) bigText('؟', 250, 1010, 170, C.yellow, -0.1, eob(seg(lt, why, why + 0.25)));
       } });
     cue(st, 'whoosh'); cue(st + armW, 'pop'); cue(st + why, 'boing', { gain: 0.6 });
@@ -190,9 +190,9 @@ export function buildShots() {
       draw(lt) {
         bg();
         const r = eio(seg(lt, red, red + 0.7));
-        forearm(540, 760, 1.25, r, 0, eio(seg(lt, hard, hard + 0.4)));
-        K.speedLines(300, 640, eio(seg(lt, hard, hard + 0.3)) * 0.8);
-        K.woman({ x: 540, y: 1080, s: 0.78, arm: scratchPose(lt, 1), eyes: 'wide', brow: 1, mouth: 'o', frown: true });
+        forearm(540, 620, 1.25, r, 0, eio(seg(lt, hard, hard + 0.4)));
+        K.speedLines(300, 520, eio(seg(lt, hard, hard + 0.3)) * 0.8);
+        K.woman({ x: 540, y: 1120, s: 0.76, arm: scratchPose(lt, 1), eyes: 'wide', brow: 1, mouth: 'o', frown: true });
         K.warning(860, 380, eob(seg(lt, red, red + 0.3)) * 0.9);
         K.pill('يحمر الجلد!', 330, 380, 60, C.red, C.white, lt > red ? eob(seg(lt, red, red + 0.3)) : 0);
       } });
@@ -207,12 +207,12 @@ export function buildShots() {
         bg();
         ctx.fillStyle = '#FBE9E9'; ctx.fillRect(-300, -300, W / 2 + 300, H + 600);
         ctx.fillStyle = '#E6F4EA'; ctx.fillRect(W / 2, -300, W / 2 + 300, H + 600);
-        forearm(280, 760, 0.62, 0.9, 0, 1);
-        forearm(800, 760, 0.62, 0.12, 0, 0);
+        forearm(280, 780, 0.8, 0.9, 0, 1);
+        forearm(800, 780, 0.8, 0.12, 0, 0);
         // patting hand
-        const py = 640 + Math.abs(Math.sin(lt * 3.2)) * -26 * eio(seg(lt, pat, pat + 0.4));
+        const py = 660 + Math.abs(Math.sin(lt * 3.2)) * -26 * eio(seg(lt, pat, pat + 0.4));
         ell(800, py, 62, 44, C.skin); ell(800, py - 6, 62, 40, C.skinShade);
-        if (lt > wound) K.redX(280, 760, eob(seg(lt, wound, wound + 0.3)) * 0.55);
+        if (lt > wound) K.redX(280, 780, eob(seg(lt, wound, wound + 0.3)) * 0.55);
         K.pill('حك عنيف يجرح', 280, 420, 50, C.red, C.white, lt > wound ? eob(seg(lt, wound, wound + 0.3)) : 0);
         K.pill('ربت لطيف · Gentle Pat', 800, 420, 48, C.ink, C.yellow, lt > pat ? eob(seg(lt, pat, pat + 0.3)) : 0);
         K.pill('الربت أفضل', 800, 1080, 56, C.ink, C.white, lt > pat + 0.4 ? eob(seg(lt, pat + 0.4, pat + 0.7)) : 0);
@@ -257,7 +257,7 @@ export function buildShots() {
     add({ id: 'S10', at: st, cam: [540, 750], note: 'calm brain, ghost ant crossed out on حشرة, heroine relieved',
       draw(lt) {
         K.room();
-        brain(330, 480, 1.25, 0.25, 1);
+        brain(295, 545, 1.2, 0.25, 1);
         const fade = 1 - eio(seg(lt, bug, bug + 0.6));
         if (fade > 0) { ctx.save(); ctx.globalAlpha = fade * 0.7; ant(760, 470, 1.6, lt * 8, C.pinkDark); ctx.restore(); }
         if (lt > bug) K.redX(760, 470, eob(seg(lt, bug, bug + 0.3)) * 0.5);
@@ -281,9 +281,9 @@ export function buildShots() {
           const u = clamp(pk * 1.2 - i * 0.05);
           circle(lerp(440, 600, u), 500 + Math.sin(u * 5 + i) * 26, 9, C.yellow);
         }
-        doctor(540, 1080, 0.8, { arm: K.ARM.wave, finger: null, look: 0 });
+        doctor(845, 1095, 0.75, { arm: K.ARM.wave, finger: null, look: -1 });
         facts.forEach(([txt, at], i) => {
-          K.pill(txt, 540, 760 + i * 118, 56, i === 2 ? C.red : C.ink, i === 2 ? C.white : C.yellow, lt > at ? eob(seg(lt, at, at + 0.3)) : 0);
+          K.pill(txt, 400, 770 + i * 118, 56, i === 2 ? C.red : C.ink, i === 2 ? C.white : C.yellow, lt > at ? eob(seg(lt, at, at + 0.3)) : 0);
         });
       } });
     cue(st, 'whoosh'); facts.forEach(([, at]) => cue(st + at, 'pop', { gain: 0.8 }));
