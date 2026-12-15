@@ -14,6 +14,7 @@ jobs:
         with: { python-version: '3.11' }
       - name: Install
         run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
           pip install -q habibi-tts faster-whisper && pip install -q --force-reinstall torch==2.8.0 torchaudio==2.8.0 torchcodec --index-url https://download.pytorch.org/whl/cpu && python -c "import torch; print(torch.__version__)"
           habibi-tts_infer-cli --help | head -40 || true
       - name: Synthesize test sentences

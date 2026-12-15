@@ -26,7 +26,10 @@ output_file = "test{i}_{spk}.wav"
     ok = os.path.exists(out)
     dur = 0
     if ok:
-        dur = float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",out],capture_output=True,text=True).stdout.strip() or 0)
+        try:
+            dur = float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",out],capture_output=True,text=True).stdout.strip() or 0)
+        except Exception:
+            dur = 0
     report.append({"i": i, "speaker": spk, "gen_text": gen, "ok": ok, "synth_s": round(dt,1), "audio_s": round(dur,2), "rtf": round(dt/dur,2) if dur else None})
     print(report[-1], flush=True)
     if r.returncode != 0:
