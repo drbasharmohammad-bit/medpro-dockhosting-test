@@ -61,8 +61,8 @@ export function buildShots() {
       draw(lt, d, t) {
         K.xray(t);
         K.swimmer(540, 560, 1.05, { kick: lt * 1.3, armUp: 0, xray: true });
-        K.tag('تجديف خفي · SCULLING', 540, 220, 540, 420, 50, lt > scull ? eob(seg(lt, scull, scull + 0.3)) : 0);
-        K.pill('تحت الماء', 540, 330, 56, C.cyan, C.ink, lt > under ? eob(seg(lt, under, under + 0.3)) : 0);
+        K.tag('تجديف خفي · SCULLING', 265, 240, 430, 470, 48, lt > scull ? eob(seg(lt, scull, scull + 0.3)) : 0);
+        K.pill('تحت الماء', 820, 330, 56, C.cyan, C.ink, lt > under ? eob(seg(lt, under, under + 0.3)) : 0);
         ctx.fillStyle = C.cyan; ctx.globalAlpha = 0.5; ctx.fillRect(-300, 1010, W + 600, 14); ctx.globalAlpha = 1;
         K.pill('بلا لمس القاع', 540, 1100, 60, C.yellow, C.ink, lt > floorW ? eob(seg(lt, floorW, floorW + 0.3)) : 0);
         if (lt > scull + 1.4) K.burst(700, 700, 1.8, clamp(1 - (lt - scull - 1.4) * 1.2));

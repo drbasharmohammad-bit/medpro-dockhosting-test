@@ -138,7 +138,7 @@ export function buildShots() {
       draw(lt) {
         K.room();
         zaq(540, 980, 0.86, { mouth: 'grin' });
-        K.maqlubaTower(540, 450, 0.8, { veg: 0.8, oil: 0.3 });
+        K.maqlubaTower(540, 335, 0.75, { veg: 0.8, oil: 0.3 });
         if (lt > yog) K.bowlSide(lerp(80, 240, eio(seg(lt, yog, yog + 0.4))), 820, 0.95, 'yogurt');
         if (lt > sal) K.bowlSide(lerp(1000, 840, eio(seg(lt, sal, sal + 0.4))), 820, 0.95, 'salad');
         K.pill('لبن', 240, 960, 56, C.ink, C.white, lt > yog ? eob(seg(lt, yog, yog + 0.3)) : 0);

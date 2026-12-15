@@ -61,7 +61,7 @@ export function buildShots() {
         K.xray(t);
         K.honeyJar(540, 680, 1.1, { xray: true });
         K.tag('داخل الجرة · INSIDE', 540, 240, 540, 430, 52, eob(seg(lt, 0.2, 0.5)));
-        if (lt > germs) for (const [bx, by0] of [[235, 610], [845, 610], [540, 315]]) { const by = by0 + Math.sin(lt * 5 + bx) * 22; K.microbe(bx, by, 0.8, C.leaf, 'sad'); K.redX(bx, by, 0.3, clamp((lt - germs) * 3)); }
+        if (lt > germs) for (const [bx, by0] of [[235, 610], [845, 610], [540, 315]]) { const by = by0 + Math.sin(lt * 5 + bx) * 22; K.microbe(bx, by, 1.05, C.leaf, 'sad'); K.redX(bx, by, 0.25, clamp((lt - germs) * 3)); }
         K.pill('رطوبة قليلة', 400, 1030, 56, C.yellow, C.ink, lt > moist ? eob(seg(lt, moist, moist + 0.3)) : 0);
         K.pill('+ حموضة', 680, 1030, 56, C.yellow, C.ink, lt > acid ? eob(seg(lt, acid, acid + 0.3)) : 0);
         if (lt > sealed) K.checkMark(540, 905, 0.7, clamp((lt - sealed) * 4));
