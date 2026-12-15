@@ -93,7 +93,7 @@ def main():
             if i in done: continue
             if s["t0"] <= t < s["t1"]:
                 p = draw_partial(dr, s, t)
-                if p is not None:
+                if p is not None and len(s["pts"]) > 1:
                     pts = np.asarray(s["pts"], float)
                     n = max(2, min(int(np.searchsorted(s["_pt"], t)), len(pts)))
                     tip = p; tang = pts[n - 1] - pts[max(0, n - 3)]
