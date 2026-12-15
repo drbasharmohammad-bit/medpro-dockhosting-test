@@ -77,7 +77,7 @@ export function buildShots(E) {
   const xh = new Human({ skin: '#E8B89A', shirt: '#C9566E', pants: '#3A4A6B', hair: '#241610' });
   xh.setBodyMaterial(SETS.xrayMaterial('#4FD1E8', 0.7)); xh.group.position.set(-1.25, 0, -0.6); xh.group.scale.setScalar(0.85); X.scene.add(xh.group);
   const xRender = (look) => E.render(X.scene, cam, { ...XLOOK, focus: cam.position.distanceTo(V3(0, 1.25, 0)), ...look });
-  const xCam = (lt, d, a0, a1, dist = 3.65) => { const a = lerp(a0, a1, eio(lt / d)); cam.position.set(Math.sin(a) * dist, 1.45, Math.cos(a) * dist * 0.82); cam.lookAt(0, 1.25, 0); };
+  const xCam = (lt, d, a0, a1, dist = 4.35) => { const a = lerp(a0, a1, eio(lt / d)); cam.position.set(Math.sin(a) * dist, 1.45, Math.cos(a) * dist * 0.82); cam.lookAt(0, 1.25, 0); };
   const resetX = () => { paMat.emissiveIntensity = 0.7; pvMat.emissiveIntensity = 0.7; xm.g.rotation.set(0, 0.3, 0); xm.heart.scale.setScalar(1); };
   const heartPt = () => V3(0, 1.25, 0.1);
   const paPt = () => V3(-0.05, 1.25 + 0.4, 0.03);
@@ -92,7 +92,7 @@ export function buildShots(E) {
       doctor.group.visible = false;
       cam.position.copy(lerpV(V3(-0.05, 1.5, 2.6), V3(-0.25, 1.4, 2.05), eio(lt / d))); cam.lookAt(-0.25, 1.12, -0.4);
       E.render(K.scene, cam, { ...KLOOK, focus: cam.position.distanceTo(V3(-0.25, 1.12, -0.4)) }); blit();
-      pill('الشريان = دم مؤكسج دائمًا؟', 540, 300, eob(seg(lt, wAt('مؤكسجًا', 0) - st, wAt('مؤكسجًا', 0) - st + 0.3)), '#FFD43B');
+      pill('الشريان = دم مؤكسج دائمًا؟', 540, 255, eob(seg(lt, wAt('مؤكسجًا', 0) - st, wAt('مؤكسجًا', 0) - st + 0.3)), '#FFD43B');
     } });
     cue(st, 'whoosh'); cue(wAt('مؤكسجًا', 0), 'pop', { gain: 0.6 }); }
 
@@ -122,7 +122,7 @@ export function buildShots(E) {
     add({ id: 'S03', at: st, note: 'x-ray: flow dots RV to lungs', draw(lt, d, t, blit) {
       resetX(); paMat.emissiveIntensity = 1.4; flowDots(xm, t, true, false);
       xm.heart.scale.setScalar(1 + 0.05 * Math.sin(t * 5));
-      xCam(lt, d, -0.2, -0.5, 3.4); xRender(); blit();
+      xCam(lt, d, -0.2, -0.5, 4.1); xRender(); blit();
       label('البطين الأيمن · RV', 640, 1180, ...screen(heartPt(), cam), eob(seg(lt, wAt('البطين', 3) - st, wAt('البطين', 3) - st + 0.3)));
       pill('إلى الرئتين · TO LUNGS', 540, 340, eob(seg(lt, wAt('الرئتين', 3) - st, wAt('الرئتين', 3) - st + 0.3)), '#9FD0FF');
     } });
@@ -143,7 +143,7 @@ export function buildShots(E) {
     add({ id: 'S05', at: st, note: 'x-ray: flow lungs to left atrium, O2-rich', draw(lt, d, t, blit) {
       resetX(); pvMat.emissiveIntensity = 1.5; flowDots(xm, t, false, true);
       xm.heart.scale.setScalar(1 + 0.05 * Math.sin(t * 5));
-      xCam(lt, d, -0.35, -0.1, 3.4); xRender(); blit();
+      xCam(lt, d, -0.35, -0.1, 4.1); xRender(); blit();
       pill('دم غني بالأكسجين · O₂-RICH', 540, 340, eob(seg(lt, wAt('الغني', 5) - st, wAt('الغني', 5) - st + 0.3)), '#FF8A8A');
       label('الأذين الأيسر · LA', 640, 1180, ...screen(heartPt(), cam), eob(seg(lt, wAt('الأذين', 5) - st, wAt('الأذين', 5) - st + 0.3)));
     } });
@@ -178,7 +178,7 @@ export function buildShots(E) {
     add({ id: 'S08', at: st, note: 'x-ray: full pulmonary loop, both flows', draw(lt, d, t, blit) {
       resetX(); paMat.emissiveIntensity = 1.4; pvMat.emissiveIntensity = 1.4; flowDots(xm, t, true, true);
       xm.g.rotation.y = lerp(-0.2, 0.5, eio(lt / d));
-      xCam(lt, d, -0.1, -0.35, 3.9); xRender(); blit();
+      xCam(lt, d, -0.1, -0.35, 4.6); xRender(); blit();
       pill('الدورة الصغيرة · PULMONARY LOOP', 540, 330, eob(seg(lt, wAt('الصغيرة', 8) - st, wAt('الصغيرة', 8) - st + 0.3)), '#FFD43B');
     } });
     cue(st, 'whoosh'); cue(wAt('الصغيرة', 8), 'sparkle', { dur: 1.0, gain: 0.5 }); }
@@ -189,7 +189,7 @@ export function buildShots(E) {
       resetX(); flowDots(xm, t, true, true);
       xm.heart.scale.setScalar(1 + 0.06 * Math.sin(t * 5));
       xm.lungs.forEach((l) => l.scale.setScalar(1 + 0.05 * Math.sin(t * 1.6)));
-      xCam(lt, d, 0.25, -0.15, 3.6); xRender(); blit();
+      xCam(lt, d, 0.25, -0.15, 4.3); xRender(); blit();
       pill('قلب ورئة فقط · HEART + LUNGS', 540, 340, eob(seg(lt, wAt('فقط', 9) - st, wAt('فقط', 9) - st + 0.3)), '#FFFFFF');
       pill('تبادل غازات ثم عودة للقلب', 540, 1180, eob(seg(lt, wAt('عودة', 9) - st, wAt('عودة', 9) - st + 0.3)), '#FFD43B');
     } });
@@ -202,7 +202,7 @@ export function buildShots(E) {
       woman.pose({ spine: [-2, 0, 0], head: [-4, 4, 0], shL: [20, 0, 12], shR: [20, 0, 12], elL: 30, elR: 30, lid: 0.15 });
       doctor.group.visible = true;
       doctor.pose({ spine: [2, -5, 0], head: [2, -8, 0], shR: [34 + Math.sin(lt * 2.2) * 7, 0, 13], elR: 34, shL: [12, 0, 8], elL: 20 });
-      cam.position.copy(lerpV(V3(0.25, 1.55, 3.4), V3(0.15, 1.45, 3.0), eio(lt / d))); cam.lookAt(0.15, 1.08, -0.4);
+      cam.position.copy(lerpV(V3(0.25, 1.55, 4.1), V3(0.15, 1.45, 3.0), eio(lt / d))); cam.lookAt(0.15, 1.08, -0.4);
       E.render(K.scene, cam, { ...KLOOK, focus: cam.position.distanceTo(V3(0.05, 1.05, -0.4)) }); blit();
       pill('كل نفس: أكسجين جديد · FRESH O₂', 540, 295, eob(seg(lt, wAt('أكسجين', 10) - st, wAt('أكسجين', 10) - st + 0.3)), '#FFD43B');
     } });
@@ -212,7 +212,7 @@ export function buildShots(E) {
   { const st = cut(11);
     add({ id: 'S11', at: st, note: 'x-ray summary: poor artery, rich veins pills', draw(lt, d, t, blit) {
       resetX(); paMat.emissiveIntensity = 1.5; pvMat.emissiveIntensity = 1.5; flowDots(xm, t, true, true);
-      xCam(lt, d, -0.3, 0.05, 3.7); xRender(); blit();
+      xCam(lt, d, -0.3, 0.05, 4.4); xRender(); blit();
       pill('شريان رئوي فقير · POOR ARTERY', 540, 360, eob(seg(lt, wAt('فقير', 11) - st, wAt('فقير', 11) - st + 0.3)), '#9FD0FF');
       pill('أوردة رئوية غنية · RICH VEINS', 540, 1180, eob(seg(lt, wAt('غنية', 11) - st, wAt('غنية', 11) - st + 0.3)), '#FF8A8A');
     } });
@@ -223,7 +223,7 @@ export function buildShots(E) {
     add({ id: 'S12', at: st, note: 'brand end over x-ray heart-lungs model', draw(lt, d, t, blit) {
       resetX(); flowDots(xm, t, true, true);
       xm.g.rotation.y = lerp(0.3, -0.1, eio(lt / d));
-      xCam(lt, d, -0.15, 0.1, 4.0); xRender({ bloom: 0.35 }); blit();
+      xCam(lt, d, -0.15, 0.1, 4.7); xRender({ bloom: 0.35 }); blit();
       pill('اشتركوا بالقناة', 540, 420, eob(seg(lt, 0.15, 0.4)), '#FFD43B', 'rgba(12,14,20,0.85)', 72);
       pill('تطبيق ميد برو', 540, 580, eob(seg(lt, 0.6, 0.85)), '#FFFFFF', 'rgba(12,14,20,0.85)', 72);
       pill('الرابط بالبايو', 540, 730, eob(seg(lt, 1.05, 1.3)), '#8FE8F5', 'rgba(12,14,20,0.85)', 60);
