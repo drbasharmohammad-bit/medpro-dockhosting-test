@@ -20,7 +20,7 @@ export function buildShots() {
         K.woman({ x: 280, y: 900, s: 0.92, eyes: 'n', brow: 0.2, mouth: 'smile' });
         K.woman({ x: 800, y: 900, s: 0.92, eyes: 'n', brow: 0.2, mouth: 'smile' });
         const k = eio(seg(lt, yn, yn + 1.4));
-        const lx = lerp(280, 800, k), ly = 560 - Math.sin(k * Math.PI) * 170;
+        const lx = lerp(280, 800, k), ly = 350 - Math.sin(k * Math.PI) * 90;
         K.lipstick(lx, ly, 0.85, Math.sin(k * Math.PI) * 0.5, { germs: 0.5 * k }, t);
         K.pill('محكمة الجسم', 540, 300, 64, C.ink, C.yellow, lt > mh ? eob(seg(lt, mh, mh + 0.3)) : 0);
       } });
@@ -83,7 +83,7 @@ export function buildShots() {
         K.virusDots(540, 520, 0.9, 4, eio(seg(lt, sh, sh + 0.6)), t);
         K.pill('لا يعقّم', 300, 300, 64, C.red, C.white, lt > aq ? eob(seg(lt, aq, aq + 0.3)) : 0);
         if (lt > aq) K.redX(300, 300, 0.42, clamp((lt - aq) * 3));
-        K.tag('الجراثيم في الشقوق · Germs in cracks', 700, 1020, 560, 560, 50, lt > sh ? eob(seg(lt, sh, sh + 0.3)) : 0);
+        K.tag('الجراثيم في الشقوق · In cracks', 540, 1020, 560, 560, 48, lt > sh ? eob(seg(lt, sh, sh + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + aq, 'slam', { gain: 0.6 }); cue(st + sh, 'pop'); }
 
