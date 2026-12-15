@@ -1,0 +1,47 @@
+name: habibi-tts-test
+on:
+  workflow_dispatch: {}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install f5-tts (CPU)
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q f5-tts
+      - name: Download Habibi MSA weights
+        run: |
+          mkdir -p habibi
+          curl -sL --retry 5 "https://huggingface.co/SWivid/Habibi-TTS/resolve/main/Specialized/MSA/model_200000.safetensors" -o habibi/msa.safetensors
+          curl -sL "https://huggingface.co/SWivid/Habibi-TTS/resolve/main/Specialized/MSA/vocab.txt" -o habibi/vocab.txt
+          ls -la habibi
+      - name: Reference voice (edge-tts Rami)
+        run: |
+          pip install -q edge-tts
+          python3 - <<'PY'
+          import asyncio, edge_tts
+          async def main():
+              c = edge_tts.Communicate("أنا دكتور ميدبرو، واليوم نشرح تمزق الرباط المتصالب الأمامي بالتفصيل.", "ar-LB-RamiNeural")
+              await c.save("ref.wav")
+          asyncio.run(main())
+          PY
+      - name: Generate medical paragraph with Habibi
+        run: |
+          python3 - <<'PY'
+          from f5_tts.api import F5TTS
+          tts = F5TTS(model="F5TTS_v1_Base", ckpt_file="habibi/msa.safetensors", vocab_file="habibi/vocab.txt", device="cpu")
+          ref_text = "أنا دكتور ميدبرو، واليوم نشرح تمزق الرباط المتصالب الأمامي بالتفصيل."
+          gen_text = "قُصُورُ الصِّمَامِ التَّاجِيِّ يُسَبِّبُ ارْتِجَاعَ الدَّمِ إِلَى الأُذَيْنِ الأَيْسَر، فَيَتَضَخَّمُ البُطَيْنُ الأَيْسَرُ تَدْرِيجِيًّا. أَمَّا الْتِهَابُ الشَّغَافِ فَيُصِيبُ صِمَامَاتِ القَلْبِ وَيَحْتَاجُ زَرْعَ دَمٍ قَبْلَ المُضَادَّاتِ الحَيَوِيَّة. وَتَمَزُّقُ الرِّباطِ المُتَصَالِبِ الأَمَامِيِّ يُكْشَفُ بِفَحْصِ لَاخْمَان، وَيَتَرَافَقُ غَالِبًا مَعَ انْصِبَابٍ دَمَوِيٍّ وَأَذِيَّةِ الغُضْرُوفِ الهِلَالِيّ."
+          wav, sr, _ = tts.infer(ref_file="ref.wav", ref_text=ref_text, gen_text=gen_text)
+          import soundfile as sf
+          sf.write("habibi-med.wav", wav, sr)
+          print("generated", len(wav)/sr, "s")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: habibi-med
+          path: habibi-med.wav
