@@ -23,10 +23,10 @@ export function buildShots() {
   { const st = cut(1), rigid = Wd('صلبة', 1) - st, limited = Wd('محدودة', 1) - st;
     add({ id: 'S1', at: st, cam: [540, 760], note: 'old rigid tube scope, limited view cone',
       draw(lt) { bg();
-        K.rigidScope(540, 640, 1.15, Math.sin(lt * 1.5) * 0.05);
+        K.rigidScope(540, 600, 1.45, Math.sin(lt * 1.5) * 0.05);
         K.pill('أنابيب صلبة · RIGID TUBES', 540, 300, 54, C.ink, C.yellow, lt > rigid ? eob(seg(lt, rigid, rigid + 0.3)) : 0);
         K.pill('رؤية محدودة · LIMITED VIEW', 540, 1000, 52, C.red, C.white, lt > limited ? eob(seg(lt, limited, limited + 0.3)) : 0);
-        K.calendar(300, 1050, 0.42, '1900s', 'ERA');
+        K.calendar(300, 1020, 0.42, '1900', 'ERA');
       } });
     cue(st, 'whoosh'); cue(st + rigid, 'thud', { gain: 0.5 }); cue(st + limited, 'pop'); }
 
@@ -52,7 +52,7 @@ export function buildShots() {
   { const st = cut(4), when = Wd('متى', 4) - st;
     add({ id: 'S4', at: st, cam: [540, 760], note: 'when did the story change? calendar flips',
       draw(lt) { bg();
-        K.calendar(540, 660, 0.95, lt > when ? '1960s' : '1900s', 'ERA', Math.sin(lt * 3) * 0.03);
+        K.calendar(540, 660, 0.82, lt > when ? '1960' : '1900', 'ERA', Math.sin(lt * 3) * 0.03);
         if (lt > when) { bigText('؟', 850, 330, 170, C.yellow, 0.1, eob(seg(lt, when, when + 0.25))); K.burst(850, 330, 2.0, clamp(1 - (lt - when) * 1.3)); }
         K.pill('متى تغيرت القصة؟', 540, 1140, 56, C.ink, C.white, eob(seg(lt, 0.2, 0.5)));
       } });
@@ -62,7 +62,7 @@ export function buildShots() {
     add({ id: 'S5', at: st, cam: [540, 730], zoom: 0.18, note: 'fiber optics -> flexible lit scope bends',
       draw(lt, d, t) { K.xray(t); gut.draw();
         const bend = eio(seg(lt, flex, flex + 1.0));
-        K.scope(420, 520, 1.05, 0.25 + bend * 0.65, eio(seg(lt, cam, cam + 0.5)));
+        K.scope(470, 520, 1.05, 0.25 + bend * 0.65, eio(seg(lt, cam, cam + 0.5)));
         K.pill('ألياف بصرية · FIBER OPTICS', 540, 300, 50, C.ink, C.yellow, lt > fiber ? eob(seg(lt, fiber, fiber + 0.3)) : 0);
         K.pill('منظار مرن مضاء · FLEXIBLE + LIT', 540, 1100, 48, C.ink, C.white, lt > flex ? eob(seg(lt, flex, flex + 0.3)) : 0);
         if (lt > cam) K.sparkleFx?.(700, 420, lt);
@@ -72,7 +72,7 @@ export function buildShots() {
   { const st = cut(6), today = Wd('اليوم', 6) - st, see = Wd('يشوف', 6) - st;
     add({ id: 'S6', at: st, cam: [540, 760], note: 'the scope today: what does it see?',
       draw(lt, d, t) { K.xray(t); gut.draw();
-        K.scope(420, 520, 1.05, 0.75 + Math.sin(lt * 2) * 0.08, 1);
+        K.scope(470, 520, 1.05, 0.75 + Math.sin(lt * 2) * 0.08, 1);
         if (lt > see) bigText('؟', 830, 330, 180, C.yellow, -0.08, eob(seg(lt, see, see + 0.25)));
         K.pill('المنظار اليوم · TODAY', 540, 1100, 54, C.ink, C.yellow, lt > today ? eob(seg(lt, today, today + 0.3)) : 0);
       } });
@@ -81,7 +81,7 @@ export function buildShots() {
   { const st = cut(7), lining = Wd('بطانة', 7) - st, polypW = Wd('والزوائد', 7) - st;
     add({ id: 'S7', at: st, cam: [540, 730], zoom: 0.2, note: 'camera view: colon lining, polyp revealed in light',
       draw(lt, d, t) { K.xray(t); gut.draw();
-        K.scope(400, 500, 1.0, 0.8, 1);
+        K.scope(450, 500, 1.0, 0.8, 1);
         const rev = eio(seg(lt, polypW, polypW + 0.6));
         if (rev > 0) K.polyp(760, 430, 1.1 * rev, 0);
         K.tag('بطانة القولون · LINING', 540, 300, 620, 430, 50, lt > lining ? eob(seg(lt, lining, lining + 0.3)) : 0);
@@ -92,7 +92,7 @@ export function buildShots() {
   { const st = cut(8), remove = Wd('يزيل', 8) - st;
     add({ id: 'S8', at: st, cam: [540, 760], note: 'can it remove polyps in the same exam?',
       draw(lt, d, t) { K.xray(t); gut.draw();
-        K.scope(400, 500, 1.0, 0.8, 1);
+        K.scope(450, 500, 1.0, 0.8, 1);
         K.polyp(760, 430, 1.1, 0);
         if (lt > remove) { bigText('؟', 300, 300, 170, C.yellow, 0.08, eob(seg(lt, remove, remove + 0.25))); }
         K.pill('إزالة بنفس الفحص؟ · SAME EXAM?', 540, 1100, 50, C.ink, C.white, eob(seg(lt, 0.25, 0.55)));
@@ -102,7 +102,7 @@ export function buildShots() {
   { const st = cut(9), removed = Wd('تُزال', 9) - st, before = Wd('تتطور', 9) - st;
     add({ id: 'S9', at: st, cam: [540, 730], note: 'snare removes polyp before it develops',
       draw(lt, d, t) { K.xray(t); gut.draw();
-        K.scope(400, 500, 1.0, 0.8, 1);
+        K.scope(450, 500, 1.0, 0.8, 1);
         const rm = eio(seg(lt, removed, removed + 0.9));
         K.polyp(760, 430, 1.1, rm);
         if (rm > 0.1 && rm < 0.95) { ctx.save(); ctx.strokeStyle = C.yellow; ctx.lineWidth = 10; ctx.beginPath(); ctx.ellipse(760, 415, 80, 60, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); }
@@ -116,7 +116,7 @@ export function buildShots() {
     add({ id: 'S10', at: st, cam: [540, 760], note: 'who needs earlier screening?',
       draw(lt) { bg();
         K.woman({ x: 420, y: 880, s: 1.0, eyes: 'wide', mouth: 'o', brow: 1, look: 1 });
-        K.calendar(790, 620, 0.55, '45', 'AGE');
+        K.calendar(790, 620, 0.55, '؟', 'EARLIER');
         if (lt > earlier) bigText('؟', 790, 330, 170, C.yellow, -0.08, eob(seg(lt, earlier, earlier + 0.25)));
         K.pill('من يفحص أبكر؟ · EARLIER?', 540, 300, 54, C.ink, C.white, eob(seg(lt, 0.2, 0.5)));
       } });
@@ -125,7 +125,7 @@ export function buildShots() {
   { const st = cut(11), family = Wd('عائلي', 11) - st, doctor = Wd('الطبيب', 11) - st;
     add({ id: 'S11', at: st, cam: [540, 760], note: 'family history -> see doctor earlier: family tree + clinic',
       draw(lt) { bg();
-        K.clinicCross(300, 420, 1.0, lt > doctor ? eob(seg(lt, doctor, doctor + 0.35)) : 0);
+        K.clinicCross(235, 540, 0.95, lt > doctor ? eob(seg(lt, doctor, doctor + 0.35)) : 0);
         K.man({ x: 720, y: 860, s: 0.95, eyes: 'n', mouth: 'smile' });
         K.woman({ x: 860, y: 900, s: 0.8, eyes: 'n', mouth: 'smile' });
         K.pill('تاريخ عائلي · FAMILY HISTORY', 540, 300, 50, C.ink, C.yellow, lt > family ? eob(seg(lt, family, family + 0.3)) : 0);
