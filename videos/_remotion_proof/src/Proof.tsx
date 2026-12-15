@@ -126,7 +126,7 @@ export const ProofACL: React.FC<Props> = (props) => {
   const cardSpring = spring({frame: frame - Math.round((st + 0.35) * FPS), fps: FPS, config: {damping: 14, stiffness: 120}});
   const enterDoc = spring({frame: frame - Math.round(0.45 * FPS), fps: FPS, config: {damping: 16, stiffness: 80}});
   const enterZaq = spring({frame: frame - Math.round(0.65 * FPS), fps: FPS, config: {damping: 16, stiffness: 80}});
-  const coverQ = spring({frame: frame - Math.round(0.95 * FPS), fps: FPS, config: {damping: 12, stiffness: 140}});
+  const coverQ = spring({frame: frame - Math.round(0.65 * FPS), fps: FPS, config: {damping: 12, stiffness: 140}});
   const coverFade = interpolate(t, [lines[0].start - 0.15, lines[0].start + 0.45], [1, 0], clamp);
 
   const isCTA = scene === 13;
@@ -203,16 +203,16 @@ export const ProofACL: React.FC<Props> = (props) => {
 
       {/* knee stage */}
       <div style={{
-        position: 'absolute', left: 220, top: 330, width: 640, height: 780,
+        position: 'absolute', left: 270, top: 320, width: 540, height: 659,
         opacity: kneeOpacity, transform: `scale(${kneeScale})`, transformOrigin: '50% 30%',
       }}>
         <Knee p={kp} frame={frame} fps={FPS} />
       </div>
-      <div style={{position: 'absolute', left: 540, top: 1136, width: 620, height: 44, marginLeft: -310, borderRadius: '50%', background: 'rgba(92,26,36,0.10)'}} />
+      <div style={{position: 'absolute', left: 540, top: 1006, width: 540, height: 40, marginLeft: -270, borderRadius: '50%', background: 'rgba(92,26,36,0.10)'}} />
 
       {/* doctor (right) */}
       <div style={{
-        position: 'absolute', right: 36, top: 700, width: 330, height: 495,
+        position: 'absolute', right: 36, top: isCTA ? 800 : 730, width: 307, height: 460,
         opacity: (docActive || scene === 0 ? 1 : 0.52) * Math.min(1, enterDoc),
         transform: `translateX(${(1 - Math.min(1, enterDoc)) * 180}px) scale(${docActive ? 1.06 : 0.94})`,
         transformOrigin: '50% 100%',
@@ -221,7 +221,7 @@ export const ProofACL: React.FC<Props> = (props) => {
           gesture={gesture} wave={isCTA ? 1 : 0} />
       </div>
       <div style={{
-        position: 'absolute', right: 86, top: 1206, padding: '8px 30px', borderRadius: 999,
+        position: 'absolute', right: 80, top: isCTA ? 1270 : 1200, padding: '8px 30px', borderRadius: 999,
         background: docActive ? GOLD : '#EFE6D2', color: MAROON, fontSize: 38, fontWeight: 700,
         direction: 'rtl', opacity: Math.min(1, enterDoc), border: `2px solid ${MAROON}22`,
       }}>
@@ -230,7 +230,7 @@ export const ProofACL: React.FC<Props> = (props) => {
 
       {/* zaqzouq (left) */}
       <div style={{
-        position: 'absolute', left: 36, top: 700, width: 330, height: 495,
+        position: 'absolute', left: 36, top: isCTA ? 800 : 730, width: 307, height: 460,
         opacity: (zaqActive || scene === 0 ? 1 : 0.52) * Math.min(1, enterZaq),
         transform: `translateX(${-(1 - Math.min(1, enterZaq)) * 180}px) scale(${zaqActive ? 1.06 : 0.94})`,
         transformOrigin: '50% 100%',
@@ -239,7 +239,7 @@ export const ProofACL: React.FC<Props> = (props) => {
           handsUp={handsUp} wave={isCTA ? 1 : 0} />
       </div>
       <div style={{
-        position: 'absolute', left: 110, top: 1206, padding: '8px 30px', borderRadius: 999,
+        position: 'absolute', left: 104, top: isCTA ? 1270 : 1200, padding: '8px 30px', borderRadius: 999,
         background: zaqActive ? GOLD : '#EFE6D2', color: MAROON, fontSize: 38, fontWeight: 700,
         direction: 'rtl', opacity: Math.min(1, enterZaq), border: `2px solid ${MAROON}22`,
       }}>
@@ -265,18 +265,18 @@ export const ProofACL: React.FC<Props> = (props) => {
 
       {/* summary grid */}
       {isSummary && (
-        <div style={{position: 'absolute', top: 1240, left: 70, right: 70, direction: 'rtl'}}>
-          <div style={{display: 'flex', flexWrap: 'wrap', gap: 22, justifyContent: 'center'}}>
+        <div style={{position: 'absolute', top: 1272, left: 70, right: 70, direction: 'rtl'}}>
+          <div style={{display: 'flex', flexWrap: 'wrap', gap: 20, justifyContent: 'center'}}>
             {summaryCards.map((c, i) => {
               const p = spring({frame: frame - Math.round((st + 0.3 + i * 0.28) * FPS), fps: FPS, config: {damping: 13, stiffness: 130}});
               return (
                 <div key={i} style={{
-                  width: 440, background: '#FFFFFF', border: `3px solid ${GOLD}`, borderRadius: 26,
-                  padding: '20px 26px', textAlign: 'center', boxShadow: '0 12px 34px rgba(92,26,36,0.12)',
+                  width: 430, background: '#FFFFFF', border: `3px solid ${GOLD}`, borderRadius: 26,
+                  padding: '16px 24px', textAlign: 'center', boxShadow: '0 12px 34px rgba(92,26,36,0.12)',
                   opacity: Math.min(1, p), transform: `translateY(${(1 - Math.min(1, p)) * 44}px) scale(${0.85 + 0.15 * Math.min(1, p)})`,
                 }}>
-                  <div style={{fontSize: 52, fontWeight: 700, color: MAROON, lineHeight: 1.25}}>{c[0]}</div>
-                  <div style={{fontSize: 38, fontWeight: 500, color: '#7A5A3A', lineHeight: 1.3}}>{c[1]}</div>
+                  <div style={{fontSize: 48, fontWeight: 700, color: MAROON, lineHeight: 1.25}}>{c[0]}</div>
+                  <div style={{fontSize: 36, fontWeight: 500, color: '#7A5A3A', lineHeight: 1.3}}>{c[1]}</div>
                 </div>
               );
             })}
@@ -286,19 +286,19 @@ export const ProofACL: React.FC<Props> = (props) => {
 
       {/* CTA */}
       {isCTA && (
-        <div style={{position: 'absolute', top: 470, left: 0, right: 0, textAlign: 'center'}}>
+        <div style={{position: 'absolute', top: 290, left: 0, right: 0, textAlign: 'center'}}>
           <div style={{
             display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-            width: 210, height: 210, borderRadius: 52, background: MAROON,
+            width: 190, height: 190, borderRadius: 48, background: MAROON,
             boxShadow: '0 22px 60px rgba(92,26,36,0.3)',
             transform: `scale(${0.6 + 0.4 * Math.min(1, termSpring)})`, opacity: Math.min(1, termSpring),
           }}>
-            <span style={{fontFamily: 'ThmanyahSerif', fontWeight: 900, fontSize: 128, color: GOLD}}>M</span>
+            <span style={{fontFamily: 'ThmanyahSerif', fontWeight: 900, fontSize: 116, color: GOLD}}>M</span>
           </div>
-          <div style={{fontFamily: 'ThmanyahSerif', fontWeight: 900, fontSize: 104, color: MAROON, direction: 'rtl', marginTop: 44, opacity: Math.min(1, cardSpring)}}>
+          <div style={{fontFamily: 'ThmanyahSerif', fontWeight: 900, fontSize: 96, color: MAROON, direction: 'rtl', marginTop: 36, opacity: Math.min(1, cardSpring)}}>
             اشتركوا بالقناة
           </div>
-          <div style={{fontSize: 56, fontWeight: 700, color: GOLD_D, direction: 'rtl', marginTop: 16, opacity: Math.min(1, cardSpring)}}>
+          <div style={{fontSize: 52, fontWeight: 700, color: GOLD_D, direction: 'rtl', marginTop: 14, opacity: Math.min(1, cardSpring)}}>
             حمّلوا تطبيق ميد برو — الرابط بالبايو
           </div>
         </div>
@@ -306,7 +306,7 @@ export const ProofACL: React.FC<Props> = (props) => {
 
       {/* captions */}
       {showCaptions && captionFade > 0.01 && (
-        <div style={{position: 'absolute', left: 60, right: 60, top: 1520, opacity: captionFade}}>
+        <div style={{position: 'absolute', left: 60, right: 60, top: isSummary ? 1584 : 1520, opacity: captionFade}}>
           <div style={{
             background: 'rgba(255,255,255,0.94)', borderRadius: 30, padding: '30px 36px',
             boxShadow: '0 16px 44px rgba(92,26,36,0.14)', border: `2px solid ${MAROON}18`,

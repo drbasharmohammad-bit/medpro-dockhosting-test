@@ -37,9 +37,9 @@ export const Doctor: React.FC<{
       <g transform={`translate(0 ${bob})`}>
         {/* pointing arm (behind coat edge, rotates at shoulder) */}
         <g transform={`rotate(${armAngle} 258 238)`}>
-          <path d="M 246 226 L 288 226 L 296 330 L 258 336 Z" fill="#FFFFFF" stroke="#D8CDBB" strokeWidth={4} />
-          <circle cx={278} cy={344} r={17} fill={SKIN_D} />
-          <rect x={272} y={330} width={10} height={26} rx={5} fill={SKIN_D} transform="rotate(-18 277 343)" />
+          <path d="M 246 226 L 288 226 L 298 352 L 258 358 Z" fill="#FFFFFF" stroke="#D8CDBB" strokeWidth={4} />
+          <circle cx={280} cy={366} r={18} fill={SKIN_D} />
+          <rect x={274} y={350} width={11} height={28} rx={5} fill={SKIN_D} transform="rotate(-18 279 364)" />
         </g>
         {/* coat body */}
         <path d="M 62 222 C 62 205 84 196 160 196 C 236 196 258 205 258 222 L 272 472 L 48 472 Z"
@@ -94,8 +94,8 @@ export const Zaqzouq: React.FC<{
   const bl = blink(frame, fps, 1.9);
   const talk = mouthTalk(frame, active);
   const tilt = expr === 'curious' ? 6 : 0;
-  const armL = -handsUp * 130 - wave * (120 + Math.sin(t * Math.PI * 2 * 2.4) * 16);
-  const armR = handsUp * 130;
+  const armL = -handsUp * 105 - wave * (120 + Math.sin(t * Math.PI * 2 * 2.4) * 16);
+  const armR = handsUp * 105;
   const browY = expr === 'alarmed' ? -9 : expr === 'curious' ? -5 : 0;
   return (
     <svg viewBox="0 0 320 480" width="100%" height="100%">

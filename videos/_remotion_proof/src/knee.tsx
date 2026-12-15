@@ -123,12 +123,12 @@ export const Knee: React.FC<{p: KneeParams; frame: number; fps: number}> = ({p, 
         stroke={p.collateralGlow > 0.4 ? '#E8A33D' : '#B98A94'} strokeWidth={13}
         strokeLinecap="round" opacity={fillOp * (0.35 + 0.65 * p.collateralGlow)} />
 
-      {/* ---------- drawer arrow ---------- */}
+      {/* ---------- drawer arrow (anterior side, pointing left) ---------- */}
       {p.drawerShift > 0.05 && (
         <g opacity={p.drawerShift}>
-          <line x1={500} y1={472} x2={428} y2={472} stroke={RED} strokeWidth={9} strokeLinecap="round" />
-          <path d="M 428 472 L 458 452 L 458 492 Z" fill={RED} />
-          <text x={505} y={448} fontFamily="ThmanyahSans" fontWeight={700} fontSize={27} fill={RED}>انزياح أمامي</text>
+          <line x1={216} y1={478} x2={146} y2={478} stroke={RED} strokeWidth={9} strokeLinecap="round" />
+          <path d="M 146 478 L 176 458 L 176 498 Z" fill={RED} />
+          <text x={22} y={446} fontFamily="ThmanyahSans" fontWeight={700} fontSize={27} fill={RED}>انزياح أمامي</text>
         </g>
       )}
 
@@ -156,16 +156,16 @@ export const Knee: React.FC<{p: KneeParams; frame: number; fps: number}> = ({p, 
         <line x1={456} y1={628} x2={392} y2={620} stroke={MAROON} strokeWidth={2.5} opacity={0.6} />
         <text x={18} y={322}>الرضفة</text>
         <line x1={92} y1={330} x2={172} y2={368} stroke={MAROON} strokeWidth={2.5} opacity={0.6} />
-        <text x={462} y={404}>الغضروف الهلالي</text>
-        <line x1={456} y1={410} x2={404} y2={426} stroke={MAROON} strokeWidth={2.5} opacity={0.6} />
+        <text x={30} y={606}>الغضروف الهلالي</text>
+        <line x1={128} y1={588} x2={252} y2={440} stroke={MAROON} strokeWidth={2.5} opacity={0.6} />
       </g>
       <g opacity={labelOp}>
-        <rect x={10} y={512} width={252} height={52} rx={26}
+        <rect x={6} y={196} width={252} height={52} rx={26}
           fill={p.aclGlow > 0.5 ? GOLD : '#FFF7E8'} stroke={MAROON} strokeWidth={2.5} />
-        <text x={136} y={547} textAnchor="middle" fontFamily="ThmanyahSans" fontWeight={700} fontSize={27} fill={MAROON}>
+        <text x={132} y={231} textAnchor="middle" fontFamily="ThmanyahSans" fontWeight={700} fontSize={27} fill={MAROON}>
           الرباط المتصالب الأمامي
         </text>
-        <line x1={220} y1={512} x2={292} y2={430} stroke={MAROON} strokeWidth={2.5} opacity={0.7} />
+        <line x1={238} y1={248} x2={300} y2={392} stroke={MAROON} strokeWidth={2.5} opacity={0.7} />
       </g>
     </svg>
   );
