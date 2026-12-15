@@ -20,16 +20,16 @@ jobs:
       max-parallel: 20
       matrix:
         video:
-          - g711-market-orange
-          - g712-pharmacy-oral-rehydration
-          - g713-arena-stretching
-          - g714-myth-small-meals
-          - g715-kitchen-tuna-mercury
-          - g716-body-foot-asleep
-          - g717-court-tight-belt
-          - g718-era-defibrillator
-          - g719-organ-villi-absorption
-          - g720-redbutton-severe-sunburn
+          - g721-market-pineapple
+          - g722-pharmacy-pain-gel
+          - g723-arena-agility-ladder
+          - g724-myth-celery-calories
+          - g725-kitchen-processed-meat
+          - g726-body-drooling-sleep
+          - g727-court-strong-perfume
+          - g728-era-quarantine
+          - g729-organ-myelin-nerve
+          - g730-redbutton-finger-door
     steps:
       - uses: actions/checkout@v4
         with:
