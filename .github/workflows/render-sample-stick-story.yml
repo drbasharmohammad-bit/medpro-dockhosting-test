@@ -1,0 +1,47 @@
+name: render-sample-stick-story
+on:
+  push:
+    branches: [render-medpro]
+    paths: [".render-trigger-sample-stick-story"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: render-medpro
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Install python deps
+        run: pip install -q numpy scipy
+      - name: Check and cues
+        working-directory: videos/_samples/stick-story
+        run: |
+          node tools/capture.mjs check
+          node tools/capture.mjs cues
+      - name: Mix audio
+        working-directory: videos/_samples/stick-story
+        run: python3 tools/mix.py .
+      - name: Render video
+        working-directory: videos/_samples/stick-story
+        run: |
+          mkdir -p renders
+          node tools/capture.mjs video renders/out.mp4
+      - name: Encode CRF17
+        working-directory: videos/_samples/stick-story
+        run: |
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name -of default=noprint_wrappers=1 renders/out.mp4
+          ffmpeg -y -loglevel error -i renders/out.mp4 -c:v libx264 -profile:v high -level 4.2 -preset medium -crf 17 -pix_fmt yuv420p -r 30 -c:a aac -b:a 192k -movflags +faststart renders/stick-story-sample.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 renders/stick-story-sample.mp4
+          ls -la renders/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stick-story-sample
+          path: videos/_samples/stick-story/renders/stick-story-sample.mp4
+          retention-days: 7
