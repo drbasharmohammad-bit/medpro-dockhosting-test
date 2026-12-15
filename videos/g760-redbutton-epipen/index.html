@@ -1,0 +1,89 @@
+<!doctype html><html lang="ar" dir="ltr"><head><meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:Thmanyah;font-weight:400 900;src:url(assets/thmanyah-bold.otf)}
+html,body{margin:0;background:#111}
+#stage{position:relative;width:720px;height:1280px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#1d1d1b 0%,#141413 55%,#0b0b0b 100%);transform-origin:0 0}
+svg{position:absolute;inset:0;filter:brightness(1.92) saturate(1.42) drop-shadow(0 0 24px rgba(245,217,10,.55))}
+#cap{position:absolute;left:55px;right:55px;top:955px;direction:rtl;text-align:center;font-family:Thmanyah;font-weight:700;font-size:40px;line-height:1.55;color:#a8a89e}
+#cap span{display:inline-block;margin:0 6px}#cap .on{color:#f2f0ea}
+#cap .key.on{color:#f5d90a;text-shadow:0 0 14px rgba(245,217,10,.55)}
+#dots{position:absolute;bottom:26px;left:0;right:0;display:flex;justify-content:center;gap:9px}
+#dots i{width:7px;height:7px;border-radius:50%;background:#3a3a37}#dots i.on{background:#e9e6dc;box-shadow:0 0 6px #fff8}
+#prog{position:absolute;bottom:0;left:0;height:9px;background:#f5d90a;width:0}
+#hud{position:absolute;top:64px;left:0;right:0;text-align:center;font-family:ui-monospace,Menlo,monospace;font-weight:600;letter-spacing:3px;font-size:21px;color:#7fd6cc;text-shadow:0 0 10px rgba(79,183,173,.6)}
+#title{position:absolute;top:104px;left:40px;right:40px;text-align:center;direction:rtl;font-family:Thmanyah;font-weight:800;font-size:44px;line-height:1.35;color:#f2f0ea}
+#q{position:absolute;top:150px;left:0;right:0;text-align:center;font-family:Thmanyah;font-weight:800;font-size:140px;color:#f5d90a;text-shadow:0 0 30px rgba(245,217,10,.7);opacity:0}
+#logo{direction:rtl;position:absolute;top:400px;left:0;right:0;text-align:center;opacity:0}
+#logo b{display:inline-block;font-family:Thmanyah;font-weight:800;font-size:92px;color:#f5d90a;text-shadow:0 0 26px rgba(245,217,10,.65)}
+#logo small{display:block;font-family:Thmanyah;font-weight:700;font-size:34px;color:#7fd6cc;margin-top:10px}
+
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0b0b}
+#root{position:relative;width:1080px;height:1920px}
+#stage{position:absolute;left:0;top:0;transform:scale(1.5)}</style></head>
+<body><div id="root" data-composition-id="main" data-start="0" data-duration="49.26" data-fps="30" data-width="1080" data-height="1920">
+<div id="stage">
+<svg viewBox="0 0 720 1280" width="720" height="1280"><defs>
+<pattern id="ht" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#f5d90a"/></pattern>
+<pattern id="htp" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#ff5c7a"/></pattern>
+<pattern id="htt" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1" fill="#4fb7ad"/></pattern>
+<pattern id="dotgrid" width="2.6" height="2.6" patternUnits="userSpaceOnUse"><circle cx="1.3" cy="1.3" r="1.15" fill="#fff"/></pattern>
+<mask id="dotMask" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="1280"><rect width="720" height="1280" fill="url(#dotgrid)"/></mask>
+<linearGradient id="bot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0d0c" stop-opacity="0"/><stop offset=".35" stop-color="#0d0d0c" stop-opacity=".92"/><stop offset="1" stop-color="#0d0d0c" stop-opacity=".97"/></linearGradient>
+</defs>
+<g mask="url(#dotMask)"><g id="artRoot"><g id="cam"><circle class="d" cx="360" cy="545" r="185" fill="none" stroke="#e8c63a" stroke-width="3"/>
+<circle class="d" id="btn" cx="360" cy="545" r="128" fill="url(#htp)" stroke="#ff5c7a" stroke-width="4"/>
+<path class="d" d="M360,300 L360,360 M205,390 L250,435 M515,390 L470,435" stroke="#f5d90a" stroke-width="5"/><g id="parts"></g></g></g></g>
+<rect x="0" y="850" width="720" height="430" fill="url(#bot)"/></svg>
+<div id="hud"></div><div id="title">قلم منقذ؟! قلم الأدرينالين</div><div id="q">؟</div>
+<div id="logo"><b>Med Pro</b><small>اشتركوا بالقناة — تابع قناة ميد برو</small></div>
+<div id="cap"></div><div id="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="prog"></div></div>
+<script>
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),prog=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const mk=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);(parent||document.querySelector('svg')).appendChild(e);return e};
+const CAPS=[{"a": 0.35, "w": [{"t": "لسعة", "s": 0.35, "k": 0}, {"t": "نحلة", "s": 0.82, "k": 0}, {"t": "وشفتان", "s": 1.28, "k": 0}, {"t": "تنتفخان", "s": 1.94, "k": 1}, {"t": "ونفس", "s": 2.68, "k": 0}, {"t": "يضيق", "s": 3.15, "k": 0}]}, {"a": 4.26, "w": [{"t": "أنا", "s": 4.26, "k": 0}, {"t": "مسعفة", "s": 4.54, "k": 0}, {"t": "الطوارئ", "s": 4.96, "k": 0}, {"t": "الحساسية", "s": 5.59, "k": 1}, {"t": "المفرطة", "s": 6.22, "k": 0}, {"t": "تقتل", "s": 6.79, "k": 0}, {"t": "بدقائق", "s": 7.14, "k": 0}]}, {"a": 8.18, "w": [{"t": "أنا", "s": 8.18, "k": 0}, {"t": "زقزوق", "s": 8.45, "k": 0}, {"t": "أعطي", "s": 8.93, "k": 0}, {"t": "مضاد", "s": 9.28, "k": 0}, {"t": "حساسية", "s": 9.62, "k": 1}, {"t": "وأنتظر", "s": 10.1, "k": 0}]}, {"a": 11.13, "w": [{"t": "لا", "s": 11.13, "k": 0}, {"t": "تنتظر", "s": 11.35, "k": 0}, {"t": "قلم", "s": 11.86, "k": 0}, {"t": "الأدرينالين", "s": 12.16, "k": 1}, {"t": "بالفخذ", "s": 13.03, "k": 0}, {"t": "أولاً", "s": 13.55, "k": 0}, {"t": "وفوراً", "s": 13.98, "k": 0}]}, {"a": 15.05, "w": [{"t": "أحقن", "s": 15.05, "k": 0}, {"t": "فوق", "s": 15.44, "k": 0}, {"t": "الملابس", "s": 15.75, "k": 1}]}, {"a": 16.94, "w": [{"t": "نعم", "s": 16.94, "k": 0}, {"t": "بجانب", "s": 17.23, "k": 0}, {"t": "الفخذ", "s": 17.67, "k": 0}, {"t": "الخارجي", "s": 18.11, "k": 1}, {"t": "واثبت", "s": 18.77, "k": 0}, {"t": "ثواني", "s": 19.21, "k": 0}, {"t": "كما", "s": 19.65, "k": 0}, {"t": "دربوك", "s": 19.95, "k": 0}]}, {"a": 20.94, "w": [{"t": "ثم", "s": 20.94, "k": 0}, {"t": "ماذا", "s": 21.25, "k": 1}]}, {"a": 22.35, "w": [{"t": "اتصل", "s": 22.35, "k": 0}, {"t": "بالطوارئ", "s": 22.71, "k": 1}, {"t": "فقد", "s": 23.43, "k": 0}, {"t": "تعود", "s": 23.71, "k": 0}, {"t": "الأعراض", "s": 24.07, "k": 0}, {"t": "وتحتاج", "s": 24.65, "k": 0}, {"t": "جرعة", "s": 25.15, "k": 0}, {"t": "ثانية", "s": 25.51, "k": 0}]}, {"a": 26.49, "w": [{"t": "القلم", "s": 26.49, "k": 0}, {"t": "منتهي", "s": 26.96, "k": 0}, {"t": "الصلاحية", "s": 27.44, "k": 1}]}, {"a": 28.7, "w": [{"t": "استعمله", "s": 28.7, "k": 1}, {"t": "عند", "s": 29.34, "k": 0}, {"t": "الخطر", "s": 29.66, "k": 0}, {"t": "إن", "s": 30.13, "k": 0}, {"t": "لم", "s": 30.37, "k": 0}, {"t": "يوجد", "s": 30.61, "k": 0}, {"t": "غيره", "s": 31.01, "k": 0}, {"t": "وبدله", "s": 31.48, "k": 0}, {"t": "دائماً", "s": 31.96, "k": 0}, {"t": "بموعد", "s": 32.52, "k": 0}]}, {"a": 33.55, "w": [{"t": "قلم", "s": 33.55, "k": 0}, {"t": "بجيبك", "s": 33.88, "k": 0}, {"t": "وحياة", "s": 34.44, "k": 0}, {"t": "محفوظة", "s": 34.93, "k": 1}]}, {"a": 36.06, "w": [{"t": "الحساسية", "s": 36.06, "k": 0}, {"t": "المفرطة", "s": 36.73, "k": 0}, {"t": "علاجها", "s": 37.33, "k": 0}, {"t": "قلم", "s": 37.86, "k": 0}, {"t": "الأدرينالين", "s": 38.16, "k": 1}, {"t": "بالفخذ", "s": 39.06, "k": 0}, {"t": "فوراً", "s": 39.59, "k": 0}, {"t": "ثم", "s": 40.04, "k": 0}, {"t": "الطوارئ", "s": 40.26, "k": 0}]}, {"a": 41.42, "w": [{"t": "اشتركوا", "s": 41.42, "k": 1}, {"t": "بالقناة", "s": 41.87, "k": 0}, {"t": "لا", "s": 42.38, "k": 0}, {"t": "تنسوا", "s": 42.54, "k": 0}, {"t": "تشتركوا", "s": 42.88, "k": 0}, {"t": "بالقناة", "s": 43.33, "k": 0}, {"t": "وتابع", "s": 43.84, "k": 0}, {"t": "قناة", "s": 44.18, "k": 0}, {"t": "ميد", "s": 44.46, "k": 0}, {"t": "برو", "s": 44.68, "k": 0}, {"t": "حالات", "s": 44.96, "k": 0}, {"t": "أغرب", "s": 45.3, "k": 0}, {"t": "داخل", "s": 45.58, "k": 0}, {"t": "تطبيق", "s": 45.86, "k": 0}, {"t": "ميد", "s": 46.2, "k": 0}, {"t": "برو", "s": 46.43, "k": 0}, {"t": "التطبيق", "s": 46.71, "k": 0}, {"t": "موجود", "s": 47.16, "k": 0}, {"t": "في", "s": 47.5, "k": 0}, {"t": "البايو", "s": 47.66, "k": 0}]}],LABELS=["RED BUTTON", "RED BUTTON \u00b7 1", "RED BUTTON \u00b7 2", "RED BUTTON \u00b7 3", "RED BUTTON \u00b7 4", "RED BUTTON \u00b7 5", "RED BUTTON \u00b7 6", "RED BUTTON \u00b7 7", "RED BUTTON \u00b7 8", "RED BUTTON \u00b7 9", "RED BUTTON \u00b7 10", "RED BUTTON \u00b7 11", "MED PRO"],DUR=49.26;
+const S=CAPS.map(c=>c.a);
+
+function art(t,si,p){const sc=1+.035*Math.sin(t*3.4)+.05*p;
+ const root=$('artRoot');root.setAttribute('transform',`translate(360,540) scale(${sc}) translate(-360,-540)`);
+ const ecg=$('ecg');if(ecg)ecg.style.strokeDashoffset=(-t*120)%700;
+ const btn=$('btn');if(btn)btn.setAttribute('r',128+10*Math.sin(t*5));
+ const hh=$('handH');if(hh)hh.setAttribute('transform',`rotate(${t*24} 360 520)`);
+ const hm=$('handM');if(hm)hm.setAttribute('transform',`rotate(${t*120} 360 520)`);
+ const cap=$('capsule');if(cap)cap.setAttribute('transform',`rotate(${Math.sin(t*2)*7} 360 520)`);
+ ['steam1','steam2'].forEach((id,i)=>{const e=$(id);if(e)e.setAttribute('opacity',.45+.45*Math.sin(t*3+i*2))});
+}
+
+for(let i=0;i<56;i++)mk('circle',{r:2.4,fill:'#f5d90a',class:'pt'},$('parts'));
+const dps=[...document.querySelectorAll('.d')].map(p=>{try{const L=p.getTotalLength();p.style.strokeDasharray=L+' '+L;return[p,L]}catch(e){return[p,0]}});
+let cur=-1;
+window.render=function(t){
+ const si=Math.max(0,CAPS.findIndex((c,i)=>t<(CAPS[i+1]?CAPS[i+1].a:DUR)));
+ const dp=prog(t,.2,S[1]||4);
+ dps.forEach(([p,L])=>{if(L&&p.id!=='ecg')p.style.strokeDashoffset=L*(1-dp)});
+ const zoom=1+.03*prog(t,0,DUR)+.16*ease(prog(t,S[9]||S[4],(S[9]||S[4])+1.2))-.16*ease(prog(t,S[12],S[12]+1));
+ $('cam').setAttribute('transform',`translate(360,540) scale(${zoom}) translate(-360,-540)`);
+ art(t,si,prog(t,S[si],(CAPS[si+1]?CAPS[si+1].a:DUR)));
+ document.querySelectorAll('.pt').forEach((c,i)=>{const a=t*.5+i*2.4;c.setAttribute('cx',360+Math.cos(a)*(215+40*Math.sin(i)));c.setAttribute('cy',535+Math.sin(a*1.3)*295);c.setAttribute('opacity',.25+.5*Math.abs(Math.sin(t+i)))});
+ $('hud').textContent=LABELS[si].slice(0,Math.floor(prog(t,S[si],S[si]+.7)*LABELS[si].length))+(prog(t,S[si],S[si]+.7)<1?'▌':'');
+ $('title').style.opacity=si===0?1:Math.max(0,1-prog(t,S[1],S[1]+.6));
+ $('q').style.opacity=(si===3||si===7)?prog(t,S[si]+.4,S[si]+.9)*(1-prog(t,(CAPS[si+1]?CAPS[si+1].a:DUR)-.4,CAPS[si+1]?CAPS[si+1].a:DUR)):0;
+ $('logo').style.opacity=si===12?prog(t,S[12]+.2,S[12]+1):0;
+ $('cam').style.opacity=si===12?1-.78*prog(t,S[12],S[12]+1):1;
+ document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('on',i===si));
+ $('prog').style.width=(Math.min(1,t/DUR)*720)+'px';
+ const cap=$('cap');
+ if(si!==cur){cur=si;cap.innerHTML=CAPS[si].w.map(w=>`<span class="${w.k?'key':''}">${w.t}</span>`).join(' ')}
+ [...cap.children].forEach((s,j)=>s.classList.toggle('on',t>=CAPS[si].w[j].s));
+};
+window.renderFrame=window.render;render(0);
+</script>
+<audio class="clip" data-start="0" data-duration="49.26" data-track-index="5" src="voice.mp3"></audio>
+</div>
+<script>
+const proxy={t:0};const tl=gsap.timeline({paused:true});
+tl.to(proxy,{t:49.26,duration:49.26,ease:"none",onUpdate:()=>window.render(proxy.t)},0);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
+</script></body></html>
