@@ -364,7 +364,7 @@ export function knee(x, y, s, o = {}) {
     ctx.bezierCurveTo(-165, -45, -155, -120, -105, -175); ctx.lineTo(-35, -300); ctx.closePath();
   };
   femur(); ctx.fillStyle = boneFill; ctx.fill(); ctx.lineWidth = 10; ctx.strokeStyle = boneD; ctx.stroke();
-  ctx.save(); ctx.globalAlpha = xr ? 0.35 : 0.4; ell(35, -88, 70, 58, boneHi); ctx.restore();
+  if (xr) { ctx.save(); ctx.globalAlpha = 0.3; ell(30, -92, 58, 48, boneHi); ctx.restore(); }
   // tibia group (slides with drawer): plateau (top ~y+68) + tapering shaft
   const dx = -drw * 85;
   ctx.save(); ctx.translate(dx, 0);
@@ -381,12 +381,12 @@ export function knee(x, y, s, o = {}) {
   if (mHi > 0) { ctx.save(); ctx.globalAlpha = 0.5 * mHi; ell(95, 50, 95, 32, C.yellow); ctx.restore(); }
   ctx.restore(); // tibia group
   // patella (front, left): teardrop kneecap touching the femur front
-  ctx.save(); ctx.translate(-178, -32); ctx.rotate(0.2);
+  ctx.save(); ctx.translate(-166, -25); ctx.rotate(0.2);
   ctx.beginPath(); ctx.moveTo(0, -84); ctx.bezierCurveTo(56, -64, 62, 32, 14, 90); ctx.bezierCurveTo(-32, 98, -60, 22, -48, -40); ctx.bezierCurveTo(-40, -76, -20, -88, 0, -84); ctx.closePath();
   ctx.fillStyle = boneFill; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = boneD; ctx.stroke(); ctx.restore();
   // PCL (thin, faint, behind) then the ACL band crossing the gap: femur back -> tibia front
-  const aclTop = [82, -64], aclBot = [-50 + dx, 58 - frag * 95];
-  ctx.save(); ctx.globalAlpha = 0.4; line([[-48, -70], [55 + dx, 62]], xr ? C.cyan : C.pinkDark, 16); ctx.restore();
+  const aclTop = [95, -95], aclBot = [-55 + dx, 60 - frag * 60];
+  ctx.save(); ctx.globalAlpha = 0.22; line([[-48, -70], [55 + dx, 62]], xr ? C.cyan : C.pinkDark, 13); ctx.restore();
   const aclCol = xr ? C.yellow : C.red;
   if (glow > 0) { ctx.save(); ctx.globalAlpha = 0.4 * glow; line([aclTop, aclBot], aclCol, 56); ctx.restore(); }
   if (tear <= 0) {
@@ -403,7 +403,7 @@ export function knee(x, y, s, o = {}) {
   }
   // tibial bone fragment at the ACL footprint — drawn last so the lift reads clearly
   ctx.save(); ctx.translate(dx, 0);
-  const fx = -50, fy = 66 - frag * 95;
+  const fx = -55, fy = 68 - frag * 60;
   if (frag > 0.05) { ctx.save(); ctx.globalAlpha = 0.65 * frag; ctx.beginPath(); ctx.moveTo(fx - 46, 82); ctx.lineTo(fx + 42, 78); ctx.lineTo(fx + 28, 54); ctx.lineTo(fx - 36, 58); ctx.closePath(); ctx.fillStyle = C.red; ctx.fill(); ctx.restore(); }
   ctx.save(); ctx.translate(fx, fy); ctx.rotate(-frag * 0.3);
   ctx.beginPath(); ctx.moveTo(-46, 16); ctx.lineTo(42, 12); ctx.lineTo(28, -24); ctx.lineTo(-8, -34); ctx.lineTo(-38, -14); ctx.closePath();
@@ -412,9 +412,9 @@ export function knee(x, y, s, o = {}) {
   // collateral band (back edge, touching both bones)
   if (cHi > 0) {
     ctx.save(); ctx.globalAlpha = 0.35 + 0.65 * cHi;
-    rr(186, -180, 42, 340, 21); ctx.fillStyle = C.yellow; ctx.fill();
+    rr(172, -180, 40, 340, 20); ctx.fillStyle = C.yellow; ctx.fill();
     ctx.restore();
-  } else { rr(194, -170, 24, 320, 12); ctx.fillStyle = xr ? C.cyan : C.pinkDark; ctx.globalAlpha = 0.75; ctx.fill(); ctx.globalAlpha = 1; }
+  } else { rr(178, -170, 22, 320, 11); ctx.fillStyle = xr ? C.cyan : C.pinkDark; ctx.globalAlpha = 0.75; ctx.fill(); ctx.globalAlpha = 1; }
   ctx.restore();
 }
 /** clinic cross badge (white disc, red cross) */

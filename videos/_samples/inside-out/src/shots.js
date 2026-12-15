@@ -36,7 +36,7 @@ export function buildShots() {
         K.xray(t);
         const g = eio(seg(lt, acl, acl + 0.5)) * (0.8 + 0.2 * Math.sin(lt * 6));
         K.knee(540, 730, 1.0, { xray: true, aclGlow: g, effusion: eio(seg(lt, blood, blood + 0.8)) * 0.8 });
-        K.tag('المتصالب الأمامي · ACL', 540, 295, 556, 715, 62, lt > acl ? eob(seg(lt, acl, acl + 0.3)) : 0);
+        K.tag('المتصالب الأمامي · ACL', 540, 295, 560, 712, 62, lt > acl ? eob(seg(lt, acl, acl + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + acl, 'pop'); cue(st + blood, 'plop', { gain: 0.6 });
   }
@@ -63,7 +63,7 @@ export function buildShots() {
         const fr = 1 - eio(seg(lt, 0.15, 0.75));
         const tr = eio(seg(lt, tear, body + 0.3));
         K.knee(540, 730, 1.0, { frag: fr, tear: tr, aclGlow: 0.25 });
-        K.tag('جسم الرباط', 540, 300, 556, 720, 62, lt > body ? eob(seg(lt, body, body + 0.3)) : 0);
+        K.tag('جسم الرباط', 540, 300, 560, 712, 62, lt > body ? eob(seg(lt, body, body + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + 0.7, 'thud', { gain: 0.6 }); cue(st + tear, 'pop'); cue(st + body, 'pop', { gain: 0.7 });
   }
@@ -133,7 +133,7 @@ export function buildShots() {
         bg();
         const slide = lt < dr ? 0 : (lt < stab ? eio(seg(lt, dr, dr + 0.7)) : 0.85 + 0.15 * Math.sin((lt - stab) * 5));
         K.knee(560, 730, 1.0, { tear: 0.7, drawer: slide, aclGlow: 0.3 });
-        if (lt > dr) K.arrow(310, 800, 230, Math.PI, clamp((lt - dr) * 4));
+        if (lt > dr) K.arrow(295, 855, 240, Math.PI, clamp((lt - dr) * 4));
         K.pill('عدم ثبات', 540, 300, 66, C.red, C.white, lt > stab ? eob(seg(lt, stab, stab + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + dr, 'slide', { dur: 0.8 }); cue(st + stab, 'pop');
