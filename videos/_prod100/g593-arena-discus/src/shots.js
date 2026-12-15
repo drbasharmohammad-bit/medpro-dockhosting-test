@@ -203,7 +203,7 @@ export function buildShots() {
     add({ id: 'S11', at: st, cam: [540, 760], note: 'fact pills build under discus',
       draw(lt) {
         bg();
-        K.discus(540, 430, 1.2, lt * 3);
+        K.discus(540, 460, 1.7, lt * 3);
         facts.forEach(([txt, at], i) => {
           K.pill(txt, 540, 720 + i * 150, i === 2 ? 66 : 60, i === 2 ? C.leaf : C.ink, i === 2 ? C.white : C.yellow, lt > at ? eob(seg(lt, at, at + 0.3)) : 0);
         });
