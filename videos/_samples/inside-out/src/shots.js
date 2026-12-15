@@ -23,7 +23,7 @@ export function buildShots() {
           kneeGlow: sw * pulse, eyes: lt > ask ? 'wide' : 'n', brow: lt > ask ? 1 : 0.4 * sw,
           mouth: lt > ask ? 'o' : 'flat', frown: lt > swell });
         if (lt > ask) bigText('؟', 845, 430, 190, C.yellow, 0.12, eob(seg(lt, ask, ask + 0.25)));
-        K.shockLines(540, 330, 190, lt > ask ? clamp((lt - ask) * 5) : 0);
+        K.shockLines(540, 470, 215, lt > ask ? clamp((lt - ask) * 5) : 0);
       } });
     cue(st + swell, 'pop', { gain: 0.6 }); cue(st + ask, 'boing', { gain: 0.5 });
   }
@@ -36,7 +36,7 @@ export function buildShots() {
         K.xray(t);
         const g = eio(seg(lt, acl, acl + 0.5)) * (0.8 + 0.2 * Math.sin(lt * 6));
         K.knee(540, 730, 1.0, { xray: true, aclGlow: g, effusion: eio(seg(lt, blood, blood + 0.8)) * 0.8 });
-        K.tag('المتصالب الأمامي · ACL', 540, 300, 560, 660, 58, lt > acl ? eob(seg(lt, acl, acl + 0.3)) : 0);
+        K.tag('المتصالب الأمامي · ACL', 540, 295, 555, 655, 62, lt > acl ? eob(seg(lt, acl, acl + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + acl, 'pop'); cue(st + blood, 'plop', { gain: 0.6 });
   }
@@ -89,8 +89,8 @@ export function buildShots() {
         const shake = lt > slam ? Math.sin(lt * 90) * 14 * Math.max(0, 1 - (lt - slam) * 4) : 0;
         ctx.save(); ctx.translate(shake, 0);
         K.pill('دائمًا', 540, 320, 84, C.ink, C.yellow, eob(seg(lt, 0, 0.3)));
-        if (lt > slam) { const p = seg(lt, slam, slam + 0.2); K.redX(540, 320, lerp(1.15, 0.62, eo(p)), clamp(p * 3)); }
-        K.knee(540, 820, 0.82, { tear: eio(seg(lt, morph, rare + 0.4)), aclGlow: 0.3 });
+        if (lt > slam) { const p = seg(lt, slam, slam + 0.2); K.redX(540, 320, lerp(1.05, 0.54, eo(p)), clamp(p * 3)); }
+        K.knee(540, 855, 0.78, { tear: eio(seg(lt, morph, rare + 0.4)), aclGlow: 0.3 });
         ctx.restore();
       } });
     cue(st, 'whoosh'); cue(st + slam + 0.08, 'slam'); cue(st + morph, 'slide', { dur: rare - morph + 0.3, gain: 0.6 });
@@ -117,10 +117,10 @@ export function buildShots() {
     add({ id: 'S7', at: st, cam: [540, 740], note: 'clinic cross on راجع, effusion fades on امتصاص',
       draw(lt) {
         bg();
-        K.clinicCross(540, 330, 1.05, lt > see ? eob(seg(lt, see, see + 0.35)) : 0);
+        K.clinicCross(255, 320, 1.0, lt > see ? eob(seg(lt, see, see + 0.35)) : 0);
         const eff = 1 - eio(seg(lt, absorb, absorb + 1.4)) * 0.85;
-        K.knee(540, 800, 0.88, { tear: 0.55, effusion: eff, aclGlow: 0.3 });
-        K.pill('قيّم الرباط', 540, 540, 58, C.ink, C.white, lt > lig ? eob(seg(lt, lig, lig + 0.3)) : 0);
+        K.knee(540, 815, 0.84, { tear: 0.55, effusion: eff, aclGlow: 0.3 });
+        K.pill('قيّم الرباط', 800, 330, 56, C.ink, C.white, lt > lig ? eob(seg(lt, lig, lig + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + see, 'pop'); cue(st + lig, 'pop', { gain: 0.7 }); cue(st + absorb, 'sparkle', { dur: 1.2, gain: 0.6 });
   }
@@ -159,7 +159,7 @@ export function buildShots() {
     add({ id: 'S10', at: st, cam: [540, 760], note: 'final torn ACL, heroine relieved, pill on يتمزق',
       draw(lt) {
         K.room();
-        K.knee(340, 730, 0.82, { tear: 0.4 + 0.6 * eio(seg(lt, tear, tear + 0.6)), aclGlow: 0.4 });
+        K.knee(365, 765, 0.78, { tear: 0.4 + 0.6 * eio(seg(lt, tear, tear + 0.6)), aclGlow: 0.4 });
         K.woman({ x: 800, y: 900, s: 1.0, handKnee: 0.4, kneeGlow: 0.25,
           eyes: lt > tear ? 'n' : 'wide', brow: lt > tear ? 0 : 0.7, mouth: lt > tear ? 'smile' : 'flat' });
         K.pill('الرباط يتمزق أولًا', 540, 300, 62, C.ink, C.yellow, lt > tear ? eob(seg(lt, tear, tear + 0.3)) : 0);
@@ -196,7 +196,7 @@ export function buildShots() {
         K.knee(540, 470, 0.6, { xray: true, tear: 0.85, aclGlow: 0.6 });
         if (lt > sub) bigText('اشتركوا بالقناة', 540, 850, 118, C.yellow, 0, eob(seg(lt, sub, sub + 0.35)));
         if (lt > app) {
-          bigText('تطبيق ميد برو', 540, 1000, 96, C.white, 0, eob(seg(lt, app, app + 0.3)));
+          bigText('تطبيق ميد برو', 540, 1000, 84, C.white, 0, eob(seg(lt, app, app + 0.3)));
           K.pill('الرابط بالبايو', 540, 1140, 60, C.yellow, C.ink, eob(seg(lt, app + 0.25, app + 0.55)));
         }
         K.pill('Med Pro', 540, 230, 56, C.yellow, C.ink, eob(seg(lt, 0.1, 0.45)));
