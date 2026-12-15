@@ -22,7 +22,7 @@ export function buildShots() {
         K.man({ x: 800, y: 860, s: 1.0, arm: K.armPose(K.ARM.down, K.ARM.point, eio(seg(lt, cream, cream + 0.5))), finger: lt > cream ? Math.sin(lt * 9) * 0.25 : null, eyes: lt > silk ? 'wide' : 'n', brow: lt > silk ? 0.8 : 0.2, mouth: lt > silk ? 'grin' : 'smile', look: -1 });
         if (lt > cream) for (let i = 0; i < 4; i++) K.snowflake(250 + i * 90, 430 + Math.sin(lt * 3 + i) * 14, 0.8, clamp((lt - cream) * 2));
         K.pill('بشرة حريرية · Silky skin', 380, 300, 54, C.ink, C.yellow, lt > silk ? eob(seg(lt, silk, silk + 0.3)) : 0);
-        if (lt > pharm) K.clinicCross(800, 330, 0.72, eob(seg(lt, pharm, pharm + 0.3)));
+        if (lt > pharm) K.clinicCross(880, 290, 0.72, eob(seg(lt, pharm, pharm + 0.3)));
       } });
     cue(st + cream, 'pop'); cue(st + silk, 'sparkle', { dur: 0.9, gain: 0.6 }); cue(st + pharm, 'pop', { gain: 0.7 });
   }
@@ -36,9 +36,9 @@ export function buildShots() {
         K.skinLayers(540, 780, 1.02, { film: eio(seg(lt, lock, lock + 0.8)), evap: 1, water: 1, t: lt });
         K.pill('دكتور ميدبرو', 540, 225, 56, C.yellow, C.ink, lt > doc ? eob(seg(lt, doc, doc + 0.3)) : 0);
         K.tag('حاجز الجلد · Skin barrier', 540, 330, 560, 540, 54, lt > skin ? eob(seg(lt, skin, skin + 0.3)) : 0);
-        K.pill('يصنع ماءً؟', 250, 1060, 56, C.ink, C.yellow, eob(seg(lt, 0.2, 0.5)));
-        if (lt > make) { const p = seg(lt, make, make + 0.2); K.redX(250, 1060, lerp(0.7, 0.34, eo(p)), clamp(p * 3)); }
-        K.pill('يحبس الماء · Locks water', 760, 1060, 52, C.ink, C.cyan, lt > lock ? eob(seg(lt, lock, lock + 0.3)) : 0);
+        K.pill('يصنع ماءً؟', 305, 1060, 56, C.ink, C.yellow, eob(seg(lt, 0.2, 0.5)));
+        if (lt > make) { const p = seg(lt, make, make + 0.2); K.redX(305, 1060, lerp(0.7, 0.34, eo(p)), clamp(p * 3)); }
+        K.pill('يحبس الماء · Locks water', 715, 1060, 48, C.ink, C.cyan, lt > lock ? eob(seg(lt, lock, lock + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + doc, 'pop', { gain: 0.7 }); cue(st + lock, 'slide', { dur: 0.7, gain: 0.6 }); cue(st + skin, 'pop'); cue(st + make + 0.08, 'slam', { gain: 0.7 });
   }
@@ -64,10 +64,10 @@ export function buildShots() {
     add({ id: 'S3', at: st, cam: [540, 740], note: 'shower rains, film seals damp skin',
       draw(lt) {
         bg();
-        K.shower(540, 330, 1.1, lt, lt > shower ? 1 : 0);
+        K.shower(540, 360, 1.1, lt, lt > shower ? 1 : 0);
         K.skinLayers(540, 820, 1.0, { film: eio(seg(lt, now, now + 0.8)), evap: 0.7, water: 1, t: lt });
         if (lt > shower) for (let i = 0; i < 5; i++) K.drop(280 + i * 130, 520 + Math.sin(lt * 4 + i) * 10, 0.9, C.cyan);
-        K.pill('بعد الاستحمام · After shower', 540, 240, 54, C.ink, C.cyan, lt > shower ? eob(seg(lt, shower, shower + 0.3)) : 0);
+        K.pill('بعد الاستحمام · After shower', 540, 200, 54, C.ink, C.cyan, lt > shower ? eob(seg(lt, shower, shower + 0.3)) : 0);
         K.tag('جلد رطب · Damp skin', 800, 1080, 700, 700, 52, lt > damp ? eob(seg(lt, damp, damp + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + shower, 'bubbles', { dur: 1.2, gain: 0.5 }); cue(st + now, 'slide', { dur: 0.7, gain: 0.6 }); cue(st + damp, 'pop');
@@ -105,7 +105,7 @@ export function buildShots() {
         K.lotionBottle(790, 900, 0.95);
         K.pill('دهني · Oily', 790, 300, 52, C.ink, C.cyan, lt > lotion ? eob(seg(lt, lotion, lotion + 0.3)) : 0);
         K.pill('عطر', 540, 1140, 56, C.ink, C.white, eob(seg(lt, 0.2, 0.5)));
-        if (lt > scent) { const p = seg(lt, scent, scent + 0.2); K.redX(540, 1140, lerp(0.65, 0.3, eo(p)), clamp(p * 3)); K.pill('بلا عطر · Fragrance-free', 540, 1010, 50, C.ink, C.yellow, eob(seg(lt, scent, scent + 0.3))); }
+        if (lt > scent) { const p = seg(lt, scent, scent + 0.2); K.redX(540, 1140, lerp(0.65, 0.3, eo(p)), clamp(p * 3)); K.pill('بلا عطر · Fragrance-free', 465, 990, 50, C.ink, C.yellow, eob(seg(lt, scent, scent + 0.3))); }
       } });
     cue(st, 'whoosh'); cue(st + rich, 'pop'); cue(st + lotion, 'pop'); cue(st + scent + 0.08, 'slam', { gain: 0.65 });
   }
@@ -152,7 +152,7 @@ export function buildShots() {
         K.skinLayers(770, 700, 0.64, { film: 0.4, evap: 0.5, water: 0.8, red: eio(seg(lt, redw, redw + 0.8)), t: lt });
         if (lt > itch) K.flatHand(770 + Math.cos(lt * 12) * 30, 580 + Math.sin(lt * 12) * 16, 0.9, 0.5);
         K.creamJar(770, 1010, 0.85, 0);
-        if (lt > cream) { bigText('؟', 770, 880, 150, C.yellow, 0.1, eob(seg(lt, cream, cream + 0.25))); K.warning(360, 330, 0.8 * eob(seg(lt, cream, cream + 0.3))); }
+        if (lt > cream) { bigText('؟', 770, 880, 150, C.yellow, 0.1, eob(seg(lt, cream, cream + 0.25))); K.warning(255, 300, 0.8 * eob(seg(lt, cream, cream + 0.3))); }
       } });
     cue(st, 'whoosh'); cue(st + itch, 'pop'); cue(st + redw, 'alarm', { dur: 0.7, gain: 0.45 }); cue(st + cream, 'boing', { gain: 0.5 });
   }
@@ -182,7 +182,7 @@ export function buildShots() {
         K.skinLayers(770, 720, 0.66, { film: eio(seg(lt, locked, locked + 0.6)), evap: 0.6, water: 1, t: lt });
         K.pill('ماء محبوس · Water locked', 770, 330, 52, C.ink, C.cyan, lt > locked ? eob(seg(lt, locked, locked + 0.3)) : 0);
         K.pill('بشرة هادئة · Calm skin', 350, 300, 52, C.ink, C.yellow, lt > calm ? eob(seg(lt, calm, calm + 0.3)) : 0);
-        if (lt > rub) { K.pill('سحر وفرك', 770, 1030, 54, C.ink, C.white, eob(seg(lt, rub - 0.4, rub))); const p = seg(lt, rub, rub + 0.2); K.redX(770, 1030, lerp(0.65, 0.3, eo(p)), clamp(p * 3)); }
+        if (lt > rub) { K.pill('سحر وفرك', 700, 1030, 54, C.ink, C.white, eob(seg(lt, rub - 0.4, rub))); const p = seg(lt, rub, rub + 0.2); K.redX(700, 1030, lerp(0.65, 0.3, eo(p)), clamp(p * 3)); }
       } });
     cue(st, 'whoosh'); cue(st + locked, 'pop'); cue(st + calm, 'pop'); cue(st + rub + 0.08, 'slam', { gain: 0.6 });
   }
@@ -213,10 +213,10 @@ export function buildShots() {
         K.creamJar(540, 500, 1.1, 0.5);
         K.pill('Med Pro', 540, 185, 56, C.yellow, C.ink, eob(seg(lt, 0.1, 0.45)));
         if (lt > sub) bigText('اشتركوا بالقناة', 540, 830, 118, C.yellow, 0, eob(seg(lt, sub, sub + 0.35)));
-        if (lt > follow) K.pill('قناة ميد برو', 540, 960, 62, C.white, C.ink, eob(seg(lt, follow, follow + 0.3)));
-        if (lt > cases) { K.pill('حالات أغرب', 540, 1070, 56, C.cyan, C.ink, eob(seg(lt, cases, cases + 0.3))); K.burst(540, 500, 2.4, clamp(1 - (lt - cases) * 1.2)); }
-        if (lt > app) bigText('تطبيق ميد برو', 540, 1180, 84, C.white, 0, eob(seg(lt, app, app + 0.3)));
-        if (lt > bio) K.pill('الرابط بالبايو', 540, 1300, 58, C.yellow, C.ink, eob(seg(lt, bio, bio + 0.3)));
+        if (lt > follow) K.pill('قناة ميد برو', 540, 945, 62, C.white, C.ink, eob(seg(lt, follow, follow + 0.3)));
+        if (lt > cases) { K.pill('حالات أغرب', 540, 1045, 56, C.cyan, C.ink, eob(seg(lt, cases, cases + 0.3))); K.burst(540, 500, 2.4, clamp(1 - (lt - cases) * 1.2)); }
+        if (lt > app) bigText('تطبيق ميد برو', 540, 1145, 84, C.white, 0, eob(seg(lt, app, app + 0.3)));
+        if (lt > bio) K.pill('الرابط بالبايو', 540, 1255, 58, C.yellow, C.ink, eob(seg(lt, bio, bio + 0.3)));
       } });
     cue(st, 'whoosh'); cue(st + sub, 'pop'); cue(st + follow, 'pop', { gain: 0.7 }); cue(st + cases, 'sparkle', { dur: 0.9, gain: 0.6 }); cue(st + app, 'pop'); cue(st + bio, 'pop', { gain: 0.8 });
   }

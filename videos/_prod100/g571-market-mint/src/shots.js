@@ -68,7 +68,7 @@ export function buildShots() {
         K.pill('حرارة أقل؟', 430, 290, 66, C.ink, C.yellow, eob(seg(lt, 0, 0.3)));
         if (lt > no) { const p = seg(lt, no, no + 0.2); K.redX(430, 290, lerp(0.85, 0.42, eo(p)), clamp(p * 3)); }
         K.thermometer(830, 730, 0.92, 0.62, '37°');
-        K.pill('الحرارة ثابتة · 37°C', 830, 290, 50, C.ink, C.white, lt > heat ? eob(seg(lt, heat, heat + 0.3)) : 0);
+        K.pill('الحرارة ثابتة · 37°C', 790, 290, 50, C.ink, C.white, lt > heat ? eob(seg(lt, heat, heat + 0.3)) : 0);
         K.tag('إحساس فقط · Sensation', 430, 1120, 430, 880, 52, lt > rec ? eob(seg(lt, rec, rec + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + no + 0.08, 'slam'); cue(st + rec, 'pop'); cue(st + heat, 'pop');
@@ -80,12 +80,12 @@ export function buildShots() {
     add({ id: 'S4', at: st, cam: [540, 760], note: 'tea, salad, yogurt pop in on their words',
       draw(lt) {
         K.room();
-        K.man({ x: 540, y: 920, s: 0.92, arm: K.ARM.point, finger: Math.sin(lt * 9) * 0.3, eyes: 'n', brow: 0.5, mouth: 'grin' });
+        K.man({ x: 540, y: 950, s: 0.9, arm: K.ARM.point, finger: Math.sin(lt * 9) * 0.3, eyes: 'n', brow: 0.5, mouth: 'grin' });
         if (lt > tea) K.teaCup(215, 640, 1.0, lt);
-        if (lt > sal) K.saladBowl(540, 560, 1.05);
+        if (lt > sal) K.saladBowl(540, 415, 1.05);
         if (lt > yog) K.yogurtBowl(865, 640, 1.0);
         K.pill('شاي · Tea', 215, 430, 50, C.ink, C.white, lt > tea ? eob(seg(lt, tea, tea + 0.3)) : 0);
-        K.pill('سلطة · Salad', 540, 350, 50, C.ink, C.white, lt > sal ? eob(seg(lt, sal, sal + 0.3)) : 0);
+        K.pill('سلطة · Salad', 540, 280, 50, C.ink, C.white, lt > sal ? eob(seg(lt, sal, sal + 0.3)) : 0);
         K.pill('لبن · Yogurt', 865, 430, 50, C.ink, C.white, lt > yog ? eob(seg(lt, yog, yog + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + tea, 'pop'); cue(st + sal, 'pop'); cue(st + yog, 'pop');
@@ -115,7 +115,7 @@ export function buildShots() {
         K.room();
         K.man({ x: 380, y: 850, s: 1.05, arm: K.ARM.hip, armL: K.ARM.hip, eyes: lt > ref ? 'wide' : 'n', brow: lt > ref ? 1 : 0.4, mouth: lt > ref ? 'o' : 'flat', frown: lt > ref, look: 1 });
         K.stomachValve(770, 720, 0.78, { open: eio(seg(lt, ref, ref + 0.7)) * 0.7, reflux: eio(seg(lt, ref + 0.3, ref + 1.0)), t: lt });
-        if (lt > ref) K.warning(770, 330, 0.85 * eob(seg(lt, ref, ref + 0.3)));
+        if (lt > ref) K.warning(880, 300, 0.85 * eob(seg(lt, ref, ref + 0.3)));
         if (lt > fit) bigText('؟', 380, 340, 190, C.yellow, 0.1, eob(seg(lt, fit, fit + 0.25)));
       } });
     cue(st, 'whoosh'); cue(st + ref, 'alarm', { dur: 0.9, gain: 0.5 }); cue(st + fit, 'boing', { gain: 0.55 });
@@ -128,7 +128,7 @@ export function buildShots() {
       draw(lt, d, t) {
         K.xray(t);
         K.stomachValve(540, 760, 1.02, { open: eio(seg(lt, valve, valve + 0.8)), reflux: eio(seg(lt, valve + 0.4, valve + 1.4)), t: lt });
-        K.tag('صمام المعدة · LES', 250, 300, 505, 610, 54, lt > valve ? eob(seg(lt, valve, valve + 0.3)) : 0);
+        K.tag('صمام المعدة · LES', 305, 300, 505, 610, 54, lt > valve ? eob(seg(lt, valve, valve + 0.3)) : 0);
         K.pill('خفف وراقب · Reduce & monitor', 540, 1140, 54, C.red, C.white, lt > reduce ? eob(seg(lt, reduce, reduce + 0.3)) : 0);
         if (lt > sym) K.warning(850, 320, 0.8 * eob(seg(lt, sym, sym + 0.3)));
       } });
@@ -173,7 +173,7 @@ export function buildShots() {
         K.man({ x: 400, y: 850, s: 1.05, arm: K.ARM.wave, eyes: 'n', brow: 0.2, mouth: 'grin', look: 0 });
         K.mintPlant(790, 720, 0.95, Math.sin(lt * 2.4) * 0.04);
         K.pill('برودة إحساس · Cool feeling', 400, 300, 52, C.ink, C.cyan, lt > cool ? eob(seg(lt, cool, cool + 0.3)) : 0);
-        if (lt > heat) { K.thermometer(790, 1010, 0.62, 0.62, '37°'); K.pill('لا حرارة · Same temp', 790, 1130, 48, C.ink, C.white, eob(seg(lt, heat, heat + 0.3))); }
+        if (lt > heat) { K.thermometer(800, 1020, 0.55, 0.62, '37°'); K.pill('لا حرارة · Same temp', 800, 1150, 48, C.ink, C.white, eob(seg(lt, heat, heat + 0.3))); }
         if (lt > breath) for (let i = 0; i < 4; i++) K.snowflake(250 + i * 120, 480 + Math.sin(lt * 3 + i) * 16, 0.8, clamp((lt - breath) * 2));
       } });
     cue(st, 'whoosh'); cue(st + cool, 'pop'); cue(st + heat, 'pop'); cue(st + breath, 'sparkle', { dur: 0.9, gain: 0.6 });
@@ -205,10 +205,10 @@ export function buildShots() {
         K.mintPlant(540, 500, 0.8, Math.sin(lt * 2.2) * 0.04);
         K.pill('Med Pro', 540, 185, 56, C.yellow, C.ink, eob(seg(lt, 0.1, 0.45)));
         if (lt > sub) bigText('اشتركوا بالقناة', 540, 830, 118, C.yellow, 0, eob(seg(lt, sub, sub + 0.35)));
-        if (lt > follow) K.pill('قناة ميد برو', 540, 960, 62, C.white, C.ink, eob(seg(lt, follow, follow + 0.3)));
-        if (lt > cases) { K.pill('حالات أغرب', 540, 1070, 56, C.cyan, C.ink, eob(seg(lt, cases, cases + 0.3))); K.burst(540, 500, 2.4, clamp(1 - (lt - cases) * 1.2)); }
-        if (lt > app) bigText('تطبيق ميد برو', 540, 1180, 84, C.white, 0, eob(seg(lt, app, app + 0.3)));
-        if (lt > bio) K.pill('الرابط بالبايو', 540, 1300, 58, C.yellow, C.ink, eob(seg(lt, bio, bio + 0.3)));
+        if (lt > follow) K.pill('قناة ميد برو', 540, 945, 62, C.white, C.ink, eob(seg(lt, follow, follow + 0.3)));
+        if (lt > cases) { K.pill('حالات أغرب', 540, 1045, 56, C.cyan, C.ink, eob(seg(lt, cases, cases + 0.3))); K.burst(540, 500, 2.4, clamp(1 - (lt - cases) * 1.2)); }
+        if (lt > app) bigText('تطبيق ميد برو', 540, 1145, 84, C.white, 0, eob(seg(lt, app, app + 0.3)));
+        if (lt > bio) K.pill('الرابط بالبايو', 540, 1255, 58, C.yellow, C.ink, eob(seg(lt, bio, bio + 0.3)));
       } });
     cue(st, 'whoosh'); cue(st + sub, 'pop'); cue(st + follow, 'pop', { gain: 0.7 }); cue(st + cases, 'sparkle', { dur: 0.9, gain: 0.6 }); cue(st + app, 'pop'); cue(st + bio, 'pop', { gain: 0.8 });
   }
