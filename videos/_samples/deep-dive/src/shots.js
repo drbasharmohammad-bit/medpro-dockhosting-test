@@ -19,14 +19,14 @@ export function buildShots(E) {
   const cut = (i) => (i === 0 ? 0 : L(i) - 0.08);
   const cam = camera(32);
   const KLOOK = { aperture: 0.003, maxblur: 0.01, bloom: 0.2 };
-  const XLOOK = { aperture: 0.0015, bloom: 0.55, bloomThreshold: 0.4, vignette: 0.45 };
-  const ILOOK = { aperture: 0.004, maxblur: 0.011, bloom: 0.6, bloomThreshold: 0.45, vignette: 0.5 };
+  const XLOOK = { aperture: 0.0015, bloom: 0.28, bloomThreshold: 0.55, vignette: 0.45 };
+  const ILOOK = { aperture: 0.004, maxblur: 0.011, bloom: 0.35, bloomThreshold: 0.55, vignette: 0.5, exposure: 0.9 };
 
   // ---------- knee model ----------
-  const boneX = new THREE.MeshStandardMaterial({ color: '#EAF6FF', emissive: '#7FDDF2', emissiveIntensity: 0.32, roughness: 0.4 });
-  const boneI = new THREE.MeshStandardMaterial({ color: '#F4E7CE', emissive: '#8A5A30', emissiveIntensity: 0.12, roughness: 0.5 });
-  const goldMat = () => new THREE.MeshStandardMaterial({ color: '#FFD43B', emissive: '#FFB800', emissiveIntensity: 1.5, roughness: 0.3 });
-  const menMat = () => new THREE.MeshStandardMaterial({ color: '#8FE8F5', emissive: '#2AA9C4', emissiveIntensity: 0.55, roughness: 0.35 });
+  const boneX = new THREE.MeshStandardMaterial({ color: '#CFE9F5', emissive: '#7FDDF2', emissiveIntensity: 0.1, roughness: 0.4 });
+  const boneI = new THREE.MeshStandardMaterial({ color: '#E8D9BC', emissive: '#8A5A30', emissiveIntensity: 0.05, roughness: 0.5 });
+  const goldMat = () => new THREE.MeshStandardMaterial({ color: '#FFD43B', emissive: '#FFAA00', emissiveIntensity: 2.2, roughness: 0.3 });
+  const menMat = () => new THREE.MeshStandardMaterial({ color: '#8FE8F5', emissive: '#2AA9C4', emissiveIntensity: 0.85, roughness: 0.35 });
   const femurGeo = mesh((p) => {
     let d = capsule(p, [0, 0.22, 0], [0, 1.15, -0.02], 0.155, 0.125);
     d = smin(d, ellipsoid(p, [-0.17, 0.07, -0.02], [0.155, 0.175, 0.19]), 0.06);
@@ -49,12 +49,12 @@ export function buildShots(E) {
     const patella = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 18), boneMat);
     patella.scale.set(0.13, 0.165, 0.065); patella.position.set(0, 0.03, 0.295); patella.castShadow = true; g.add(patella);
     const aclMat = goldMat();
-    const acl = tube([[0, 0.17, -0.07], [0, 0.06, 0.0], [0, -0.05, 0.09]], 0.047, aclMat); g.add(acl);
+    const acl = tube([[0, 0.17, -0.07], [0, 0.06, 0.0], [0, -0.05, 0.09]], 0.062, aclMat); g.add(acl);
     const pcl = tube([[0, 0.15, 0.02], [0, 0.02, -0.05], [0, -0.1, -0.13]], 0.04,
       new THREE.MeshStandardMaterial({ color: '#BFE9F2', emissive: '#4FD1E8', emissiveIntensity: 0.35, roughness: 0.4 })); g.add(pcl);
     const torn = new THREE.Group(); torn.visible = false; g.add(torn);
-    torn.add(tube([[0, 0.17, -0.07], [0, 0.09, -0.02]], 0.047, aclMat));
-    torn.add(tube([[0, -0.015, 0.05], [0, -0.05, 0.09]], 0.047, aclMat));
+    torn.add(tube([[0, 0.17, -0.07], [0, 0.09, -0.02]], 0.062, aclMat));
+    torn.add(tube([[0, -0.015, 0.05], [0, -0.05, 0.09]], 0.062, aclMat));
     for (let i = 0; i < 6; i++) {
       const a = (i / 6) * Math.PI * 2;
       torn.add(tube([[0, 0.09, -0.02], [Math.cos(a) * 0.05, 0.045, -0.02 + Math.sin(a) * 0.04]], 0.011, aclMat));
@@ -77,7 +77,7 @@ export function buildShots(E) {
       new THREE.MeshBasicMaterial({ color: '#FF3B3B', transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
     eff.scale.set(1, 0.75, 1); eff.position.set(0, 0.0, 0.06); g.add(eff);
     const shell = new THREE.Group();
-    const shellMat = SETS.xrayMaterial('#4FD1E8', 0.85);
+    const shellMat = SETS.xrayMaterial('#4FD1E8', 0.4);
     const legTop = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.34, 1.5, 24, 1, true), shellMat); legTop.position.y = 0.75; shell.add(legTop);
     const legBot = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.2, 1.5, 24, 1, true), shellMat); legBot.position.y = -0.8; shell.add(legBot);
     const jointBall = new THREE.Mesh(new THREE.SphereGeometry(0.36, 24, 18), shellMat); jointBall.scale.set(1, 0.85, 1); shell.add(jointBall);
@@ -88,25 +88,28 @@ export function buildShots(E) {
   // ---------- worlds ----------
   const K = SETS.kitchen(E);
   const woman = new Human({ skin: '#E8B89A', shirt: '#C9566E', pants: '#3A4A6B', hair: '#241610' });
-  woman.group.position.set(-0.42, 0, -0.55); woman.group.rotation.y = 0.25; K.scene.add(woman.group);
+  woman.group.position.set(-0.3, 0, -0.55); woman.group.rotation.y = 0.25; K.scene.add(woman.group);
   const chair = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.08, 0.5), new THREE.MeshStandardMaterial({ color: '#7A5A3E', roughness: 0.7 }));
-  chair.position.set(-0.42, 0.62, -0.62); chair.castShadow = true; chair.receiveShadow = true; K.scene.add(chair);
+  chair.position.set(-0.3, 0.62, -0.62); chair.castShadow = true; chair.receiveShadow = true; K.scene.add(chair);
   const chairLeg = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.62, 0.45), new THREE.MeshStandardMaterial({ color: '#6B4E34', roughness: 0.8 }));
-  chairLeg.position.set(-0.42, 0.31, -0.62); K.scene.add(chairLeg);
-  const kneeGlow = new THREE.Mesh(new THREE.SphereGeometry(0.13, 20, 14),
+  chairLeg.position.set(-0.3, 0.31, -0.62); K.scene.add(chairLeg);
+  const kneeGlow = new THREE.Mesh(new THREE.SphereGeometry(0.09, 20, 14),
     new THREE.MeshBasicMaterial({ color: '#FF3B3B', transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }));
   K.scene.add(kneeGlow);
+  const scarf = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 18), new THREE.MeshStandardMaterial({ color: '#2E7D74', roughness: 0.65 }));
+  scarf.scale.set(0.135, 0.15, 0.145); scarf.position.set(0, 0.165, -0.012); scarf.castShadow = true; woman.head.add(scarf);
   const doctor = new Human({ skin: '#D99E76', shirt: '#F2F2F2', pants: '#2B3550', hair: '#1E140C' });
-  doctor.group.position.set(0.62, 0, -0.55); doctor.group.rotation.y = -0.35; K.scene.add(doctor.group);
+  doctor.group.position.set(0.72, 0, -0.55); doctor.group.rotation.y = -0.35; K.scene.add(doctor.group);
 
   const X = SETS.xrayStage(E);
   const xk = buildKnee(boneX); xk.g.position.set(0, 1.15, 0); X.scene.add(xk.g);
+  xk.patella.material = new THREE.MeshStandardMaterial({ color: '#CFE9F5', emissive: '#7FDDF2', emissiveIntensity: 0.1, roughness: 0.4, transparent: true, opacity: 0.35 });
   const xh = new Human({ skin: '#E8B89A', shirt: '#C9566E', pants: '#3A4A6B', hair: '#241610' });
   xh.setBodyMaterial(SETS.xrayMaterial('#4FD1E8', 0.9)); xh.group.position.set(-1.15, 0, -0.7); xh.group.scale.setScalar(0.85); X.scene.add(xh.group);
 
-  const IS = new THREE.Scene(); IS.background = new THREE.Color('#2A0508'); IS.fog = new THREE.FogExp2('#3A070C', 0.35);
+  const IS = new THREE.Scene(); IS.background = new THREE.Color('#2A0508'); IS.fog = new THREE.FogExp2('#3A070C', 0.1);
   IS.add(new THREE.HemisphereLight('#FF8A7A', '#300308', 1.0));
-  const il = new THREE.PointLight('#FFB0A0', 30, 8, 1.5); il.position.set(0.4, 0.5, 1.2); IS.add(il);
+  const il = new THREE.PointLight('#FFB0A0', 10, 8, 1.5); il.position.set(0.4, 0.5, 1.2); IS.add(il);
   const ik = buildKnee(boneI); ik.shell.visible = false; ik.g.position.set(0, 0, 0); IS.add(ik.g);
   const fibers = new THREE.Group(); IS.add(fibers);
   const fiberMat = goldMat(); const fiberMeshes = [];
@@ -124,8 +127,8 @@ export function buildShots(E) {
   };
   const resetX = () => {
     xk.acl.visible = true; xk.torn.visible = false; xk.frag.position.set(0.05, -0.045, 0.13); xk.frag.rotation.set(0, 0, 0);
-    xk.tibiaG.position.set(0, 0, 0); xk.eff.material.opacity = 0; xk.aclMat.emissiveIntensity = 1.5;
-    xk.menisci.forEach((m) => { m.material.emissiveIntensity = 0.55; }); xk.collat.forEach((m) => { m.material.emissiveIntensity = 0.55; });
+    xk.tibiaG.position.set(0, 0, 0); xk.eff.material.opacity = 0; xk.aclMat.emissiveIntensity = 2.2;
+    xk.menisci.forEach((m) => { m.material.emissiveIntensity = 0.85; }); xk.collat.forEach((m) => { m.material.emissiveIntensity = 0.85; });
     xk.shell.visible = true; xk.g.rotation.set(0, 0, 0);
   };
   const xRender = (look) => E.render(X.scene, cam, { ...XLOOK, focus: cam.position.distanceTo(V3(0, 1.15, 0)), ...look });
@@ -139,20 +142,20 @@ export function buildShots(E) {
       doctor.pose({}); doctor.group.visible = false;
       kneeGlow.material.opacity = 0.35 + 0.3 * Math.sin(lt * 5);
       kneeGlow.scale.setScalar(1 + 0.18 * Math.sin(lt * 5));
-      cam.position.copy(lerpV(V3(-0.15, 1.25, 1.9), V3(-0.3, 1.05, 1.25), eio(lt / d))); cam.lookAt(-0.42, 0.75, -0.55);
-      E.render(K.scene, cam, { ...KLOOK, focus: cam.position.distanceTo(V3(-0.42, 0.75, -0.55)) }); blit();
-      pill('انصباب دموي', 540, 330, eob(seg(lt, wAt('دمًا', 0) - st, wAt('دمًا', 0) - st + 0.3)), '#FF8A8A');
+      cam.position.copy(lerpV(V3(-0.05, 1.25, 2.0), V3(-0.2, 1.05, 1.35), eio(lt / d))); cam.lookAt(-0.3, 0.75, -0.55);
+      E.render(K.scene, cam, { ...KLOOK, focus: cam.position.distanceTo(V3(-0.3, 0.75, -0.55)) }); blit();
+      pill('انصباب دموي', 540, 1160, eob(seg(lt, wAt('دمًا', 0) - st, wAt('دمًا', 0) - st + 0.3)), '#FF8A8A');
     } });
     cue(st, 'whoosh'); cue(wAt('دمًا', 0), 'pop', { gain: 0.7 }); }
 
   // S1 x-ray: glass leg, ACL glowing gold, label
   { const st = cut(1);
     add({ id: 'S01', at: st, note: 'x-ray knee, ACL gold, label ACL', draw(lt, d, t, blit) {
-      resetX(); xk.aclMat.emissiveIntensity = 1.4 + 0.7 * Math.sin(lt * 4);
+      resetX(); xk.aclMat.emissiveIntensity = 2.1 + 0.6 * Math.sin(lt * 4);
       xk.eff.material.opacity = 0.22 * seg(lt, 1, 2.2);
       xh.pose({ spine: [2, 0, 0], head: [4, 6, 0] });
       const a = lerp(-0.5, -0.18, eio(lt / d));
-      cam.position.set(Math.sin(a) * 2.6, 1.35, Math.cos(a) * 2.6); cam.lookAt(0, 1.12, 0); xRender(); blit();
+      cam.position.set(Math.sin(a) * 3.4, 1.35, Math.cos(a) * 2.6); cam.lookAt(0, 1.12, 0); xRender(); blit();
       label('المتصالب الأمامي · ACL', 700, 380, ...screen(aclPt(), cam), eob(seg(lt, wAt('المتصالب', 1) - st, wAt('المتصالب', 1) - st + 0.3)));
     } });
     cue(st, 'whoosh'); cue(wAt('المتصالب', 1), 'sparkle', { gain: 0.6 }); }
@@ -163,7 +166,7 @@ export function buildShots(E) {
       resetX(); const k = eio(seg(lt, wAt('تنقلع', 2) - st, wAt('تنقلع', 2) - st + 0.9));
       xk.frag.position.set(0.05 + 0.22 * k, -0.045 + 0.3 * k, 0.13 + 0.1 * k); xk.frag.rotation.set(k * 0.8, k * 0.5, 0);
       const a = lerp(0.35, 0.05, eio(lt / d));
-      cam.position.set(Math.sin(a) * 2.4, 1.3, Math.cos(a) * 2.4); cam.lookAt(0, 1.1, 0); xRender(); blit();
+      cam.position.set(Math.sin(a) * 3.3, 1.3, Math.cos(a) * 2.4); cam.lookAt(0, 1.1, 0); xRender(); blit();
       label('قطعة عظم؟', 720, 400, ...screen(fragPt(), cam), eob(seg(lt, wAt('تنقلع', 2) - st, wAt('تنقلع', 2) - st + 0.3)));
       pill('؟', 540, 300, eob(seg(lt, 0.3, 0.55)), '#FFD43B', 'rgba(12,14,20,0.8)', 90);
     } });
@@ -177,7 +180,7 @@ export function buildShots(E) {
       fibers.visible = tk < 0.35;
       ik.torn.visible = tk >= 0.35;
       fiberMat.emissiveIntensity = 1.3 + tk;
-      cam.position.copy(lerpV(V3(0.55, 0.25, 1.15), V3(0.3, 0.12, 0.72), eio(lt / d))); cam.lookAt(0, 0.04, 0.01);
+      cam.position.copy(lerpV(V3(0.6, 0.28, 1.35), V3(0.35, 0.14, 0.9), eio(lt / d))); cam.lookAt(0, 0.04, 0.01);
       E.render(IS, cam, { ...ILOOK, focus: cam.position.distanceTo(V3(0, 0.04, 0)) }); blit();
       label('تمزق في جسم الرباط', 660, 360, ...screen(V3(0, 0.05, 0.02), cam), eob(seg(lt, wAt('التمزق', 3) - st + 0.4, wAt('التمزق', 3) - st + 0.7)));
     } });
@@ -189,7 +192,7 @@ export function buildShots(E) {
       resetX(); const k = eio(seg(lt, 0.4, 1.6));
       xk.frag.position.set(0.05 + 0.22 * k, -0.045 + 0.3 * k, 0.13 + 0.1 * k); xk.frag.rotation.set(k * 0.8, 0, 0);
       const a = lerp(-0.3, -0.05, eio(lt / d));
-      cam.position.set(Math.sin(a) * 2.5, 1.32, Math.cos(a) * 2.5); cam.lookAt(0, 1.1, 0); xRender(); blit();
+      cam.position.set(Math.sin(a) * 3.4, 1.32, Math.cos(a) * 2.5); cam.lookAt(0, 1.1, 0); xRender(); blit();
       pill('دائمًا؟', 540, 320, eob(seg(lt, wAt('دائمًا', 4) - st, wAt('دائمًا', 4) - st + 0.3)), '#FFD43B');
     } });
     cue(st, 'whoosh'); cue(wAt('دائمًا', 4), 'pop', { gain: 0.6 }); }
@@ -200,7 +203,7 @@ export function buildShots(E) {
       resetX(); const k = eio(seg(lt, 1.2, 2.6));
       xk.acl.visible = k < 0.5; xk.torn.visible = k >= 0.5;
       const a = lerp(0.25, -0.05, eio(lt / d));
-      cam.position.set(Math.sin(a) * 2.5, 1.3, Math.cos(a) * 2.5); cam.lookAt(0, 1.1, 0); xRender(); blit();
+      cam.position.set(Math.sin(a) * 3.4, 1.3, Math.cos(a) * 2.5); cam.lookAt(0, 1.1, 0); xRender(); blit();
       warning(300, 360, eob(seg(lt, 0.15, 0.4)) * 0.9);
       pill('✕ دائمًا', 640, 350, eob(seg(lt, wAt('خاطئة', 5) - st, wAt('خاطئة', 5) - st + 0.3)), '#FF8A8A');
       label('التمزق هو الأغلب', 680, 1150, ...screen(aclPt(), cam), eob(seg(lt, 2.4, 2.7)));
@@ -213,9 +216,9 @@ export function buildShots(E) {
       sitWoman({ lid: -0.25, head: [2, 8, 0], spine: [3, 0, 0], shL: [12, 0, 8], shR: [12, 0, 8], elL: 30, elR: 30 });
       doctor.group.visible = false;
       kneeGlow.material.opacity = 0.3 + 0.25 * Math.sin(lt * 5);
-      cam.position.copy(lerpV(V3(-0.1, 1.5, 1.7), V3(-0.25, 1.35, 1.15), eio(lt / d))); cam.lookAt(-0.42, 1.05, -0.55);
-      E.render(K.scene, cam, { ...KLOOK, focus: cam.position.distanceTo(V3(-0.42, 1.05, -0.55)) }); blit();
-      pill('فورًا', 540, 320, eob(seg(lt, wAt('فورًا', 6) - st, wAt('فورًا', 6) - st + 0.3)), '#FFD43B');
+      cam.position.copy(lerpV(V3(0.0, 1.5, 1.9), V3(-0.15, 1.35, 1.35), eio(lt / d))); cam.lookAt(-0.3, 1.05, -0.55);
+      E.render(K.scene, cam, { ...KLOOK, focus: cam.position.distanceTo(V3(-0.3, 1.05, -0.55)) }); blit();
+      pill('فورًا', 540, 1160, eob(seg(lt, wAt('فورًا', 6) - st, wAt('فورًا', 6) - st + 0.3)), '#FFD43B');
     } });
     cue(st, 'whoosh'); cue(wAt('فورًا', 6), 'pop', { gain: 0.6 }); }
 
@@ -227,16 +230,16 @@ export function buildShots(E) {
       const gest = Math.sin(lt * 2.2) * 8;
       doctor.pose({ spine: [2, -6, 0], head: [3, -10, 0], shR: [42 + gest, 0, 14], elR: 38, shL: [10, 0, 8], elL: 20, lid: 0 });
       kneeGlow.material.opacity = 0.4;
-      cam.position.copy(lerpV(V3(0.15, 1.45, 2.3), V3(0.05, 1.35, 1.85), eio(lt / d))); cam.lookAt(0.05, 1.0, -0.55);
+      cam.position.copy(lerpV(V3(0.25, 1.45, 2.7), V3(0.15, 1.35, 2.25), eio(lt / d))); cam.lookAt(0.15, 1.0, -0.55);
       E.render(K.scene, cam, { ...KLOOK, focus: cam.position.distanceTo(V3(0.05, 1.0, -0.55)) }); blit();
       resetX(); xk.eff.material.opacity = 0.4 * (1 - seg(lt, 0.5, 3.5));
       const a = lerp(-0.3, -0.1, eio(lt / d));
-      cam.position.set(Math.sin(a) * 2.5, 1.3, Math.cos(a) * 2.5); cam.lookAt(0, 1.1, 0);
+      cam.position.set(Math.sin(a) * 3.4, 1.3, Math.cos(a) * 2.5); cam.lookAt(0, 1.1, 0);
       E.render(X.scene, cam, { ...XLOOK, focus: 2.5 });
-      ctx.save(); ctx.beginPath(); ctx.roundRect(590, 860, 440, 380, 28); ctx.clip();
-      ctx.drawImage(document.getElementById('gl'), 590, 860, 440, 380); ctx.restore();
-      ctx.save(); ctx.strokeStyle = '#4FD1E8'; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(590, 860, 440, 380, 28); ctx.stroke(); ctx.restore();
-      pill('راجع الطبيب', 540, 320, eob(seg(lt, wAt('راجع', 7) - st, wAt('راجع', 7) - st + 0.3)), '#FFD43B');
+      ctx.save(); ctx.beginPath(); ctx.roundRect(600, 700, 430, 340, 28); ctx.clip();
+      ctx.drawImage(document.getElementById('gl'), 600, 700, 430, 340); ctx.restore();
+      ctx.save(); ctx.strokeStyle = '#4FD1E8'; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(600, 700, 430, 340, 28); ctx.stroke(); ctx.restore();
+      pill('راجع الطبيب', 300, 1180, eob(seg(lt, wAt('راجع', 7) - st, wAt('راجع', 7) - st + 0.3)), '#FFD43B');
     } });
     cue(st, 'whoosh'); cue(wAt('راجع', 7), 'pop', { gain: 0.6 }); }
 
@@ -247,7 +250,7 @@ export function buildShots(E) {
       const k = eio(seg(lt, wAt('الجارور', 8) - st, wAt('الجارور', 8) - st + 1.0));
       xk.tibiaG.position.set(0, 0, 0.16 * k);
       const a = lerp(0.85, 0.65, eio(lt / d));
-      cam.position.set(Math.sin(a) * 2.5, 1.28, Math.cos(a) * 2.5); cam.lookAt(0, 1.08, 0.05); xRender(); blit();
+      cam.position.set(Math.sin(a) * 3.4, 1.28, Math.cos(a) * 2.5); cam.lookAt(0, 1.08, 0.05); xRender(); blit();
       const p0 = screen(V3(0.1, 0.95, 0.1), cam), p1 = screen(V3(0.1, 0.95, 0.32), cam);
       ctx.save(); ctx.strokeStyle = '#FFD43B'; ctx.lineWidth = 10; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
@@ -262,10 +265,10 @@ export function buildShots(E) {
       resetX(); xk.acl.visible = false; xk.torn.visible = true;
       const mk = seg(lt, wAt('هلالية', 9) - st, wAt('هلالية', 9) - st + 0.5);
       const ck = seg(lt, wAt('جانبية', 9) - st, wAt('جانبية', 9) - st + 0.5);
-      xk.menisci.forEach((m) => { m.material.emissiveIntensity = 0.55 + 2.2 * mk * (1 - ck * 0.5); });
-      xk.collat.forEach((m) => { m.material.emissiveIntensity = 0.55 + 2.2 * ck; });
+      xk.menisci.forEach((m) => { m.material.emissiveIntensity = 0.85 + 2.4 * mk * (1 - ck * 0.5); });
+      xk.collat.forEach((m) => { m.material.emissiveIntensity = 0.85 + 2.4 * ck; });
       const a = lerp(-0.55, -0.3, eio(lt / d));
-      cam.position.set(Math.sin(a) * 2.5, 1.32, Math.cos(a) * 2.5); cam.lookAt(0, 1.1, 0); xRender(); blit();
+      cam.position.set(Math.sin(a) * 3.4, 1.32, Math.cos(a) * 2.5); cam.lookAt(0, 1.1, 0); xRender(); blit();
       label('أذية هلالية', 700, 380, ...screen(V3(-0.15, 1.1, 0.05), cam), eob(seg(lt, wAt('هلالية', 9) - st, wAt('هلالية', 9) - st + 0.3)));
       label('أربطة جانبية', 700, 1150, ...screen(V3(0.35, 1.15, 0.02), cam), eob(seg(lt, wAt('جانبية', 9) - st, wAt('جانبية', 9) - st + 0.3)));
     } });
@@ -274,9 +277,9 @@ export function buildShots(E) {
   // S10 x-ray final: torn ACL recap
   { const st = cut(10);
     add({ id: 'S10', at: st, note: 'x-ray final: torn ACL recap label', draw(lt, d, t, blit) {
-      resetX(); xk.acl.visible = false; xk.torn.visible = true; xk.aclMat.emissiveIntensity = 1.5 + 0.5 * Math.sin(lt * 4);
+      resetX(); xk.acl.visible = false; xk.torn.visible = true; xk.aclMat.emissiveIntensity = 2.2 + 0.5 * Math.sin(lt * 4);
       const a = lerp(0.1, -0.25, eio(lt / d));
-      cam.position.copy(lerpV(V3(Math.sin(a) * 2.6, 1.35, Math.cos(a) * 2.6), V3(Math.sin(a) * 2.1, 1.25, Math.cos(a) * 2.1), eio(lt / d)));
+      cam.position.copy(lerpV(V3(Math.sin(a) * 3.4, 1.35, Math.cos(a) * 2.6), V3(Math.sin(a) * 2.9, 1.25, Math.cos(a) * 2.1), eio(lt / d)));
       cam.lookAt(0, 1.12, 0); xRender(); blit();
       label('الرباط نفسه يتمزق أولًا', 640, 380, ...screen(aclPt(), cam), eob(seg(lt, wAt('يتمزق', 10) - st, wAt('يتمزق', 10) - st + 0.3)));
     } });
@@ -289,21 +292,21 @@ export function buildShots(E) {
       doctor.group.visible = true;
       doctor.pose({ spine: [2, -5, 0], head: [2, -8, 0], shR: [30, 0, 12], elR: 30, shL: [12, 0, 8], elL: 18 });
       kneeGlow.material.opacity = 0.3;
-      cam.position.copy(lerpV(V3(0.2, 1.5, 2.4), V3(0.08, 1.4, 1.95), eio(lt / d))); cam.lookAt(0.05, 1.0, -0.55);
+      cam.position.copy(lerpV(V3(0.3, 1.5, 2.8), V3(0.18, 1.4, 2.35), eio(lt / d))); cam.lookAt(0.15, 1.0, -0.55);
       E.render(K.scene, cam, { ...KLOOK, focus: cam.position.distanceTo(V3(0.05, 1.0, -0.55)) }); blit();
-      pill('رضح ركبة', 300, 330, eob(seg(lt, 0.2, 0.45)), '#FFFFFF', 'rgba(12,14,20,0.8)', 52);
-      pill('انصباب دموي', 770, 330, eob(seg(lt, 0.9, 1.15)), '#FF8A8A', 'rgba(12,14,20,0.8)', 52);
-      pill('قيّم الرباط', 300, 470, eob(seg(lt, 1.6, 1.85)), '#FFD43B', 'rgba(12,14,20,0.8)', 52);
-      pill('راجع الطبيب', 770, 470, eob(seg(lt, 2.3, 2.55)), '#8FE8F5', 'rgba(12,14,20,0.8)', 52);
+      pill('رضح ركبة', 280, 980, eob(seg(lt, 0.2, 0.45)), '#FFFFFF', 'rgba(12,14,20,0.8)', 52);
+      pill('انصباب دموي', 800, 980, eob(seg(lt, 0.9, 1.15)), '#FF8A8A', 'rgba(12,14,20,0.8)', 52);
+      pill('قيّم الرباط', 280, 1115, eob(seg(lt, 1.6, 1.85)), '#FFD43B', 'rgba(12,14,20,0.8)', 52);
+      pill('راجع الطبيب', 800, 1115, eob(seg(lt, 2.3, 2.55)), '#8FE8F5', 'rgba(12,14,20,0.8)', 52);
     } });
     cue(st, 'whoosh'); }
 
   // S12 brand end over soft x-ray knee
   { const st = cut(12);
     add({ id: 'S12', at: st, note: 'brand end: subscribe pills over soft x-ray knee', draw(lt, d, t, blit) {
-      resetX(); xk.acl.visible = true; xk.aclMat.emissiveIntensity = 1.2;
+      resetX(); xk.acl.visible = true; xk.aclMat.emissiveIntensity = 1.9;
       const a = lerp(-0.2, 0.15, eio(lt / d));
-      cam.position.set(Math.sin(a) * 3.0, 1.4, Math.cos(a) * 3.0); cam.lookAt(0, 1.12, 0);
+      cam.position.set(Math.sin(a) * 3.6, 1.4, Math.cos(a) * 3.0); cam.lookAt(0, 1.12, 0);
       xRender({ bloom: 0.35 }); blit();
       pill('اشتركوا بالقناة', 540, 420, eob(seg(lt, 0.15, 0.4)), '#FFD43B', 'rgba(12,14,20,0.85)', 72);
       pill('تطبيق ميد برو', 540, 580, eob(seg(lt, 0.6, 0.85)), '#FFFFFF', 'rgba(12,14,20,0.85)', 72);
