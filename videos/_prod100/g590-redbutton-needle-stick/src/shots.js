@@ -15,12 +15,12 @@ export function buildShots() {
       draw(lt) { K.room();
         const hit = eio(seg(lt, stick, stick + 0.3));
         K.woman({ x: 460, y: 880, s: 1.05, eyes: lt > stick ? 'wide' : 'n', mouth: lt > stick ? 'o' : 'smile', brow: lt > stick ? 1 : 0.3, look: 1 });
-        K.syringe(760, 640, 1.0, -0.5);
+        K.syringe(715, 700, 1.05, -0.5);
         if (lt > stick) { ctx.save(); ctx.globalAlpha = 0.4 * hit * (0.7 + 0.3 * Math.sin(lt * 6)); K.circle?.(640, 760, 90, C.red); ctx.restore();
           ctx.save(); ctx.globalAlpha = 0.5; ctx.beginPath(); ctx.arc(640, 760, 60, 0, Math.PI * 2); ctx.fillStyle = C.red; ctx.fill(); ctx.restore();
           K.shockLines(460, 500, 200, clamp((lt - stick) * 4)); }
         if (lt > forget) bigText('؟', 540, 300, 190, C.yellow, -0.08, eob(seg(lt, forget, forget + 0.25)));
-        K.tag('وخزة إبرة · NEEDLE-STICK', 540, 1130, 740, 640, 52, lt > stick ? eob(seg(lt, stick, stick + 0.3)) : 0);
+        K.pill('وخزة إبرة · NEEDLE-STICK', 540, 1130, 52, C.ink, C.white, lt > stick ? eob(seg(lt, stick, stick + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + stick, 'alarm', { dur: 0.7, gain: 0.5 }); cue(st + forget, 'boing', { gain: 0.5 }); }
 
@@ -28,7 +28,7 @@ export function buildShots() {
     add({ id: 'S1', at: st, cam: [540, 760], note: 'doctor: assessment today, clinic cross + calendar TODAY',
       draw(lt) { bg();
         K.clinicCross(540, 520, 1.25, eob(seg(lt, 0.2, 0.55)));
-        K.calendar(820, 900, 0.5, 'اليوم', 'TODAY');
+        K.calendar(820, 900, 0.5, 'NOW', 'TODAY');
         K.pill('تقييم في اليوم نفسه', 540, 300, 58, C.red, C.white, lt > evalW ? eob(seg(lt, evalW, evalW + 0.3)) : 0);
         K.pill('لا تنسى الأمر · DO NOT IGNORE', 540, 1130, 50, C.ink, C.yellow, lt > today ? eob(seg(lt, today, today + 0.3)) : 0);
       } });
@@ -46,8 +46,8 @@ export function buildShots() {
   { const st = cut(3), wash = Wd('اغسل', 3) - st, squeeze = Wd('تعصره', 3) - st;
     add({ id: 'S3', at: st, cam: [540, 760], note: 'wash with water+soap, do not squeeze: red X on squeeze',
       draw(lt) { bg();
-        K.soap(540, 620, lt, 14, 420);
-        ctx.save(); ctx.globalAlpha = 0.5; ctx.beginPath(); ctx.arc(540, 760, 130, 0, Math.PI * 2); ctx.fillStyle = C.skin; ctx.fill(); ctx.restore();
+        K.soap(540, 640, lt, 18, 460);
+        ctx.save(); ctx.globalAlpha = 0.5; ctx.beginPath(); ctx.arc(540, 760, 155, 0, Math.PI * 2); ctx.fillStyle = C.skin; ctx.fill(); ctx.restore();
         ctx.save(); ctx.globalAlpha = 0.35 * (1 - eio(seg(lt, wash, wash + 1.2))); ctx.beginPath(); ctx.arc(540, 760, 70, 0, Math.PI * 2); ctx.fillStyle = C.red; ctx.fill(); ctx.restore();
         K.pill('ماء وصابون · SOAP + WATER', 540, 300, 52, C.ink, C.yellow, lt > wash ? eob(seg(lt, wash, wash + 0.3)) : 0);
         K.pill('لا تعصره بقوة', 540, 1080, 56, C.ink, C.white, lt > squeeze ? eob(seg(lt, squeeze, squeeze + 0.3)) : 0);
@@ -87,11 +87,11 @@ export function buildShots() {
   { const st = cut(7), hep = Wd('الكبد', 7) - st, hiv = Wd('المناعة', 7) - st;
     add({ id: 'S7', at: st, cam: [540, 760], note: 'tests: hepatitis B/C, HIV per source',
       draw(lt) { bg();
-        K.pill('التهاب الكبد B · HEP B', 540, 420, 52, C.ink, C.white, lt > hep ? eob(seg(lt, hep, hep + 0.3)) : 0);
-        K.pill('التهاب الكبد C · HEP C', 540, 590, 52, C.ink, C.yellow, lt > hep + 0.5 ? eob(seg(lt, hep + 0.5, hep + 0.8)) : 0);
-        K.pill('فيروس نقص المناعة · HIV', 540, 760, 50, C.red, C.white, lt > hiv ? eob(seg(lt, hiv, hiv + 0.3)) : 0);
-        K.pill('حسب مصدر الإبرة', 540, 960, 54, C.ink, C.white, eob(seg(lt, hiv + 0.6, hiv + 0.9)));
-        K.syringe(540, 1100, 0.7, 0);
+        K.pill('التهاب الكبد B · HEP B', 540, 460, 56, C.ink, C.white, lt > hep ? eob(seg(lt, hep, hep + 0.3)) : 0);
+        K.pill('التهاب الكبد C · HEP C', 540, 640, 56, C.ink, C.yellow, lt > hep + 0.5 ? eob(seg(lt, hep + 0.5, hep + 0.8)) : 0);
+        K.pill('فيروس نقص المناعة · HIV', 540, 820, 54, C.red, C.white, lt > hiv ? eob(seg(lt, hiv, hiv + 0.3)) : 0);
+        K.pill('حسب مصدر الإبرة', 540, 985, 54, C.ink, C.white, eob(seg(lt, hiv + 0.6, hiv + 0.9)));
+        K.syringe(540, 1130, 0.95, 0);
       } });
     cue(st, 'whoosh'); cue(st + hep, 'pop'); cue(st + hep + 0.5, 'pop'); cue(st + hiv, 'pop'); }
 
@@ -107,8 +107,8 @@ export function buildShots() {
   { const st = cut(9), vaccine = Wd('لقاح', 9) - st, caseW = Wd('حالتك', 9) - st;
     add({ id: 'S9', at: st, cam: [540, 760], note: 'vaccine or preventive treatment, decision per case+timing',
       draw(lt) { bg();
-        K.shield(360, 600, 1.05, lt > vaccine ? eob(seg(lt, vaccine, vaccine + 0.35)) : 0);
-        K.syringe(740, 620, 0.95, -0.4);
+        K.shield(360, 600, 1.25, lt > vaccine ? eob(seg(lt, vaccine, vaccine + 0.35)) : 0);
+        K.syringe(740, 620, 1.1, -0.4);
         K.pill('لقاح · VACCINE', 360, 920, 52, C.ink, C.yellow, lt > vaccine ? eob(seg(lt, vaccine, vaccine + 0.3)) : 0);
         K.pill('علاج وقائي · PEP', 740, 920, 50, C.ink, C.white, lt > vaccine + 0.6 ? eob(seg(lt, vaccine + 0.6, vaccine + 0.9)) : 0);
         K.pill('القرار حسب حالتك وتوقيتك', 540, 1100, 52, C.red, C.white, lt > caseW ? eob(seg(lt, caseW, caseW + 0.3)) : 0);
