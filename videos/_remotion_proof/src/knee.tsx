@@ -167,15 +167,15 @@ export const Knee: React.FC<{p: KneeParams; frame: number; fps: number}> = ({p, 
         <line x1={140} y1={588} x2={252} y2={440} stroke={MAROON} strokeWidth={2.5} opacity={0.6} />
       </g>
       <g opacity={labelOp}>
-        <rect x={4} y={178} width={312} height={86} rx={24}
+        <rect x={2} y={120} width={268} height={80} rx={22}
           fill={p.aclGlow > 0.5 ? GOLD : '#FFF7E8'} stroke={MAROON} strokeWidth={2.5} />
-        <text x={160} y={216} textAnchor="middle" fontFamily="ThmanyahSans" fontWeight={700} fontSize={26} fill={MAROON}>
+        <text x={136} y={154} textAnchor="middle" fontFamily="ThmanyahSans" fontWeight={700} fontSize={24} fill={MAROON}>
           الرباط المتصالب الأمامي
         </text>
-        <text x={160} y={246} textAnchor="middle" fontFamily="ThmanyahSans" fontWeight={500} fontSize={18} fill="#7A5A3A">
+        <text x={136} y={182} textAnchor="middle" fontFamily="ThmanyahSans" fontWeight={500} fontSize={16.5} fill="#7A5A3A">
           Anterior Cruciate Ligament · ACL
         </text>
-        <line x1={252} y1={264} x2={300} y2={392} stroke={MAROON} strokeWidth={2.5} opacity={0.7} />
+        <line x1={232} y1={200} x2={300} y2={392} stroke={MAROON} strokeWidth={2.5} opacity={0.7} />
       </g>
     </svg>
   );

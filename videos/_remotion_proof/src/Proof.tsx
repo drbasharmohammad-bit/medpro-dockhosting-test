@@ -211,17 +211,17 @@ export const ProofACL: React.FC<Props> = (props) => {
 
       {/* accumulating terms list (corner) */}
       {scene >= 1 && !isCTA && (
-        <div style={{position: 'absolute', left: 36, top: 108, width: 282, direction: 'rtl'}}>
+        <div style={{position: 'absolute', left: 36, top: 96, width: 260, direction: 'rtl'}}>
           {TERMS.filter((x) => scene >= x.scene).map((x) => {
             const p = spring({frame: frame - Math.round((sceneStart(x.scene, lines) + 0.4) * FPS), fps: FPS, config: {damping: 14, stiffness: 130}});
             return (
               <div key={x.text} style={{
-                display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8,
+                display: 'flex', alignItems: 'center', gap: 9, marginBottom: 6, whiteSpace: 'nowrap',
                 background: 'rgba(255,255,255,0.88)', border: `2px solid ${GOLD}`, borderRadius: 999,
-                padding: '7px 16px', fontSize: 29, fontWeight: 700, color: MAROON,
+                padding: '6px 14px', fontSize: 26, fontWeight: 700, color: MAROON,
                 opacity: Math.min(1, p), transform: `translateX(${(1 - Math.min(1, p)) * -40}px)`,
               }}>
-                <span style={{width: 12, height: 12, borderRadius: '50%', background: GOLD, flexShrink: 0}} />
+                <span style={{width: 11, height: 11, borderRadius: '50%', background: GOLD, flexShrink: 0}} />
                 {x.text}
               </div>
             );
@@ -244,7 +244,7 @@ export const ProofACL: React.FC<Props> = (props) => {
       {/* key term */}
       {scene >= 1 && !isCTA && (
         <div style={{
-          position: 'absolute', top: 120, left: 0, right: 0, textAlign: 'center',
+          position: 'absolute', top: 120, left: 336, right: 40, textAlign: 'center',
           opacity: Math.min(1, termSpring), transform: `translateY(${(1 - Math.min(1, termSpring)) * 46}px)`,
         }}>
           <div style={{fontFamily: 'ThmanyahSerif', fontWeight: 900, fontSize: 96, color: MAROON, direction: 'rtl', lineHeight: 1.3}}>{KEY_TERMS[lineIdx]}</div>
