@@ -116,7 +116,7 @@ function crimsonX(x, y, s, p) {
   if (p <= 0) return;
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
   ctx.strokeStyle = P.crimson; ctx.lineWidth = 26; ctx.lineCap = 'round';
-  const a = 130 * clamp(p * 2), b = 130 * clamp(p * 2 - 1);
+  const a = 260 * clamp(p * 1.7), b = 260 * clamp(p * 1.7 - 0.7);
   ctx.beginPath(); ctx.moveTo(-130, -130); ctx.lineTo(-130 + a, -130 + a); ctx.stroke();
   if (b > 0) { ctx.beginPath(); ctx.moveTo(130, -130); ctx.lineTo(130 - b, -130 + b); ctx.stroke(); }
   ctx.restore();
@@ -263,10 +263,10 @@ export function buildShots() {
 
   // S11 · line 11
   { const st = cut_(11);
-    const slips = [['انصباب دموي', 290, 560, -0.03], ['تمزّق الرباط', 790, 560, 0.03], ['لا «دائمًا»', 290, 820, 0.02], ['راجع الطبيب', 790, 820, -0.02]];
+    const slips = [['انصباب دموي', 290, 530, -0.03], ['تمزّق الرباط', 790, 530, 0.03], ['لا «دائمًا»', 290, 690, 0.02], ['راجع الطبيب', 790, 690, -0.02]];
     add({ id: 'S11', at: st, cam: [540, 920], zoom: 0.05, note: 'four recap slips pinned in a row over the plate', draw(lt, d, t) {
       page(12);
-      kneePlate(540, 1080, 0.72, { wash: 0.3, acl: 'torn', tear: 0.9 });
+      kneePlate(540, 1130, 0.72, { wash: 0.3, acl: 'torn', tear: 0.9 });
       K.ribbon('الخلاصة', 540, 300, eob(seg(lt, 0.1, 0.45)), 76);
       slips.forEach(([txt, x, y, rot], i) => K.slip(txt, x, y, eob(seg(lt, 0.3 + i * 0.4, 0.65 + i * 0.4)), rot, 56));
     } });
