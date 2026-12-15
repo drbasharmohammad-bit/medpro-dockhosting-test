@@ -79,17 +79,17 @@ export function buildShots() {
   // S5 old: hand washing and sterilising make sense?
   { const st = cut(5), wash = Wd('غسل', 5) - st, ster = Wd('وتعقيم', 5) - st, mean = Wd('معنى', 5) - st;
     add({ id: 'S5', at: st, cam: [540, 760], note: 'faucet + soapy hands on غسل, tools sterilise on تعقيم', draw(lt, d, t) {
-      K.room();
+      bg();
       K.faucet(300, 560, 1.05, t);
       K.soapHands(300, 900, 0.95, t);
-      // tools tray
-      ctx.save(); ctx.translate(780, 830); rr(-190, -30, 380, 60, 18); ctx.fillStyle = C.ink; ctx.fill();
-      ctx.strokeStyle = C.cyan; ctx.lineWidth = 13; ctx.lineCap = 'round';
-      for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(-110 + i * 95, -60); ctx.lineTo(-80 + i * 95, -190); ctx.stroke(); }
+      // tools tray with horizontal instruments
+      ctx.save(); ctx.translate(780, 880); rr(-210, -16, 420, 64, 18); ctx.fillStyle = C.ink; ctx.fill();
+      ctx.strokeStyle = C.cyan; ctx.lineWidth = 15; ctx.lineCap = 'round';
+      for (let i = 0; i < 3; i++) { const ty = -70 - i * 46; ctx.beginPath(); ctx.moveTo(-170, ty); ctx.lineTo(150, ty); ctx.stroke(); ctx.fillStyle = C.cyan; ctx.beginPath(); ctx.arc(168, ty, 13, 0, Math.PI * 2); ctx.fill(); }
       ctx.restore();
       K.germDots(780, 560, 150, 90, 8, t, 1 - eio(seg(lt, ster, mean)));
       K.pill('غسل اليدين', 300, 300, 58, C.ink, C.yellow, lt > wash ? eob(seg(lt, wash, wash + 0.3)) : 0);
-      K.tag('تعقيم · STERILISE', 780, 300, 780, 620, 50, lt > ster ? eob(seg(lt, ster, ster + 0.3)) : 0);
+      K.tag('تعقيم · STERILISE', 780, 300, 780, 700, 50, lt > ster ? eob(seg(lt, ster, ster + 0.3)) : 0);
       if (lt > mean) bigText('؟', 540, 1120, 140, C.yellow, -0.06, eob(seg(lt, mean, mean + 0.25)));
     } });
     cue(st, 'whoosh'); cue(st + wash, 'bubbles', { dur: 1.2 }); cue(st + ster, 'sparkle', { dur: 0.9, gain: 0.5 }); cue(st + mean, 'boing', { gain: 0.5 }); }

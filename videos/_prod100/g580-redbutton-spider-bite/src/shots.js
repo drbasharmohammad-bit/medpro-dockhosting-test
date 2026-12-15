@@ -57,8 +57,8 @@ export function buildShots() {
     add({ id: 'S3', at: st, cam: [540, 740], note: 'wash on اغسل, cold pack on كمادة, foot rises on وارفع', draw(lt, d, t) {
       bg();
       const up = eio(seg(lt, raise, raise + 0.7));
-      K.faucetBubbles(280, 520, 0.95, t);
       K.footLeg(640, lerp(860, 720, up), 0.95, { red: 0.75 * (1 - eio(seg(lt, cold, raise)) * 0.4), swell: 0.5 * (1 - up * 0.5) });
+      K.faucetBubbles(600, 690, 1.0, t);
       if (lt > cold) K.coldPack(700, lerp(620, 540, up), 0.85, -0.15);
       if (lt > raise) K.arrow(880, 760, 200, -Math.PI / 2, clamp((lt - raise) * 3));
       K.pill('ماء وصابون', 280, 270, 58, C.ink, C.yellow, lt > wash ? eob(seg(lt, wash, wash + 0.3)) : 0);
