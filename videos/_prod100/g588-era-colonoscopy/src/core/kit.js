@@ -57,7 +57,7 @@ export function calendar(x, y, s, big, small, rot = 0) {
   rr(-300, -340, 600, 170, [46, 46, 0, 0]); ctx.fillStyle = C.red; ctx.fill(); ctx.lineWidth = 10; ctx.stroke();
   for (const bx of [-150, 150]) { rr(bx - 18, -390, 36, 100, 18); ctx.fillStyle = C.ink; ctx.fill(); }
   ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-  ctx.font = '900 330px Inter'; ctx.fillText(big, 0, 170);
+  ctx.font = '900 330px Inter'; const bw = ctx.measureText(big).width; if (bw > 520) ctx.font = `900 ${Math.floor(330 * 520 / bw)}px Inter`; ctx.fillText(big, 0, 170);
   ctx.font = '900 92px Inter'; ctx.letterSpacing = '4px'; ctx.fillText(small, 0, 285); ctx.letterSpacing = '0px';
   ctx.restore();
 }
