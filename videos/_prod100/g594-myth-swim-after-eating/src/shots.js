@@ -32,7 +32,7 @@ export function buildShots() {
     add({ id: 'S1', at: st, cam: [540, 740], zoom: 0.2, note: 'x-ray stomach digesting calmly; لا دليل pill, غرق crossed',
       draw(lt, d, t) {
         K.xray(t);
-        K.man({ x: 480, y: 820, s: 1.05, xray: true, pulse: 0.35 + 0.2 * Math.sin(lt * 3), mouth: 'smile' });
+        K.man({ x: 480, y: 760, s: 0.95, xray: true, pulse: 0.35 + 0.2 * Math.sin(lt * 3), mouth: 'smile' });
         K.tag('المعدة · Stomach', 300, 330, 430, 760, 50, lt > ev ? eob(seg(lt, ev, ev + 0.3)) : 0);
         K.pill('لا دليل', 760, 420, 64, C.leaf, C.white, lt > ev ? eob(seg(lt, ev, ev + 0.3)) : 0);
         K.pill('غرق بسبب الأكل', 760, 560, 52, C.ink, C.white, lt > drown - 0.4 ? eob(seg(lt, drown - 0.4, drown - 0.1)) : 0);
@@ -49,8 +49,9 @@ export function buildShots() {
       draw(lt) {
         K.room();
         K.woman({ x: 380, y: 880, s: 1.05, arm: K.armPose(K.ARM.down, K.ARM.point, eio(seg(lt, gran, gran + 0.4))), finger: lt > gran ? -0.3 + Math.sin(lt * 11) * 0.3 : null, eyes: 'wide', brow: 1, mouth: 'o' });
-        K.crampLeg(770, 720, 1.0, lt > cramp ? 0.7 + 0.3 * Math.sin(lt * 8) : 0);
+        K.crampLeg(780, 760, 1.15, lt > cramp ? 0.7 + 0.3 * Math.sin(lt * 8) : 0);
         K.pill('انتظر ساعة!', 770, 330, 60, C.red, C.white, lt > gran ? eob(seg(lt, gran, gran + 0.3)) : 0);
+        K.pill('تشنج ساقك!', 780, 1050, 56, C.red, C.white, lt > cramp ? eob(seg(lt, cramp, cramp + 0.3)) : 0);
         if (lt > cramp) K.shockLines(770, 560, 170, clamp((lt - cramp) * 5));
       } });
     cue(st, 'whoosh'); cue(st + gran, 'pop'); cue(st + cramp, 'alarm', { dur: 0.7, gain: 0.5 });
@@ -62,7 +63,8 @@ export function buildShots() {
     add({ id: 'S3', at: st, cam: [540, 740], zoom: 0.18, note: 'x-ray leg cramp; three cause pills; وجبة عادية crossed',
       draw(lt, d, t) {
         K.xray(t);
-        K.crampLeg(400, 740, 1.25, 0.8 + 0.2 * Math.sin(lt * 7));
+        K.crampLeg(400, 740, 1.45, 0.8 + 0.2 * Math.sin(lt * 7));
+        K.tag('عضلة الساق · Calf', 400, 300, 400, 520, 50, lt > cramp ? eob(seg(lt, cramp, cramp + 0.3)) : 0);
         const causes = [['جهد · Effort', Wd('جهد', 3) - st], ['برد · Cold', Wd('وبرد', 3) - st], ['جفاف · Dehydration', Wd('وجفاف', 3) - st]];
         causes.forEach(([txt, at], i) => {
           K.pill(txt, 790, 430 + i * 140, 48, C.ink, C.yellow, lt > at ? eob(seg(lt, at, at + 0.3)) : 0);
