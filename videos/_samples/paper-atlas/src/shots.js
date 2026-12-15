@@ -23,21 +23,31 @@ function kneePlate(cx, cy, s, o = {}) {
   ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s); ctx.globalAlpha = alpha;
   cut(P_rr(-360, -470, 720, 940, 18), '#F3E9D2', { shadow: 0.9, edge: 5 });
   ctx.strokeStyle = 'rgba(62,44,30,0.35)'; ctx.lineWidth = 3; ctx.strokeRect(-330, -440, 660, 880);
-  // femur: shaft + condyles (top)
-  cut(() => { ctx.beginPath(); ctx.moveTo(-70, -440); ctx.lineTo(120, -440); ctx.lineTo(150, -180); ctx.quadraticCurveTo(190, -40, 90, 30); ctx.quadraticCurveTo(0, 80, -90, 30); ctx.quadraticCurveTo(-190, -40, -140, -190); ctx.closePath(); }, BONE, { shadow: 0.7, edge: 5 });
+  // femur: shaft + two condyle bumps (top)
+  const femurPath = () => { ctx.beginPath(); ctx.moveTo(-70, -440); ctx.lineTo(120, -440); ctx.lineTo(150, -180); ctx.quadraticCurveTo(195, -60, 130, 18); ctx.quadraticCurveTo(80, 62, 30, 40); ctx.quadraticCurveTo(0, 78, -40, 44); ctx.quadraticCurveTo(-95, 66, -140, 10); ctx.quadraticCurveTo(-195, -60, -140, -190); ctx.closePath(); };
+  cut(femurPath, BONE, { shadow: 0.7, edge: 5 });
+  femurPath(); ctx.strokeStyle = 'rgba(62,44,30,0.55)'; ctx.lineWidth = 4; ctx.stroke();
   // tibia: plateau + shaft (slides with drawer)
   ctx.save(); ctx.translate(tibiaX, 0);
-  cut(() => { ctx.beginPath(); ctx.moveTo(-190, 120); ctx.lineTo(190, 120); ctx.quadraticCurveTo(180, 200, 120, 230); ctx.lineTo(90, 440); ctx.lineTo(-60, 440); ctx.lineTo(-110, 230); ctx.quadraticCurveTo(-180, 200, -190, 120); ctx.closePath(); }, BONE2, { shadow: 0.7, edge: 5 });
+  const tibiaPath = () => { ctx.beginPath(); ctx.moveTo(-190, 120); ctx.lineTo(190, 120); ctx.quadraticCurveTo(180, 200, 120, 230); ctx.lineTo(90, 440); ctx.lineTo(-60, 440); ctx.lineTo(-110, 230); ctx.quadraticCurveTo(-180, 200, -190, 120); ctx.closePath(); };
+  cut(tibiaPath, BONE2, { shadow: 0.7, edge: 5 });
+  tibiaPath(); ctx.strokeStyle = 'rgba(62,44,30,0.55)'; ctx.lineWidth = 4; ctx.stroke();
   const fx = -frag * 150, fy = -frag * 210;
   ctx.save(); ctx.translate(fx, fy); ctx.rotate(-frag * 0.35);
   cut(P_poly([[-38, 122], [38, 122], [16, 62], [-14, 58]]), frag > 0.05 ? '#F7EFDC' : BONE, { shadow: 0.6, edge: 4 });
   ctx.restore();
   if (frag > 0.05) { ctx.setLineDash([10, 9]); ctx.strokeStyle = P.crimson; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(0, 90); ctx.quadraticCurveTo(fx * 0.5, 90 + fy * 0.6, fx, 90 + fy); ctx.stroke(); ctx.setLineDash([]); }
   ctx.restore();
-  // patella (anterior, left)
-  cut(() => { ctx.beginPath(); ctx.moveTo(-215, -60); ctx.quadraticCurveTo(-275, 20, -230, 110); ctx.quadraticCurveTo(-185, 130, -175, 60); ctx.quadraticCurveTo(-165, -30, -215, -60); ctx.closePath(); }, '#EAD9B4', { shadow: 0.7, edge: 5 });
+  // hemarthrosis wash over the joint (under patella/meniscus/ACL so they stay crisp)
+  if (wash > 0.02) { ctx.save(); ctx.globalAlpha = 0.34 * wash; ell(-20, 55, 205, 140, P.crimson); ctx.globalAlpha = 0.16 * wash; ell(-20, 55, 260, 185, P.crimson); ctx.restore(); }
+  // patella (anterior, left) — larger, outlined
+  const patPath = () => { ctx.beginPath(); ctx.moveTo(-228, -78); ctx.quadraticCurveTo(-292, 10, -248, 122); ctx.quadraticCurveTo(-196, 148, -182, 66); ctx.quadraticCurveTo(-170, -38, -228, -78); ctx.closePath(); };
+  cut(patPath, '#EAD9B4', { shadow: 0.7, edge: 5 });
+  patPath(); ctx.strokeStyle = 'rgba(62,44,30,0.55)'; ctx.lineWidth = 4; ctx.stroke();
   // meniscus crescent at joint line
-  cut(() => { ctx.beginPath(); ctx.moveTo(-150, 108); ctx.quadraticCurveTo(0, 66, 160, 104); ctx.quadraticCurveTo(60, 128, -60, 126); ctx.quadraticCurveTo(-130, 124, -150, 108); ctx.closePath(); }, menGlow > 0.05 ? P.crimson : CART, { shadow: 0.5, edge: 4 });
+  const menPath = () => { ctx.beginPath(); ctx.moveTo(-158, 112); ctx.quadraticCurveTo(0, 52, 168, 108); ctx.quadraticCurveTo(70, 136, -70, 134); ctx.quadraticCurveTo(-140, 132, -158, 112); ctx.closePath(); };
+  cut(menPath, menGlow > 0.05 ? P.crimson : CART, { shadow: 0.5, edge: 4 });
+  menPath(); ctx.strokeStyle = 'rgba(62,44,30,0.45)'; ctx.lineWidth = 3.5; ctx.stroke();
   if (menGlow > 0.05) { ctx.save(); ctx.globalAlpha = 0.35 * menGlow; ell(0, 104, 190, 46, P.crimson); ctx.restore(); }
   // collateral band (right side, vertical)
   cut(P_rr(196, -40, 34, 220, 16), collGlow > 0.05 ? P.crimson : LIGD, { shadow: 0.5, edge: 4 });
@@ -47,16 +57,15 @@ function kneePlate(cx, cy, s, o = {}) {
   const ax0 = 95, ay0 = -30, ax1 = -15 + tibiaX, ay1 = 105;
   if (acl === 'torn') {
     const g = 14 + tear * 46, mx = (ax0 + ax1) / 2, my = (ay0 + ay1) / 2;
-    const dx = (ax1 - ax0), dy = (ay1 - ay0), len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, px = -uy * 17, py = ux * 17;
+    const dx = (ax1 - ax0), dy = (ay1 - ay0), len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, px = -uy * 25, py = ux * 25;
     cut(P_poly([[ax0 + px, ay0 + py], [ax0 - px, ay0 - py], [mx - ux * g - px, my - uy * g - py], [mx - ux * g + px, my - uy * g + py]]), aclCol, { shadow: 0.6, edge: 4 });
     cut(P_poly([[mx + ux * g + px, my + uy * g + py], [mx + ux * g - px, my + uy * g - py], [ax1 - px, ay1 - py], [ax1 + px, ay1 + py]]), aclCol, { shadow: 0.6, edge: 4 });
     ctx.setLineDash([8, 8]); ctx.strokeStyle = P.crimson; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(mx - ux * g, my - uy * g); ctx.lineTo(mx + ux * g, my + uy * g); ctx.stroke(); ctx.setLineDash([]);
   } else {
-    const px = 17, py = 13;
+    const px = 25, py = 19;
     cut(P_poly([[ax0 + px, ay0 + py], [ax0 - px, ay0 - py], [ax1 - px, ay1 - py], [ax1 + px, ay1 + py]]), aclCol, { shadow: 0.6, edge: 4 });
     if (acl === 'gold') { ctx.save(); ctx.globalAlpha = 0.3; ell((ax0 + ax1) / 2, (ay0 + ay1) / 2, 90, 130, P.gold, 0.5); ctx.restore(); }
   }
-  if (wash > 0.02) { ctx.save(); ctx.globalAlpha = 0.42 * wash; ell(-30, 60, 240, 170, P.crimson); ctx.globalAlpha = 0.25 * wash; ell(-30, 60, 300, 220, P.crimson); ctx.restore(); }
   ctx.restore();
 }
 
@@ -216,8 +225,10 @@ export function buildShots() {
     add({ id: 'S8', at: st, cam: [540, 920], zoom: 0.07, note: 'crimson dashed route; tibia piece slides forward along it (drawer sign)', draw(lt, d, t) {
       page(9);
       const slide = eio(seg(lt, jr + 0.3, jr + 1.8));
-      K.dashedRoute([[700, 1240], [560, 1240], [420, 1240], [300, 1240]], seg(lt, jr, jr + 1.2));
       kneePlate(560, 900, 0.95, { wash: 0.25, acl: 'torn', tear: 0.9, tibiaX: -slide * 95 });
+      const rp = seg(lt, jr, jr + 1.2);
+      K.dashedRoute([[740, 1385], [560, 1385], [380, 1385], [250, 1385]], rp);
+      if (rp > 0.85) cut(P_poly([[250, 1385], [310, 1352], [310, 1418]]), P.crimson, { shadow: 0.5, edge: 4 });
       K.ribbon('علامة الجارور', 540, 300, eob(seg(lt, jr - 0.1, jr + 0.3)), 72);
       if (slide > 0.5) K.slip('عدم ثبات حقيقي', 540, 430, eob(seg(lt, jr + 1.4, jr + 1.75)), -0.02, 50);
       paperFigure(930, 1420, 500, 'patient', 40, -1);
@@ -243,7 +254,7 @@ export function buildShots() {
       page(11);
       kneePlate(540, 930, 0.98, { wash: 0.35, acl: 'torn', tear: 0.55 + 0.45 * eio(seg(lt, ym, ym + 0.9)) });
       K.slip('لا تنخدع بدائمًا', 540, 330, eob(seg(lt, 0.15, 0.5)), -0.02, 54);
-      crimsonX(760, 330, 0.55, seg(lt, 0.5, 0.9));
+      crimsonX(540, 330, 1.05, seg(lt, 0.5, 1.0));
       if (lt > ym + 0.5) { K.ribbon('الخلاصة', 540, 470, eob(seg(lt, ym + 0.5, ym + 0.9)), 76); K.seal(860, 600, eob(seg(lt, ym + 0.8, ym + 1.1)) * 1.1, 'م'); }
       paperFigure(200, 1420, 500, 'patient', 30, 1);
       paperFigure(905, 1420, 540, 'doctor', 50, -1);
@@ -257,9 +268,9 @@ export function buildShots() {
       page(12);
       kneePlate(540, 1080, 0.72, { wash: 0.3, acl: 'torn', tear: 0.9 });
       K.ribbon('الخلاصة', 540, 300, eob(seg(lt, 0.1, 0.45)), 76);
-      slips.forEach(([txt, x, y, rot], i) => K.slip(txt, x, y, eob(seg(lt, 0.5 + i * 0.55, 0.85 + i * 0.55)), rot, 52));
+      slips.forEach(([txt, x, y, rot], i) => K.slip(txt, x, y, eob(seg(lt, 0.3 + i * 0.4, 0.65 + i * 0.4)), rot, 56));
     } });
-    cue(st, 'whoosh'); for (let i = 0; i < 4; i++) cue(st + 0.5 + i * 0.55, 'pop', { gain: 0.6 }); }
+    cue(st, 'whoosh'); for (let i = 0; i < 4; i++) cue(st + 0.3 + i * 0.4, 'pop', { gain: 0.6 }); }
 
   // S12 · line 12
   { const st = cut_(12), tb = Wd('تطبيق', 12) - st;
