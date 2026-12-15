@@ -106,7 +106,7 @@ def main():
         path = f"{FRAMES}/f{frame_no:05d}.png"
         out.save(path, optimize=False)
         nxt = times[ti + 1] if ti + 1 < len(times) else audio_ms
-        dur = max((nxt - t) / 1000.0, 0.04)
+        dur = max((nxt - t) / 1000.0, 0.001)
         concat.append((path, dur))
         frame_no += 1
         if frame_no % 500 == 0:
