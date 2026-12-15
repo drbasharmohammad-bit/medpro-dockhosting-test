@@ -1,0 +1,66 @@
+name: render-comp-batch17
+on:
+  push:
+    branches: [render-comp]
+    paths: [".render-trigger-comp17"]
+permissions:
+  contents: read
+jobs:
+  batch17:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        video:
+          - comp211-topic
+          - comp212-topic
+          - comp213-topic
+          - comp214-topic
+          - comp215-topic
+          - comp216-topic
+          - comp217-topic
+          - comp218-topic
+          - comp219-topic
+          - comp220-topic
+          - comp221-topic
+          - comp222-topic
+          - comp223-topic
+          - comp224-topic
+          - comp225-topic
+          - comp226-topic
+          - comp227-topic
+          - comp228-topic
+          - comp229-topic
+          - comp230-topic
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: render-comp
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Shared font
+        run: |
+          mkdir -p "videos/${{ matrix.video }}/assets"
+          cp videos/_shared/thmanyah-bold.otf "videos/${{ matrix.video }}/assets/thmanyah-bold.otf"
+      - name: Render with HyperFrames
+        working-directory: videos/${{ matrix.video }}
+        env:
+          HYPERFRAMES_NO_TELEMETRY: "1"
+          DO_NOT_TRACK: "1"
+        run: npx --yes hyperframes render -o out.mp4
+      - name: Verify and compress
+        run: |
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name -of default=noprint_wrappers=1 "videos/${{ matrix.video }}/out.mp4"
+          mkdir -p renders
+          ffmpeg -y -loglevel error -i "videos/${{ matrix.video }}/out.mp4" -vf scale=1080:1920:flags=lanczos -r 30 -c:v libx264 -profile:v high -level 4.2 -preset medium -crf 21 -maxrate 5M -bufsize 10M -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart "renders/${{ matrix.video }}.mp4"
+          ls -la "renders/${{ matrix.video }}.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.video }}
+          path: renders/${{ matrix.video }}.mp4
+          retention-days: 7
