@@ -84,11 +84,11 @@ export const Presenter634: React.FC<Props> = (props) => {
       <Backdrop />
       <Header series={props.series} />
       <CoverTitle coverW={props.coverW} coverQ={props.coverQ} fade={coverFade} pillK={coverQ} />
-      {scene >= 1 && !isCTA && <KeyTerm text={KEY_TERMS[lineIdx]} k={termK} left={40} right={470} />}
+      {scene >= 1 && !isCTA && lineIdx !== 5 && <KeyTerm text={KEY_TERMS[lineIdx]} k={termK} left={40} right={470} />}
 
       {/* kinetic verdict claim (L5) */}
       {lineIdx === 5 && (
-        <div style={{position: 'absolute', top: 296, left: 40, width: 600, textAlign: 'center', direction: 'rtl'}}>
+        <div style={{position: 'absolute', top: 150, left: 40, width: 600, textAlign: 'center', direction: 'rtl'}}>
           {['دائمًا...', 'خاطئة'].map((w, i) => (
             <span key={w} style={{
               display: 'inline-block', margin: '0 10px', fontFamily: 'ThmanyahSerif', fontWeight: 900,

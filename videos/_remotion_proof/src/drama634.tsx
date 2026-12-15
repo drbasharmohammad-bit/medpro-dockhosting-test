@@ -165,7 +165,7 @@ export const Drama634: React.FC<Props> = (props) => {
       {isSummary && <SummaryGrid cards={summaryCards} st={st} />}
       {isCTA && (
         <>
-          <div style={{position: 'absolute', inset: 0, background: IVORY, opacity: 0.88}} />
+          <div style={{position: 'absolute', inset: 0, background: IVORY, opacity: 0.96}} />
           <CTA k={termK} k2={cardK} />
         </>
       )}
