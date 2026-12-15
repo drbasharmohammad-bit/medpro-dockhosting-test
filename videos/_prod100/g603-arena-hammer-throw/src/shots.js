@@ -23,7 +23,7 @@ export function buildShots() {
     ctx.restore();
   }
   function hammerAt(cx, cy, ang, len, ballR = 46) {
-    const bx = cx + Math.cos(ang) * len, by = cy + Math.sin(ang) * len * 0.55;
+    const bx = cx + Math.cos(ang) * len, by = cy + Math.sin(ang) * len * 0.4;
     line([[cx, cy], [bx, by]], C.ink, 7);
     circle(bx, by, ballR, C.watch); ell(bx - ballR * 0.3, by - ballR * 0.35, ballR * 0.35, ballR * 0.2, '#8FA3B8', -0.4);
     return [bx, by];
@@ -32,10 +32,10 @@ export function buildShots() {
     // woman athlete spinning: body sway + hammer orbit around hands
     const sway = Math.sin(lt * 5 * spin) * 10;
     K.woman({ x: x + sway * 0.4, y: y + bob(lt, 4), s, arm: K.ARM.point, finger: null, mouth: opts.mouth || 'grin', eyes: opts.eyes || 'n', brow: opts.brow || 0.4, look: Math.sin(lt * 5 * spin) > 0 ? 1 : -1 });
-    const hx = x + sway * 0.4 + 120 * s, hy = y - 300 * s;
+    const hx = x + sway * 0.4 + 150 * s, hy = y - 185 * s;
     const ang = lt * 5.2 * spin;
-    ctx.save(); ctx.globalAlpha = 0.25; ctx.beginPath(); ctx.ellipse(hx, hy, 240 * s, 132 * s, 0, 0, TAU); ctx.strokeStyle = C.ink; ctx.lineWidth = 4; ctx.stroke(); ctx.restore();
-    hammerAt(hx, hy, ang, 240 * s, 44 * s);
+    ctx.save(); ctx.globalAlpha = 0.25; ctx.beginPath(); ctx.ellipse(hx, hy, 230 * s, 92 * s, 0, 0, TAU); ctx.strokeStyle = C.ink; ctx.lineWidth = 4; ctx.stroke(); ctx.restore();
+    hammerAt(hx, hy, ang, 230 * s, 44 * s);
     return [hx, hy];
   }
   function foot(x, y, s, heel = true, a = 1) {
@@ -69,7 +69,7 @@ export function buildShots() {
         const [hx, hy] = athlete(540, 900, 1.05, lt, 1);
         if (lt > iron) K.burst(hx + 200, hy - 60, 1.6, clamp(1 - (lt - iron) * 1.0));
         if (lt > spin) K.burst(hx, hy, 2.0, clamp(1 - (lt - spin) * 1.1));
-        cage(540, 760, 860, 980, eio(seg(lt, net, net + 0.7)));
+        cage(540, 760, 860, 980, eio(seg(lt, net, net + 0.7)) * 0.75);
         K.tag('رمي المطرقة · Hammer throw', 540, 270, 540, 420, 52, lt > iron ? eob(seg(lt, iron, iron + 0.3)) : 0);
       } });
     cue(st + iron, 'pop'); cue(st + net, 'slide', { dur: 0.6 });
@@ -93,8 +93,8 @@ export function buildShots() {
           circle(bx, by, 44, C.watch); ell(bx - 14, by - 16, 15, 9, '#8FA3B8', -0.4);
           K.speedLines(bx, by, clamp(1 - fp) * 0.8);
         }
-        if (lt > ang) arcArrow(660, 640, 150, -0.4, -1.5, C.red);
-        K.tag('زاوية دقيقة · Precise angle', 760, 330, 720, 500, 50, lt > ang ? eob(seg(lt, ang, ang + 0.3)) : 0);
+        if (lt > ang) arcArrow(780, 540, 130, -0.4, -1.5, C.red);
+        K.tag('زاوية دقيقة · Precise angle', 760, 320, 760, 450, 50, lt > ang ? eob(seg(lt, ang, ang + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + rel, 'zip'); cue(st + ang, 'pop');
   }
@@ -236,7 +236,7 @@ export function buildShots() {
         if (lt > never) { const p = seg(lt, never, never + 0.2); K.redX(760, 620, lerp(0.9, 0.5, eo(p)), clamp(p * 3)); }
         cage(760, 620, 380, 460, lt > fld ? 0.35 + 0.65 * eio(seg(lt, field, field + 0.6)) : 0);
         K.pill('مدرب · Coach', 300, 350, 50, C.ink, C.white, eob(seg(lt, 0.15, 0.45)));
-        K.pill('ميدان مخصص · Dedicated field', 760, 350, 46, C.ink, C.white, lt > field ? eob(seg(lt, field, field + 0.3)) : 0);
+        K.pill('ميدان مخصص · Field', 720, 350, 48, C.ink, C.white, lt > field ? eob(seg(lt, field, field + 0.3)) : 0);
         K.pill('شبك أمان شرط · Safety net required', 540, 1130, 48, C.red, C.white, lt > cond ? eob(seg(lt, cond, cond + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + never, 'slam'); cue(st + field, 'pop'); cue(st + cond, 'pop');
@@ -271,8 +271,8 @@ export function buildShots() {
     add({ id: 'S11', at: st, cam: [540, 760], note: 'three summary pills on their words',
       draw(lt) {
         bg();
-        cage(540, 430, 520, 380, 0.8);
-        hammerAt(540, 430, lt * 2.4, 150, 38);
+        cage(540, 440, 660, 440, 0.8);
+        hammerAt(540, 440, lt * 2.4, 200, 46);
         facts.forEach(([txt, at], i) => {
           const last = i === 2;
           K.pill(txt, 540, 740 + i * 145, last ? 66 : 62, last ? C.red : C.ink, last ? C.white : C.yellow, lt > at ? eob(seg(lt, at, at + 0.3)) : 0);
@@ -287,8 +287,8 @@ export function buildShots() {
     add({ id: 'S12', at: st, cam: [540, 760], zoom: 0.1, note: 'brand end card: subscribe + Med Pro app',
       draw(lt) {
         ctx.fillStyle = C.navy; ctx.fillRect(-300, -300, W + 600, H + 600);
-        cage(540, 500, 560, 420, 0.5);
-        hammerAt(540, 500, lt * 2.2, 170, 42);
+        cage(540, 500, 660, 440, 0.5);
+        hammerAt(540, 500, lt * 2.2, 200, 46);
         if (lt > sub) bigText('اشتركوا بالقناة', 540, 905, 118, C.yellow, 0, eob(seg(lt, sub, sub + 0.35)));
         if (lt > fol) K.pill('قناة ميد برو', 540, 685, 54, C.white, C.ink, eob(seg(lt, fol, fol + 0.3)));
         if (lt > cases) K.pill('حالات أغرب · Stranger cases', 540, 775, 50, C.pinkDark, C.white, eob(seg(lt, cases, cases + 0.3)));
