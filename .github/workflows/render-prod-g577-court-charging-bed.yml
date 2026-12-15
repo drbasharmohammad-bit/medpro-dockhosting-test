@@ -1,0 +1,51 @@
+name: render-prod-g577-court-charging-bed
+on:
+  push:
+    branches: [render-medpro]
+    paths: [".render-trigger-prod-g577-court-charging-bed"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: render-medpro
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install ffmpeg + python deps
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q numpy scipy
+      - name: Check + cues + mix + sheet (line starts + 1s)
+        working-directory: videos/_prod100/g577-court-charging-bed
+        run: |
+          mkdir -p review renders
+          node tools/capture.mjs check
+          node tools/capture.mjs cues
+          python3 tools/mix.py .
+          TIMES=$(python3 tools/sheet.py times)
+          echo "sheet times: $TIMES"
+          node tools/capture.mjs frames review/frames "$TIMES"
+          python3 tools/sheet.py tile review/frames review/sheet.jpg
+          ls -la review/ review/frames/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prod-g577-court-charging-bed-sheet
+          path: videos/_prod100/g577-court-charging-bed/review/sheet.jpg
+          retention-days: 7
+      - name: Full video render
+        working-directory: videos/_prod100/g577-court-charging-bed
+        run: |
+          node tools/capture.mjs video renders/out.mp4
+          ffmpeg -y -loglevel error -i renders/out.mp4 -vf scale=1080:1920:flags=lanczos -r 30 -c:v libx264 -profile:v high -level 4.2 -preset medium -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart renders/g577-court-charging-bed.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name,r_frame_rate -of default=noprint_wrappers=1 renders/g577-court-charging-bed.mp4
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('videos/_prod100/g577-court-charging-bed/renders/g577-court-charging-bed.mp4') != ''
+        with:
+          name: prod-g577-court-charging-bed
+          path: videos/_prod100/g577-court-charging-bed/renders/g577-court-charging-bed.mp4
+          retention-days: 7

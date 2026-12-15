@@ -1,0 +1,57 @@
+name: render-prod-g579-organ-spinal-brain
+on:
+  push:
+    branches: [render-medpro]
+    paths: [".render-trigger-prod-g579-organ-spinal-brain"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: render-medpro
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install ffmpeg + python deps
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q numpy scipy
+          which google-chrome chromium chromium-browser || sudo apt-get install -y -qq chromium-browser || true
+          ls /usr/bin | grep -i chrom || true
+      - name: Check + cues + mix + sheet (line starts + 1s)
+        working-directory: videos/_prod100/g579-organ-spinal-brain
+        run: |
+          mkdir -p review renders
+          SOFTWARE_GL=1 QS='&res=0.6&aa=0&shadow=1024' FPS=24 node tools/capture.mjs check
+          SOFTWARE_GL=1 QS='&res=0.6&aa=0&shadow=1024' FPS=24 node tools/capture.mjs cues
+          python3 tools/mix.py .
+          TIMES=$(python3 tools/sheet.py times)
+          echo "sheet times: $TIMES"
+          SOFTWARE_GL=1 QS='&res=0.6&aa=0&shadow=1024' FPS=24 node tools/capture.mjs frames review/frames "$TIMES"
+          python3 tools/sheet.py tile review/frames review/sheet.jpg
+          ls -la review/ review/frames/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prod-g579-organ-spinal-brain-sheet
+          path: videos/_prod100/g579-organ-spinal-brain/review/sheet.jpg
+          retention-days: 7
+      - name: Full video render
+        working-directory: videos/_prod100/g579-organ-spinal-brain
+        run: |
+          if grep -q full ../../../.render-trigger-prod-g579-organ-spinal-brain; then
+            SOFTWARE_GL=1 QS='&res=0.6&aa=0&shadow=1024' FPS=24 node tools/capture.mjs video renders/out.mp4
+            ffmpeg -y -loglevel error -i renders/out.mp4 -c:v libx264 -profile:v high -level 4.2 -preset medium -crf 17 -pix_fmt yuv420p -r 24 -c:a aac -b:a 192k -movflags +faststart renders/g579-organ-spinal-brain.mp4
+            ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name,r_frame_rate -of default=noprint_wrappers=1 renders/g579-organ-spinal-brain.mp4
+          else
+            echo "sheet-only run (trigger lacks full)"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('videos/_prod100/g579-organ-spinal-brain/renders/g579-organ-spinal-brain.mp4') != ''
+        with:
+          name: prod-g579-organ-spinal-brain
+          path: videos/_prod100/g579-organ-spinal-brain/renders/g579-organ-spinal-brain.mp4
+          retention-days: 7
