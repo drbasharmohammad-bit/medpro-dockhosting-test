@@ -754,7 +754,10 @@ export function lifebuoy(x, y, s) {
 export function crampLeg(x, y, s, cramp = 0) {
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
   rr(-52, -260, 104, 330, 46); ctx.fillStyle = C.skin; ctx.fill();
+  ell(-30, -90, 40, 90, C.skin); // calf bulge
   ell(18, 92, 78, 30, C.skin);
+  for (const tx of [58, 82, 102]) circle(tx, 86, 13, C.skin); // toes
+  ctx.save(); ctx.globalAlpha = 0.35; ell(0, -190, 30, 16, C.skinShade); ctx.restore();
   if (cramp > 0) {
     ctx.save(); ctx.globalAlpha = cramp;
     ctx.beginPath(); ctx.moveTo(-30, -160); ctx.lineTo(26, -100); ctx.lineTo(-26, -40); ctx.lineTo(24, 20);
@@ -781,11 +784,19 @@ export function beanPot(x, y, s, steamT = 0) {
   ctx.restore();
 }
 
-/** single white bean. */
+/** single white bean (kidney shape, strong outline for light backgrounds). */
 export function bean(x, y, s, rot = 0) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
-  ell(0, 0, 62, 42, '#F7F4EE'); ctx.lineWidth = 6; ctx.strokeStyle = C.gumEdge; ctx.beginPath(); ctx.ellipse(0, 0, 62, 42, 0, 0, TAU); ctx.stroke();
-  ell(-14, -10, 20, 10, C.white, -0.3); circle(26, 4, 6, '#D8CFBB');
+  ctx.beginPath();
+  ctx.moveTo(-58, -6);
+  ctx.bezierCurveTo(-58, -40, -16, -52, 16, -40);
+  ctx.bezierCurveTo(52, -27, 66, 2, 50, 24);
+  ctx.bezierCurveTo(34, 46, -6, 50, -28, 36);
+  ctx.bezierCurveTo(-46, 25, -58, 12, -58, -6);
+  ctx.closePath();
+  ctx.fillStyle = '#FBF6E8'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = '#8A7A5A'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(6, -2, 20, 0.4, 2.4); ctx.strokeStyle = '#C9B98F'; ctx.lineWidth = 6; ctx.stroke();
+  ell(-16, -14, 18, 8, C.white, -0.3); circle(28, 8, 6, '#B9A678');
   ctx.restore();
 }
 

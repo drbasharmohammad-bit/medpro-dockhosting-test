@@ -72,7 +72,10 @@ export function buildShots() {
         for (let i = 0; i < 6; i++) {
           const u = (lt * 0.09 + i / 6) % 1;
           const [gx, gy] = gut.at(u);
-          K.chomper(gx, gy, 34, 0.3 + 0.35 * Math.abs(Math.sin(lt * 6 + i)), i % 2 === 0);
+          ctx.save(); ctx.translate(gx, gy); ctx.rotate(Math.sin(lt * 3 + i) * 0.4);
+          ctx.beginPath(); ctx.arc(0, 0, 34, 0.5 + 0.3 * Math.abs(Math.sin(lt * 6 + i)), Math.PI * 2 - 0.5 - 0.3 * Math.abs(Math.sin(lt * 6 + i))); ctx.lineTo(0, 0); ctx.closePath();
+          ctx.fillStyle = C.cyan; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.stroke();
+          ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(6, -16, 5, 0, Math.PI * 2); ctx.fill(); ctx.restore();
         }
         for (let i = 0; i < 8; i++) {
           const u = (lt * 0.07 + i / 8) % 1;
@@ -98,7 +101,7 @@ export function buildShots() {
     add({ id: 'S4', at: st, cam: [540, 780], note: 'soak bowl with moon; heroine asks, ؟ on ماء',
       draw(lt) {
         K.room();
-        K.soakBowl(400, 760, 1.15, eio(seg(lt, soak, soak + 1.0)) * 0.5);
+        K.soakBowl(400, 790, 1.5, eio(seg(lt, soak, soak + 1.0)) * 0.5);
         K.woman({ x: 810, y: 900, s: 1.0, eyes: 'wide', brow: 0.9, mouth: 'o', look: -1 });
         K.pill('نقع ليلي', 400, 320, 58, C.ink, C.yellow, lt > soak ? eob(seg(lt, soak, soak + 0.3)) : 0);
         if (lt > water) bigText('؟', 810, 340, 160, C.yellow, 0.1, eob(seg(lt, water, water + 0.25)));
@@ -112,11 +115,11 @@ export function buildShots() {
     add({ id: 'S5', at: st, cam: [540, 760], note: 'sugar dots leave beans on يقلل; clock speeds on الطهي',
       draw(lt) {
         bg();
-        K.soakBowl(420, 740, 1.2, eio(seg(lt, red, red + 1.2)));
-        K.stopwatch(810, 620, 0.7, lt * (lt > cook ? 9 : 3));
+        K.soakBowl(420, 740, 1.35, eio(seg(lt, red, red + 1.2)));
+        K.stopwatch(800, 500, 0.62, lt * (lt > cook ? 9 : 3));
         K.pill('سكريات أقل', 420, 330, 58, C.leaf, C.white, lt > red ? eob(seg(lt, red, red + 0.3)) : 0);
-        K.pill('طهي أسرع', 810, 920, 56, C.ink, C.yellow, lt > cook ? eob(seg(lt, cook, cook + 0.3)) : 0);
-        K.doctor({ x: 810, y: 1050, s: 0.55, mouth: 'smile' });
+        K.pill('طهي أسرع', 800, 800, 56, C.ink, C.yellow, lt > cook ? eob(seg(lt, cook, cook + 0.3)) : 0);
+        K.doctor({ x: 260, y: 1040, s: 0.55, mouth: 'smile' });
       } });
     cue(st, 'whoosh'); cue(st + red, 'sparkle', { dur: 1.0 }); cue(st + cook, 'tock', { gain: 0.8 });
   }
@@ -130,8 +133,8 @@ export function buildShots() {
         const fill = lt > week ? 4 : lt > grad ? 2 : 1;
         K.weekStrip(540, 420, 1.0, fill);
         const n = 2 + Math.floor(eio(seg(lt, grad, grad + 1.4)) * 5);
-        for (let i = 0; i < n; i++) K.bean(380 + (i % 4) * 110, 820 + Math.floor(i / 4) * 90, 0.8, i * 0.5);
-        K.woman({ x: 540, y: 1080, s: 0.75, eyes: 'wide', brow: 0.7, mouth: 'o' });
+        for (let i = 0; i < n; i++) K.bean(190 + (i % 3) * 140, 760 + Math.floor(i / 3) * 120, 1.0, i * 0.5);
+        K.woman({ x: 740, y: 1080, s: 0.72, eyes: 'wide', brow: 0.7, mouth: 'o', look: -1 });
         K.pill('أسبوع بعد أسبوع', 540, 640, 54, C.ink, C.white, lt > week ? eob(seg(lt, week, week + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + grad, 'pop'); cue(st + week, 'pop');
@@ -149,7 +152,10 @@ export function buildShots() {
         for (let i = 0; i < 6; i++) {
           const u = (lt * 0.06 + i / 6) % 1;
           const [gx, gy] = gut.at(u);
-          K.chomper(gx, gy, 30, 0.25 + 0.2 * Math.abs(Math.sin(lt * 4 + i)), i % 2 === 0);
+          ctx.save(); ctx.translate(gx, gy); ctx.rotate(Math.sin(lt * 2 + i) * 0.3);
+          ctx.beginPath(); ctx.arc(0, 0, 30, 0.4 + 0.2 * Math.abs(Math.sin(lt * 4 + i)), Math.PI * 2 - 0.4 - 0.2 * Math.abs(Math.sin(lt * 4 + i))); ctx.lineTo(0, 0); ctx.closePath();
+          ctx.fillStyle = C.cyan; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.stroke();
+          ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(5, -14, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.restore();
         }
         if (lt > feed) K.burst(540, 640, 2.2, clamp(1 - (lt - feed) * 1.1));
         K.tag('بكتيريا نافعة · Good bacteria', 540, 240, 540, 360, 48, lt > feed ? eob(seg(lt, feed, feed + 0.3)) : 0);
@@ -167,8 +173,8 @@ export function buildShots() {
         K.room();
         K.beanPlate(540, 600, 1.25);
         K.woman({ x: 540, y: 1120, s: 0.72, eyes: 'n', mouth: 'smile' });
-        K.pill('أرز', 300, 420, 54, C.ink, C.white, lt > rice ? eob(seg(lt, rice, rice + 0.3)) : 0);
-        K.pill('ليمون وبقدونس', 780, 420, 52, C.leaf, C.white, lt > lemon ? eob(seg(lt, lemon, lemon + 0.3)) : 0);
+        K.pill('أرز', 260, 540, 54, C.ink, C.white, lt > rice ? eob(seg(lt, rice, rice + 0.3)) : 0);
+        K.pill('ليمون وبقدونس', 800, 540, 52, C.leaf, C.white, lt > lemon ? eob(seg(lt, lemon, lemon + 0.3)) : 0);
         if (lt > lemon) K.burst(540, 640, 2, clamp(1 - (lt - lemon) * 1.2));
       } });
     cue(st, 'whoosh'); cue(st + rice, 'pop'); cue(st + lemon, 'sparkle', { dur: 0.8 });
@@ -216,7 +222,7 @@ export function buildShots() {
     add({ id: 'S11', at: st, cam: [540, 760], note: 'fact pills build under bean',
       draw(lt) {
         bg();
-        K.bean(540, 430, 1.6, Math.sin(lt * 2) * 0.08);
+        K.bean(540, 460, 2.1, Math.sin(lt * 2) * 0.08);
         facts.forEach(([txt, at], i) => {
           K.pill(txt, 540, 720 + i * 150, i === 2 ? 66 : 60, i === 2 ? C.leaf : C.ink, i === 2 ? C.white : C.yellow, lt > at ? eob(seg(lt, at, at + 0.3)) : 0);
         });
@@ -230,7 +236,7 @@ export function buildShots() {
     add({ id: 'S12', at: st, cam: [540, 760], zoom: 0.1, note: 'brand end card',
       draw(lt) {
         ctx.fillStyle = C.navy; ctx.fillRect(-300, -300, W + 600, H + 600);
-        K.bean(540, 500, 1.9, Math.sin(lt * 2) * 0.08);
+        K.bean(540, 500, 2.3, Math.sin(lt * 2) * 0.08);
         if (lt > sub) bigText('اشتركوا بالقناة', 540, 850, 118, C.yellow, 0, eob(seg(lt, sub, sub + 0.35)));
         if (lt > app) {
           bigText('تطبيق ميد برو', 540, 1000, 84, C.white, 0, eob(seg(lt, app, app + 0.3)));
