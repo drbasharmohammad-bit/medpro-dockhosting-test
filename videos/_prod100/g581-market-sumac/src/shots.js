@@ -127,7 +127,7 @@ export function buildShots() {
         K.tag('المعدة · STOMACH', 540, 250, 540, 760, 56, lt > stom ? eob(seg(lt, stom, stom + 0.3)) : 0);
         K.pill('رشة معتدلة', 540, 1120, 62, C.yellow, C.ink, lt > mod ? eob(seg(lt, mod, mod + 0.3)) : 0);
         if (lt > excess) K.pill('الإفراط يزعج', 540, 1010, 56, C.red, C.white, eob(seg(lt, excess, excess + 0.3)));
-        if (lt > stom) for (let i = 0; i < 3; i++) K.drop(430 + i * 110, 430 + Math.sin(lt * 3 + i) * 14, 0.55, C.red, 0.85);
+        if (lt > stom) for (let i = 0; i < 3; i++) K.drop(430 + i * 110, 700 + Math.sin(lt * 3 + i) * 14, 0.55, C.red, 0.85);
       } });
     cue(st, 'whoosh'); cue(st + mod, 'pop'); cue(st + excess, 'pop', { gain: 0.8 }); cue(st + stom, 'bubbles', { dur: 1.2, gain: 0.6 });
   }
@@ -139,7 +139,7 @@ export function buildShots() {
         bg();
         zaq(820, 930, 0.92, { eyes: 'wide', mouth: 'o', brow: 1, look: -1 });
         K.jarGlass(380, 820, 1.0, C.red, 0.62, false);
-        K.saltShaker(380, lerp(320, 470, eio(seg(lt, salt, salt + 0.4))), 0.95, clamp((lt - salt) * 2));
+        K.saltShaker(380, lerp(330, 510, eio(seg(lt, salt, salt + 0.4))), 0.95, clamp((lt - salt) * 2));
         K.pill('ملح كثير؟', 380, 1080, 62, C.ink, C.yellow, lt > salt ? eob(seg(lt, salt, salt + 0.3)) : 0);
         if (lt > keep) bigText('؟', 820, 390, 160, C.yellow, 0.08, eob(seg(lt, keep, keep + 0.25)));
       } });
@@ -155,8 +155,8 @@ export function buildShots() {
         K.jarGlass(640, 700, 1.05, C.red, 0.7, true);
         K.checkMark(640, 700, 1.1, lt > dry ? clamp((lt - dry) * 4) : 0);
         K.pill('جاف · DRY', 640, 1000, 54, C.ink, C.white, lt > dry ? eob(seg(lt, dry, dry + 0.3)) : 0);
-        if (lt > hum) { K.drop(880, 460, 0.9, C.cyan, 0.9); K.redX(880, 460, 0.42, clamp((lt - hum) * 4)); }
-        if (lt > heartW) K.heart(880, 760, 0.85, 0.5 + 0.5 * Math.sin(lt * 7));
+        if (lt > hum) { K.drop(845, 470, 0.85, C.cyan, 0.9); K.redX(845, 470, 0.36, clamp((lt - hum) * 4)); }
+        if (lt > heartW) K.heart(860, 720, 0.8, 0.5 + 0.5 * Math.sin(lt * 7));
         K.pill('ملح أقل', 880, 960, 56, C.red, C.white, lt > lessSalt ? eob(seg(lt, lessSalt, lessSalt + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + dry, 'pop'); cue(st + hum, 'slam', { gain: 0.6 }); cue(st + lessSalt, 'pop'); cue(st + heartW + 0.2, 'heartbeat', { gain: 0.7 });

@@ -62,9 +62,9 @@ export function buildShots() {
         bg();
         doctor(280, 920, 0.97, { mouth: 'flat', brow: 0.5 });
         K.pill('إدمان', 720, 360, 70, C.ink, C.yellow, eob(seg(lt, 0.15, 0.45)));
-        if (lt > no) { const p = seg(lt, no, no + 0.2); K.redX(720, 360, lerp(1.0, 0.48, eo(p)), clamp(p * 3)); }
+        if (lt > no) { const p = seg(lt, no, no + 0.2); K.redX(720, 360, lerp(0.85, 0.36, eo(p)), clamp(p * 3)); }
         K.fragranceBottle(620, 680, 0.9);
-        if (lt > some) K.pill('بعض المكونات', 740, 520, 54, C.ink, C.white, eob(seg(lt, some, some + 0.3)));
+        if (lt > some) K.pill('بعض المكونات', 740, 590, 54, C.ink, C.white, eob(seg(lt, some, some + 0.3)));
         K.lips(850, 690, 0.52, { dry: eio(seg(lt, frag, dryW + 0.4)) });
         K.pill('عطر يهيّج', 740, 920, 60, C.red, C.white, lt > frag ? eob(seg(lt, frag, frag + 0.3)) : 0);
         if (lt > dryW) K.pill('جفاف أكثر', 740, 1040, 56, C.ink, C.white, eob(seg(lt, dryW, dryW + 0.3)));
@@ -110,7 +110,7 @@ export function buildShots() {
         K.lipBalm(300, 560, 1.0, -0.1, 0.5); K.lipBalm(780, 560, 1.0, 0.1, 0.5);
         K.pill('بلا عطر', 300, 830, 58, C.leaf, C.white, lt > pick ? eob(seg(lt, pick, pick + 0.3)) : 0);
         K.pill('معطر', 780, 830, 58, C.red, C.white, lt > pick + 0.3 ? eob(seg(lt, pick + 0.3, pick + 0.6)) : 0);
-        if (lt > menth) { K.pill('وبلا منثول', 540, 300, 60, C.ink, C.yellow, eob(seg(lt, menth, menth + 0.3))); K.checkMark(300, 400, 0.85, clamp((lt - menth) * 4)); }
+        if (lt > menth) { K.pill('وبلا منثول', 540, 300, 60, C.ink, C.yellow, eob(seg(lt, menth, menth + 0.3))); K.checkMark(300, 350, 0.8, clamp((lt - menth) * 4)); }
       } });
     cue(st, 'whoosh'); cue(st + pick, 'pop'); cue(st + menth, 'pop');
   }
@@ -121,7 +121,7 @@ export function buildShots() {
       draw(lt) {
         bg();
         doctor(280, 920, 0.95, {});
-        K.jarGlass(620, 640, 0.95, '#F6C453', 0.8, true);
+        K.jarGlass(620, 640, 0.95, '#EFE3C8', 0.8, true);
         K.pill('فازلين · PETROLATUM', 620, 940, 46, C.ink, C.white, lt > vas ? eob(seg(lt, vas, vas + 0.3)) : 0);
         if (lt > wax) K.pill('أو شمع بسيط', 620, 1030, 54, C.ink, C.yellow, eob(seg(lt, wax, wax + 0.3)));
         if (lt > night) { bigText('☾', 860, 380, 150, C.yellow, 0, eob(seg(lt, night, night + 0.3))); K.pill('قبل النوم', 860, 520, 54, C.ink, C.yellow, eob(seg(lt, night, night + 0.3))); }
@@ -151,9 +151,9 @@ export function buildShots() {
         doctor(320, 910, 0.98, {});
         K.clinicCross(700, 420, 1.0, lt > see ? eob(seg(lt, see, see + 0.35)) : 0);
         K.pill('طبيب جلدية', 700, 640, 60, C.ink, C.white, lt > doc ? eob(seg(lt, doc, doc + 0.3)) : 0);
-        K.pill('التهاب', 620, 850, 58, C.red, C.white, lt > infl ? eob(seg(lt, infl, infl + 0.3)) : 0);
-        K.pill('نقص غذائي', 830, 850, 58, C.ink, C.yellow, lt > infl + 0.35 ? eob(seg(lt, infl + 0.35, infl + 0.65)) : 0);
-        if (lt > infl + 1.4) K.checkMark(700, 1020, 0.85, clamp((lt - infl - 1.4) * 4));
+        K.pill('التهاب', 700, 830, 58, C.red, C.white, lt > infl ? eob(seg(lt, infl, infl + 0.3)) : 0);
+        K.pill('نقص غذائي', 700, 950, 58, C.ink, C.yellow, lt > infl + 0.35 ? eob(seg(lt, infl + 0.35, infl + 0.65)) : 0);
+        if (lt > infl + 1.4) K.checkMark(700, 1060, 0.8, clamp((lt - infl - 1.4) * 4));
       } });
     cue(st, 'whoosh'); cue(st + see, 'pop'); cue(st + doc, 'pop', { gain: 0.7 }); cue(st + infl, 'pop', { gain: 0.8 });
   }
@@ -178,7 +178,7 @@ export function buildShots() {
     add({ id: 'S11', at: st, cam: [540, 760], note: 'fact pills build under balm',
       draw(lt) {
         bg();
-        K.lipBalm(540, 430, 1.05, 0, 0.6);
+        K.lipBalm(540, 420, 1.3, 0, 0.6);
         K.pill('مرطب الشفاه · LIP BALM', 540, 660, 48, C.pinkDark, C.white, eob(seg(lt, 0.15, 0.45)));
         facts.forEach(([txt, at], i) => K.pill(txt, 540, 800 + i * 135, 62, i === 0 ? C.leaf : C.ink, i === 0 ? C.white : C.yellow, lt > at ? eob(seg(lt, at, at + 0.3)) : 0));
       } });

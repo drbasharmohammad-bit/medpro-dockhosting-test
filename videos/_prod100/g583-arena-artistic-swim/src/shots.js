@@ -50,7 +50,7 @@ export function buildShots() {
         zaq(820, 760, 0.95, { mouth: 'smirk', brow: 0.4, look: -1 });
         K.pill('سهلة؟', 360, 300, 66, C.ink, C.yellow, lt > easy ? eob(seg(lt, easy, easy + 0.3)) : 0);
         if (lt > grace) bigText('؟', 820, 380, 170, C.yellow, 0.08, eob(seg(lt, grace, grace + 0.25)));
-        K.pill('ابتسامة فقط؟', 820, 1020, 56, C.ink, C.white, lt > grace ? eob(seg(lt, grace, grace + 0.3)) : 0);
+        K.pill('ابتسامة فقط؟', 730, 1140, 56, C.ink, C.white, lt > grace ? eob(seg(lt, grace, grace + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + easy, 'pop'); cue(st + grace, 'boing', { gain: 0.5 });
   }
@@ -66,7 +66,7 @@ export function buildShots() {
         ctx.fillStyle = C.cyan; ctx.globalAlpha = 0.5; ctx.fillRect(-300, 1010, W + 600, 14); ctx.globalAlpha = 1;
         K.pill('بلا لمس القاع', 540, 1100, 60, C.yellow, C.ink, lt > floorW ? eob(seg(lt, floorW, floorW + 0.3)) : 0);
         if (lt > scull + 1.4) K.burst(700, 700, 1.8, clamp(1 - (lt - scull - 1.4) * 1.2));
-        if (lt > floorW) K.redX(540, 1010, 0.5, clamp((lt - floorW) * 4));
+        if (lt > floorW) K.redX(270, 1010, 0.34, clamp((lt - floorW) * 4));
       } });
     cue(st, 'whoosh'); cue(st + under, 'pop', { gain: 0.7 }); cue(st + scull, 'slide', { dur: 1.0, gain: 0.5 }); cue(st + floorW, 'pop');
   }
@@ -185,11 +185,11 @@ export function buildShots() {
     add({ id: 'S12', at: st, cam: [540, 760], zoom: 0.1, note: 'brand end card with swimmer',
       draw(lt) {
         ctx.fillStyle = C.navy; ctx.fillRect(-300, -300, W + 600, H + 600);
-        K.swimmer(540, 560, 0.95, { kick: lt, armUp: 1 });
+        K.swimmer(540, 630, 0.95, { kick: lt, armUp: 1 });
         if (lt > sub) bigText('اشتركوا بالقناة', 540, 850, 118, C.yellow, 0, eob(seg(lt, sub, sub + 0.35)));
         if (lt > app) { bigText('تطبيق ميد برو', 540, 1000, 84, C.white, 0, eob(seg(lt, app, app + 0.3))); K.pill('الرابط بالبايو', 540, 1140, 60, C.yellow, C.ink, eob(seg(lt, app + 0.25, app + 0.55))); }
         if (lt > app + 1.2) K.burst(540, 420, 2.6, clamp(1 - (lt - app - 1.2) * 1.2));
-        K.pill('Med Pro', 540, 185, 56, C.yellow, C.ink, eob(seg(lt, 0.1, 0.45)));
+        K.pill('Med Pro', 540, 140, 56, C.yellow, C.ink, eob(seg(lt, 0.1, 0.45)));
       } });
     cue(st, 'whoosh'); cue(st + sub, 'pop'); cue(st + app, 'pop'); cue(st + app + 0.3, 'sparkle', { dur: 1.0, gain: 0.6 });
   }

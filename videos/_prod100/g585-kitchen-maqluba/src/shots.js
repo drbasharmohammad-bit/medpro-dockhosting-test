@@ -63,7 +63,7 @@ export function buildShots() {
         const fill = eio(seg(lt, cal, spoonW + 0.6));
         K.man({ x: 420, y: 830, s: 1.12, xray: true, pulse: fill, eyes: fill > 0.7 ? 'wide' : 'n', mouth: fill > 0.7 ? 'o' : 'flat', brow: fill });
         K.tag('المعدة · STOMACH', 420, 250, 420, 740, 54, eob(seg(lt, 0.2, 0.5)));
-        K.spoon(740, 520, 0.9, -0.6, false);
+        K.spoon(760, 610, 1.0, -0.9, false);
         if (lt > oil) { K.oilBottle(860, 380, 0.6, 0.5); K.pill('زيت قلي', 740, 640, 54, C.ink, C.yellow, eob(seg(lt, oil, oil + 0.3))); }
         K.pill('سعرات تتراكم', 740, 760, 60, C.red, C.white, lt > cal ? eob(seg(lt, cal, cal + 0.3)) : 0);
         if (lt > spoonW) for (let i = 0; i < 3; i++) K.pill('+' + (i + 1), 650 + i * 95, 900, 54, C.yellow, C.ink, eob(seg(lt, spoonW + i * 0.22, spoonW + i * 0.22 + 0.3)));
@@ -77,9 +77,9 @@ export function buildShots() {
       draw(lt) {
         bg();
         zaq(540, 980, 0.88, { eyes: 'wide', mouth: 'o', brow: 0.8 });
-        K.eggplant(300, 560, 1.0, 'grilled', -0.15); K.eggplant(780, 560, 1.0, 'fried', 0.15);
-        K.pill('شوي', 300, 830, 60, C.leaf, C.white, lt > grill ? eob(seg(lt, grill, grill + 0.3)) : 0);
-        K.pill('قلي عميق', 780, 830, 60, C.red, C.white, lt > fry ? eob(seg(lt, fry, fry + 0.3)) : 0);
+        K.eggplant(240, 430, 0.92, 'grilled', -0.15); K.eggplant(840, 430, 0.92, 'fried', 0.15);
+        K.pill('شوي', 240, 700, 60, C.leaf, C.white, lt > grill ? eob(seg(lt, grill, grill + 0.3)) : 0);
+        K.pill('قلي عميق', 840, 700, 60, C.red, C.white, lt > fry ? eob(seg(lt, fry, fry + 0.3)) : 0);
         if (lt > fry) { K.oilBottle(900, 340, 0.7, 0.6); bigText('؟', 540, 300, 170, C.yellow, 0.06, eob(seg(lt, fry, fry + 0.25))); }
       } });
     cue(st, 'whoosh'); cue(st + grill, 'sizzle', { dur: 1.0, gain: 0.5 }); cue(st + fry, 'boing', { gain: 0.5 });
@@ -123,7 +123,7 @@ export function buildShots() {
         gut.draw();
         const u = eio(seg(lt, cauli, fiber + 0.6));
         const [gx, gy, ga] = gut.at(u * 0.85);
-        K.eggplant(gx, gy, 0.42, 'grilled', ga);
+        K.eggplant(gx, gy, 0.68, 'grilled', ga);
         K.tag('الأمعاء · GUT', 540, 230, 540, 400, 54, eob(seg(lt, 0.2, 0.5)));
         K.pill('خضار أكثر', 540, 320, 56, C.leaf, C.white, lt > more ? eob(seg(lt, more, more + 0.3)) : 0);
         K.pill('ألياف · FIBER', 540, 1030, 56, C.yellow, C.ink, lt > fiber ? eob(seg(lt, fiber, fiber + 0.3)) : 0);
@@ -138,7 +138,7 @@ export function buildShots() {
       draw(lt) {
         K.room();
         zaq(540, 980, 0.86, { mouth: 'grin' });
-        K.maqlubaTower(540, 620, 0.85, { veg: 0.8, oil: 0.3 });
+        K.maqlubaTower(540, 450, 0.8, { veg: 0.8, oil: 0.3 });
         if (lt > yog) K.bowlSide(lerp(80, 240, eio(seg(lt, yog, yog + 0.4))), 820, 0.95, 'yogurt');
         if (lt > sal) K.bowlSide(lerp(1000, 840, eio(seg(lt, sal, sal + 0.4))), 820, 0.95, 'salad');
         K.pill('لبن', 240, 960, 56, C.ink, C.white, lt > yog ? eob(seg(lt, yog, yog + 0.3)) : 0);

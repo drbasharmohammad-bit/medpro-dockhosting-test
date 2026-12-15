@@ -61,10 +61,10 @@ export function buildShots() {
         K.xray(t);
         K.honeyJar(540, 680, 1.1, { xray: true });
         K.tag('داخل الجرة · INSIDE', 540, 240, 540, 430, 52, eob(seg(lt, 0.2, 0.5)));
-        if (lt > germs) for (let i = 0; i < 3; i++) { const bx = 300 + i * 240, by = 520 + Math.sin(lt * 5 + i * 2) * 26; K.microbe(bx, by, 0.85, C.leaf, 'sad'); K.redX(bx, by, 0.34, clamp((lt - germs) * 3)); }
+        if (lt > germs) for (const [bx, by0] of [[235, 610], [845, 610], [540, 315]]) { const by = by0 + Math.sin(lt * 5 + bx) * 22; K.microbe(bx, by, 0.8, C.leaf, 'sad'); K.redX(bx, by, 0.3, clamp((lt - germs) * 3)); }
         K.pill('رطوبة قليلة', 400, 1030, 56, C.yellow, C.ink, lt > moist ? eob(seg(lt, moist, moist + 0.3)) : 0);
         K.pill('+ حموضة', 680, 1030, 56, C.yellow, C.ink, lt > acid ? eob(seg(lt, acid, acid + 0.3)) : 0);
-        if (lt > sealed) K.checkMark(540, 380, 0.8, clamp((lt - sealed) * 4));
+        if (lt > sealed) K.checkMark(540, 905, 0.7, clamp((lt - sealed) * 4));
       } });
     cue(st, 'whoosh'); cue(st + moist, 'pop'); cue(st + acid, 'pop', { gain: 0.7 }); cue(st + germs, 'boing', { gain: 0.5 }); cue(st + sealed, 'pop', { gain: 0.8 });
   }
@@ -94,7 +94,7 @@ export function buildShots() {
         if (lt > ferm + 0.3) K.microbe(680, 620, 0.8, C.leaf, 'happy');
         K.pill('يتخمر!', 680, 990, 62, C.red, C.white, lt > ferm ? eob(seg(lt, ferm, ferm + 0.3)) : 0);
         if (lt > taste) K.pill('طعم يتغير', 680, 1090, 56, C.ink, C.yellow, eob(seg(lt, taste, taste + 0.3)));
-        if (lt > unfit) { K.pill('لا يعود صالحاً', 680, 340, 58, C.red, C.white, eob(seg(lt, unfit, unfit + 0.3))); K.warning(680, 460, 0.7); }
+        if (lt > unfit) { K.pill('لا يعود صالحاً', 680, 340, 58, C.red, C.white, eob(seg(lt, unfit, unfit + 0.3))); K.warning(875, 480, 0.7); }
         if (lt > taste + 1.3) K.burst(680, 640, 2.0, clamp(1 - (lt - taste - 1.3) * 1.3));
       } });
     cue(st, 'whoosh'); cue(st + ferm, 'bubbles', { dur: 1.4, gain: 0.6 }); cue(st + taste, 'pop'); cue(st + unfit, 'pop', { gain: 0.7 });
@@ -124,10 +124,10 @@ export function buildShots() {
         K.babyFace(400, 600, 1.1); K.honeyJar(680, 620, 0.72, {});
         if (lt > forb) { const p = seg(lt, forb, forb + 0.2); K.redX(540, 600, lerp(1.15, 0.62, eo(p)), clamp(p * 3)); }
         ctx.restore();
-        K.pill('ممنوع', 540, 880, 66, C.red, C.white, lt > forb ? eob(seg(lt, forb, forb + 0.3)) : 0);
-        K.pill('قبل عمر سنة', 540, 970, 58, C.ink, C.yellow, lt > year ? eob(seg(lt, year, year + 0.3)) : 0);
+        K.pill('ممنوع', 540, 845, 66, C.red, C.white, lt > forb ? eob(seg(lt, forb, forb + 0.3)) : 0);
+        K.pill('قبل عمر سنة', 540, 930, 58, C.ink, C.yellow, lt > year ? eob(seg(lt, year, year + 0.3)) : 0);
         if (lt > year + 1.2) K.burst(540, 600, 2.2, clamp(1 - (lt - year - 1.2) * 1.2));
-        if (lt > bot) { K.warning(540, 1030, 0.85); K.pill('بوتوليزم · BOTULISM', 540, 1160, 50, C.ink, C.yellow, eob(seg(lt, bot, bot + 0.3))); }
+        if (lt > bot) { K.warning(330, 1050, 0.75); K.pill('بوتوليزم · BOTULISM', 610, 1060, 48, C.ink, C.yellow, eob(seg(lt, bot, bot + 0.3))); }
       } });
     cue(st, 'whoosh'); cue(st + forb + 0.08, 'slam'); cue(st + year, 'pop', { gain: 0.7 }); cue(st + bot, 'alarm', { dur: 1.0, gain: 0.5 });
   }
@@ -162,7 +162,7 @@ export function buildShots() {
         K.pill('جاف ومظلم', 680, 920, 60, C.ink, C.white, lt > place ? eob(seg(lt, place, place + 0.3)) : 0);
         K.pill('درجة الغرفة', 680, 1010, 56, C.ink, C.yellow, lt > room ? eob(seg(lt, room, room + 0.3)) : 0);
         if (lt > room + 1.2) K.burst(680, 620, 2.0, clamp(1 - (lt - room - 1.2) * 1.2));
-        if (lt > spoonW) { K.spoon(880, 480, 0.7, 0.4, false); K.checkMark(880, 640, 0.75, clamp((lt - spoonW) * 4)); K.pill('ملعقة جافة', 880, 740, 52, C.leaf, C.white, eob(seg(lt, spoonW, spoonW + 0.3))); }
+        if (lt > spoonW) { K.spoon(845, 530, 0.7, 0.4, false); K.checkMark(845, 680, 0.7, clamp((lt - spoonW) * 4)); K.pill('ملعقة جافة', 845, 770, 52, C.leaf, C.white, eob(seg(lt, spoonW, spoonW + 0.3))); }
       } });
     cue(st, 'whoosh'); cue(st + place, 'pop'); cue(st + room, 'pop', { gain: 0.7 }); cue(st + spoonW, 'pop', { gain: 0.8 });
   }
@@ -176,7 +176,7 @@ export function buildShots() {
         K.honeyJar(380, 660, 0.95, { glow: 0.5 });
         K.calendar(380, 330, 0.42, '∞', 'YEARS');
         K.pill('تخزين صحيح', 380, 960, 60, C.leaf, C.white, lt > correct ? eob(seg(lt, correct, correct + 0.3)) : 0);
-        if (lt > caution) { K.babyFace(810, 430, 0.62); K.pill('حذر للرضع', 810, 560, 54, C.red, C.white, eob(seg(lt, caution, caution + 0.3))); }
+        if (lt > caution) { K.babyFace(630, 330, 0.55); K.pill('حذر للرضع', 630, 450, 54, C.red, C.white, eob(seg(lt, caution, caution + 0.3))); }
       } });
     cue(st, 'whoosh'); cue(st + lasts, 'pop'); cue(st + correct, 'pop', { gain: 0.7 }); cue(st + caution, 'pop', { gain: 0.8 });
   }

@@ -471,6 +471,7 @@ export function woman(o) {
 }
 
 
+
 // ═════════════════════════ GROUP C (g581–g585) ═════════════════════════
 // Flat topic props in the Inside Out look: flat fills, one darker shade, one light highlight.
 
@@ -660,8 +661,8 @@ export function honeyJar(x, y, s, o = {}) {
   ctx.fillStyle = C.white; ctx.globalAlpha = 0.3; ctx.fillRect(-126, -170, 36, 340); ctx.globalAlpha = 1;
   ctx.restore();
   rr(-184, -252, 368, 62, 18); ctx.fillStyle = C.red; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
-  circle(0, 40, 62, C.white); circle(0, 40, 62, 'rgba(0,0,0,0)');
-  ctx.fillStyle = '#B8860B'; ctx.font = '900 54px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('HONEY', 0, 42);
+  ell(0, 40, 98, 58, C.white);
+  ctx.fillStyle = '#B8860B'; ctx.font = '900 40px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('HONEY', 0, 42);
   ctx.restore();
 }
 export function microbe(x, y, s, color = C.leaf, mood = 'sad') {
@@ -719,6 +720,7 @@ export function potFlip(x, y, s, flip) {
   rr(-190, -120, 380, 240, 30); ctx.fillStyle = '#8A93A3'; ctx.fill(); ctx.lineWidth = 10; ctx.strokeStyle = C.ink; ctx.stroke();
   rr(-190, -120, 380, 54, [30, 30, 0, 0]); ctx.fillStyle = '#6E7686'; ctx.fill();
   rr(-230, -36, 44, 90, 16); ctx.fillStyle = C.ink; ctx.fill(); rr(186, -36, 44, 90, 16); ctx.fill();
+  ell(0, -122, 190, 26, '#A7AFBE'); ell(0, -122, 150, 18, '#6E7686'); circle(0, -148, 20, C.ink); rr(-190, 96, 380, 24, 10); ctx.fillStyle = '#6E7686'; ctx.fill();
   if (flip > 0.45) { ell(0, 128, 178, 30, '#F3E9D2'); ell(0, 140, 160, 24, '#6A3D7A'); }
   ctx.restore();
   ctx.restore();
