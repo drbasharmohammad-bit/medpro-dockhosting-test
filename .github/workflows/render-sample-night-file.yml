@@ -1,0 +1,55 @@
+name: render-sample-night-file
+on:
+  push:
+    branches: [render-medpro]
+    paths: [".render-trigger-sample-night-file"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: render-medpro
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install ffmpeg + chrome deps
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg chromium-browser || sudo apt-get install -y -qq ffmpeg chromium
+          which chromium chromium-browser google-chrome 2>/dev/null; ls /usr/bin | grep -i chrom || true
+      - name: Python deps
+        run: pip install -q numpy scipy
+      - name: Capture check + cues + mix
+        working-directory: videos/_samples/night-file
+        env:
+          SOFTWARE_GL: "1"
+          QS: "&res=0.6&aa=0&shadow=1024"
+          FPS: "24"
+        run: |
+          export CHROME=$(which chromium || which chromium-browser || which google-chrome)
+          echo "CHROME=$CHROME"
+          node tools/capture.mjs check
+          node tools/capture.mjs cues
+          python3 tools/mix.py .
+      - name: Render video (software GL)
+        working-directory: videos/_samples/night-file
+        env:
+          SOFTWARE_GL: "1"
+          QS: "&res=0.6&aa=0&shadow=1024"
+          FPS: "24"
+        run: |
+          export CHROME=$(which chromium || which chromium-browser || which google-chrome)
+          node tools/capture.mjs video renders/night-file-raw.mp4
+      - name: Final encode CRF17
+        run: |
+          mkdir -p renders
+          ffmpeg -y -loglevel error -i "videos/_samples/night-file/renders/night-file-raw.mp4" -vf scale=1080:1920:flags=lanczos -r 24 -c:v libx264 -profile:v high -level 4.2 -preset medium -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "renders/night-file-sample.mp4"
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name -of default=noprint_wrappers=1 "renders/night-file-sample.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: night-file-sample
+          path: renders/night-file-sample.mp4
+          retention-days: 7
