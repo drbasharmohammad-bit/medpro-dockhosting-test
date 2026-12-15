@@ -15,7 +15,7 @@ jobs:
         run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
       - name: Install f5-tts (CPU)
         run: |
-          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "torch==2.5.1" "torchaudio==2.5.1" --index-url https://download.pytorch.org/whl/cpu
           pip install -q f5-tts
       - name: Download Habibi MSA weights
         run: |
