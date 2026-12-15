@@ -1,0 +1,79 @@
+name: render-medpro-casebatch2
+on:
+  push:
+    branches: [render-medpro]
+    paths: [".render-trigger-casebatch2"]
+permissions:
+  contents: read
+jobs:
+  casebatch2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        video:
+          - c021-case-topic021
+          - c022-case-topic022
+          - c023-case-topic023
+          - c024-case-topic024
+          - c025-case-topic025
+          - c026-case-topic026
+          - c027-case-topic027
+          - c028-case-topic028
+          - c029-case-topic029
+          - c030-case-topic030
+          - c031-case-topic031
+          - c032-case-topic032
+          - c033-case-topic033
+          - c034-case-topic034
+          - c035-case-topic035
+          - c036-case-topic036
+          - c037-case-topic037
+          - c038-case-topic038
+          - c039-case-topic039
+          - c040-case-topic040
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: render-medpro
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ffmpeg and prep deps
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q edge-tts numpy
+      - name: Prep voiceover and timings
+        working-directory: videos/_prompt58
+        run: |
+          python3 pipeline/prep.py "projects/${{ matrix.video }}"
+          python3 pipeline/analyze_audio.py "projects/${{ matrix.video }}"
+      - name: Render prompt-to-motion pipeline
+        working-directory: videos/_prompt58
+        env:
+          STEP: "14"
+          FPS: "30"
+          SCALE: "1"
+          CRF: "21"
+        run: |
+          export CHROME_PATH="$(which google-chrome || which chromium || which chromium-browser)"
+          echo "chrome $CHROME_PATH"; "$CHROME_PATH" --version || true
+          (cd app && bun install --no-summary)
+          bash pipeline/render.sh "projects/${{ matrix.video }}" || { cat "projects/${{ matrix.video }}/out/chunks/log_0.txt" || true; exit 1; }
+      - name: Mux voice and verify
+        working-directory: videos/_prompt58
+        run: |
+          P="projects/${{ matrix.video }}"
+          (cd "$P/out/chunks" && ls c*.mp4 | sed "s/^/file '/;s/$/'/" > list.txt)
+          ffmpeg -v error -y -f concat -safe 0 -i "$P/out/chunks/list.txt" -c copy "$P/out/picture.mp4"
+          mkdir -p ../../renders
+          ffmpeg -y -loglevel error -i "$P/out/picture.mp4" -i "$P/audio/voiceover.mp3" -map 0:v -map 1:a -vf scale=1080:1920:flags=lanczos -r 30 -c:v libx264 -profile:v high -level 4.2 -preset medium -crf 21 -maxrate 5M -bufsize 10M -pix_fmt yuv420p -c:a aac -b:a 160k -shortest -movflags +faststart "../../renders/${{ matrix.video }}.mp4"
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name -of default=noprint_wrappers=1 "../../renders/${{ matrix.video }}.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.video }}
+          path: renders/${{ matrix.video }}.mp4
+          retention-days: 7
