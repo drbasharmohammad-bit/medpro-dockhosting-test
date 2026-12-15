@@ -120,7 +120,7 @@ export function buildShots() {
           circle(lerp(880, 380 + rnd(i * 3) * 90, u), lerp(360, 600 + rnd(i * 5) * 130, u) + Math.sin(lt * 4 + i) * 10, 10 + rnd(i) * 7, '#9BC53D');
         }
         doctor(800, 950, 0.98, { look: -1 });
-        gavel(800, 560, 0.8, -0.5 + Math.sin(lt * 2.4) * 0.12);
+        gavel(885, 415, 0.68, -0.5 + Math.sin(lt * 2.4) * 0.12);
         K.tag('الفطريات · Fungi', 360, 320, 360, 520, 54, lt > fungi ? eob(seg(lt, fungi, fungi + 0.3)) : 0);
         K.pill('يهيج الجلد', 540, 1180, 58, C.red, C.white, lt > lng ? eob(seg(lt, lng, lng + 0.3)) : 0);
       } });
@@ -150,12 +150,12 @@ export function buildShots() {
     add({ id: 'S3', at: st, cam: [540, 740], note: 'dark shoe interior, three condition pills, fungus grows',
       draw(lt) {
         fillAll('#241A12');
-        footTop(540, 780, 1.5, eio(seg(lt, ath, ath + 0.7)));
-        sock(540, 780, 1.9, 1, 0, 'rgba(127,178,229,0.35)');
+        sock(540, 800, 1.9, 1, 0, 'rgba(127,178,229,0.3)');
+        footTop(540, 760, 1.5, eio(seg(lt, ath, ath + 0.7)));
         K.pill('رطوبة', 270, 360, 60, C.ink, C.cyan, lt > moist ? eob(seg(lt, moist, moist + 0.3)) : 0);
         K.pill('دفء', 540, 320, 60, C.ink, C.yellow, lt > warm ? eob(seg(lt, warm, warm + 0.3)) : 0);
         K.pill('ظلام', 810, 360, 60, C.white, C.ink, lt > dark ? eob(seg(lt, dark, dark + 0.3)) : 0);
-        K.tag("قدم الرياضي · Athlete's Foot", 540, 1170, 540, 1000, 48, lt > ath ? eob(seg(lt, ath, ath + 0.3)) : 0);
+        K.tag("قدم الرياضي · Athlete's Foot", 540, 1170, 540, 980, 48, lt > ath ? eob(seg(lt, ath, ath + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + moist, 'pop'); cue(st + warm, 'pop', { gain: 0.7 }); cue(st + dark, 'pop', { gain: 0.7 }); cue(st + ath, 'plop', { gain: 0.6 });
   }
@@ -225,7 +225,7 @@ export function buildShots() {
         shoe(540, 860, 1.3, 1 - eio(seg(lt, air, air + 1.2)));
         const sk = eob(seg(lt, spare, spare + 0.4));
         if (sk > 0) shoe(810, 1080, 0.95 * sk, 0, 0.06);
-        K.tag('حذاء بديل · Spare Shoes', 810, 880, 810, 1030, 48, lt > spare ? eob(seg(lt, spare, spare + 0.3)) : 0);
+        K.tag('حذاء بديل · Spare Shoes', 730, 880, 800, 1030, 44, lt > spare ? eob(seg(lt, spare, spare + 0.3)) : 0);
         K.pill('تجفيف بالهواء يوماً كاملاً', 430, 1170, 54, C.ink, C.white, lt > air ? eob(seg(lt, air, air + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + air, 'slide', { dur: 1, gain: 0.5 }); cue(st + spare, 'pop');
@@ -297,7 +297,7 @@ export function buildShots() {
       draw(lt) {
         bg();
         doctor(540, 1000, 0.92, { arm: K.ARM.point, look: 0 });
-        gavel(790, 560, 0.85, -0.4 + Math.sin(lt * 2) * 0.1);
+        gavel(885, 415, 0.7, -0.4 + Math.sin(lt * 2) * 0.1);
         sock(300, 600, 1.05, 1);
         ctx.save(); ctx.translate(300, 600);
         for (let i = 0; i < 5; i++) line([[-70, -190], [-70 + Math.cos(i * 1.26) * 6, -190]], C.ink, 4);
