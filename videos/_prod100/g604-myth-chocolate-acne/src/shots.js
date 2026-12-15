@@ -129,10 +129,10 @@ export function buildShots() {
     add({ id: 'S3', at: st, cam: [540, 760], note: 'hormones/oil/bacteria/genes icons on their words',
       draw(lt) {
         bg();
-        K.man({ x: 540, y: 1100, s: 0.85, arm: K.ARM.point, finger: 0.15, mouth: 'smile' });
+        K.man({ x: 540, y: 1210, s: 0.68, arm: K.ARM.point, finger: 0.15, mouth: 'smile' });
         const cells = [
-          [250, 520, hor, 'هرمونات · Hormones'], [540, 520, hor + 0.45, 'دهون جلد · Skin oil'],
-          [830, 520, bac, 'بكتيريا · Bacteria'], [540, 850, gen, 'وراثة · Genetics'],
+          [280, 470, hor, 'هرمونات · Hormones'], [800, 470, hor + 0.45, 'دهون جلد · Skin oil'],
+          [280, 790, bac, 'بكتيريا · Bacteria'], [800, 790, gen, 'وراثة · Genetics'],
         ];
         cells.forEach(([x, y, at, txt], i) => {
           if (lt <= at) return;
@@ -175,11 +175,11 @@ export function buildShots() {
         rr(600, 460, 140, 340, 24); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
         const h = lerp(90, 250, rise); rr(600, 800 - h, 140, h, 18); ctx.fillStyle = C.red; ctx.fill();
         K.pill('الالتهاب · Inflammation', 670, 390, 44, C.ink, C.white, lt > inf ? eob(seg(lt, inf, inf + 0.3)) : 0);
-        if (lt > some) { face(880, 620, 0.7, 2, lt, 'flat'); K.pill('عند البعض · For some', 880, 800, 44, C.ink, C.white, eob(seg(lt, some, some + 0.3))); }
+        if (lt > some) { face(890, 450, 0.55, 2, lt, 'flat'); K.pill('عند البعض · For some', 890, 570, 42, C.ink, C.white, eob(seg(lt, some, some + 0.3))); }
         if (lt > per) {
-          rr(800, 560, 180, 240, 16); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke();
-          ctx.strokeStyle = C.shirt; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(820, 740); ctx.lineTo(860, 660); ctx.lineTo(900, 700); ctx.lineTo(950, 600); ctx.stroke();
-          K.pill('نمطك الشخصي · Your pattern', 890, 860, 42, C.ink, C.yellow, eob(seg(lt, per, per + 0.3)));
+          rr(810, 640, 170, 220, 16); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke();
+          ctx.strokeStyle = C.shirt; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(830, 800); ctx.lineTo(865, 720); ctx.lineTo(900, 760); ctx.lineTo(950, 680); ctx.stroke();
+          K.pill('نمطك الشخصي · Your pattern', 895, 930, 42, C.ink, C.yellow, eob(seg(lt, per, per + 0.3)));
         }
       } });
     cue(st, 'whoosh'); cue(st + inf, 'slide', { dur: 0.9 }); cue(st + per, 'pop');
@@ -225,15 +225,15 @@ export function buildShots() {
     add({ id: 'S8', at: st, cam: [540, 760], note: 'wash/cream/clinic icons on their words',
       draw(lt) {
         bg();
-        K.woman({ x: 540, y: 1080, s: 0.85, mouth: 'smile' });
+        K.woman({ x: 540, y: 1120, s: 0.8, mouth: 'smile' });
         const items = [[250, gen, 'غسل لطيف'], [540, top, 'علاج موضعي'], [830, derm, 'طبيب جلدية']];
         items.forEach(([x, at, txt], i) => {
           if (lt <= at) return;
           const p = eob(seg(lt, at, at + 0.35));
-          if (i === 0) { face(x, 620, 0.85 * p, 1, lt, 'smile'); for (let k = 0; k < 6; k++) { const ph = (lt * 0.9 + k * 0.16) % 1; ctx.globalAlpha = 0.8 * (1 - ph); ctx.beginPath(); ctx.arc(x - 70 + k * 26, 560 - ph * 90, 11, 0, TAU); ctx.strokeStyle = C.white; ctx.lineWidth = 5; ctx.stroke(); } ctx.globalAlpha = 1; }
-          if (i === 1) { rr(x - 55 * p, 520, 110 * p, 220 * p, 20); ctx.fillStyle = C.sky; ctx.fill(); rr(x - 34 * p, 470, 68 * p, 56 * p, 10); ctx.fillStyle = C.shirt; ctx.fill(); ell(x, 500, 26 * p, 14 * p, C.white); }
-          if (i === 2) K.clinicCross(x, 620, 1.05 * p, 1);
-          K.pill(txt, x, 880, 48, C.ink, C.yellow, p);
+          if (i === 0) { face(x, 560, 0.85 * p, 1, lt, 'smile'); for (let k = 0; k < 6; k++) { const ph = (lt * 0.9 + k * 0.16) % 1; ctx.globalAlpha = 0.8 * (1 - ph); ctx.beginPath(); ctx.arc(x - 70 + k * 26, 500 - ph * 90, 11, 0, TAU); ctx.strokeStyle = C.white; ctx.lineWidth = 5; ctx.stroke(); } ctx.globalAlpha = 1; }
+          if (i === 1) { rr(x - 55 * p, 460, 110 * p, 200 * p, 20); ctx.fillStyle = C.sky; ctx.fill(); rr(x - 34 * p, 410, 68 * p, 56 * p, 10); ctx.fillStyle = C.shirt; ctx.fill(); ell(x, 440, 26 * p, 14 * p, C.white); }
+          if (i === 2) K.clinicCross(x, 560, 1.05 * p, 1);
+          K.pill(txt, x, 830, 48, C.ink, C.yellow, p);
         });
       } });
     cue(st, 'whoosh'); cue(st + gen, 'bubbles', { dur: 0.8 }); cue(st + top, 'pop'); cue(st + derm, 'pop');
