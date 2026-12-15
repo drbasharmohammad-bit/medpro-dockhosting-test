@@ -15,7 +15,7 @@ jobs:
           python-version: "3.12"
       - name: Install deps
         run: |
-          pip install -q edge-tts faster-whisper soundfile "transformers>=4.44,<5" torch --index-url https://download.pytorch.org/whl/cpu || pip install -q edge-tts faster-whisper soundfile "transformers>=4.44,<5" torch
+          pip install -q edge-tts "faster-whisper==1.1.1" "av==12.3.0" soundfile "transformers>=4.44,<5" torch --index-url https://download.pytorch.org/whl/cpu || pip install -q edge-tts "faster-whisper==1.1.1" "av==12.3.0" soundfile "transformers>=4.44,<5" torch
       - name: Generate edge-tts (fixed text)
         run: python voice-test/scripts/gen_edge.py
       - name: Generate tiny-voca-arabic (comparison, best effort)
