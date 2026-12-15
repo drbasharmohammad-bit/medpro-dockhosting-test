@@ -22,7 +22,7 @@ export function buildShots() {
       for (let i = 0; i < 3; i++) { const ph = (lt * 0.6 + i * 0.3 + dx) % 1; ctx.globalAlpha = 0.7 * (1 - ph); ctx.beginPath(); ctx.arc(dx - 20 + i * 18, 55 - ph * 45, 6, 0, TAU); ctx.strokeStyle = C.white; ctx.lineWidth = 4; ctx.stroke(); }
       ctx.globalAlpha = 1;
     }
-    ctx.save(); ctx.translate(-170, -40); ctx.rotate(-0.9); rr(0, -26, 340, 52, 24); ctx.fillStyle = C.shirt; ctx.fill(); ctx.restore();
+    ctx.save(); ctx.translate(-170, -40); ctx.rotate(-0.5); rr(0, -22, 300, 44, 20); ctx.fillStyle = C.shirt; ctx.fill(); ctx.restore();
     ctx.restore();
   }
   function bottle(x, y, s, fill = 1) {
@@ -134,7 +134,7 @@ export function buildShots() {
         faucet(620, 480, 1.0, 1, lt);
         if (lt > no) K.redX(620, 560, 0.5 * eob(seg(lt, no, no + 0.22)), 1);
         eye(700, 920, 1.05 * eob(seg(lt, wat, wat + 0.35)), lt > cor ? 0.5 : 0, lt > ger ? Math.floor(eio(seg(lt, ger, ger + 1.0)) * 6) : 0, lt, true);
-        K.tag('القرنية · Cornea', 700, 640, 700, 800, 54, lt > cor ? eob(seg(lt, cor, cor + 0.3)) : 0);
+        K.tag('القرنية · Cornea', 780, 590, 720, 830, 54, lt > cor ? eob(seg(lt, cor, cor + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + no, 'slam'); cue(st + cor, 'alarm', { dur: 0.8, gain: 0.5 });
   }
@@ -197,12 +197,12 @@ export function buildShots() {
     add({ id: 'S7', at: st, cam: [540, 760], note: 'soap/dry/rub icons land on their words',
       draw(lt) {
         bg();
-        K.man({ x: 230, y: 1040, s: 0.82, mouth: 'smile', look: 1 });
-        const steps = [[250, soap, 'ماء وصابون'], [540, dry, 'تجفيف'], [830, rub, 'فرك لطيف']];
+        K.man({ x: 180, y: 1180, s: 0.72, mouth: 'smile', look: 1 });
+        const steps = [[280, soap, 'ماء وصابون'], [560, dry, 'تجفيف'], [840, rub, 'فرك لطيف']];
         steps.forEach(([x, at, txt], i) => {
           if (lt <= at) return;
           const p = eob(seg(lt, at, at + 0.35));
-          if (i === 0) hands(x, 660, 1.0 * p, lt, 1);
+          if (i === 0) hands(x, 620, 1.0 * p, lt, 1);
           if (i === 1) { rr(x - 110 * p, 560, 220 * p, 200 * p, 24); ctx.fillStyle = C.pinkLight; ctx.fill(); ctx.strokeStyle = C.pinkDark; ctx.lineWidth = 6; ctx.stroke(); for (let k = 0; k < 3; k++) line([[x - 80, 610 + k * 50], [x + 80, 610 + k * 50]], C.pink, 8); }
           if (i === 2) { lensCase(x, 700, 0.95 * p, 0, lt); circle(x + Math.sin(lt * 6) * 24, 640, 26, C.skin); }
           K.pill(txt, x, 950, 50, C.ink, C.yellow, p);
@@ -220,8 +220,8 @@ export function buildShots() {
       draw(lt) {
         bg();
         const r = eio(seg(lt, red, red + 0.8));
-        eye(540, 680 + bob(lt, 5), 1.5, r * (0.85 + 0.15 * Math.sin(lt * 6)), 0, lt, true);
-        K.woman({ x: 540, y: 1120, s: 0.75, eyes: 'wide', brow: 1, mouth: 'o', frown: true });
+        eye(540, 590 + bob(lt, 5), 1.45, r * (0.85 + 0.15 * Math.sin(lt * 6)), 0, lt, true);
+        K.woman({ x: 540, y: 1180, s: 0.7, eyes: 'wide', brow: 1, mouth: 'o', frown: true });
         if (lt > pain) { K.burst(820, 520, 2.4, clamp(1 - (lt - pain) * 1.1)); K.warning(250, 500, eob(seg(lt, pain, pain + 0.3))); }
         K.tag('عين حمراء · Red eye', 540, 330, 540, 500, 54, lt > red ? eob(seg(lt, red, red + 0.3)) : 0);
       } });
@@ -237,8 +237,8 @@ export function buildShots() {
         const out = eio(seg(lt, now, now + 0.7));
         eye(430, 700, 1.3, 1 - out * 0.6, 0, lt, out < 0.5);
         if (out > 0) { ctx.save(); ctx.translate(430 + out * 300, 700 - out * 160); ctx.beginPath(); ctx.arc(0, 0, 70, 0, TAU); ctx.strokeStyle = C.cyan; ctx.lineWidth = 12; ctx.stroke(); ctx.restore(); }
-        K.clinicCross(830, 520, 1.0, lt > doc ? eob(seg(lt, doc, doc + 0.35)) : 0);
-        K.man({ x: 830, y: 960, s: 0.9, arm: K.ARM.point, finger: 0.1, brow: 0.8, mouth: 'flat', look: -1 });
+        K.clinicCross(830, 430, 0.95, lt > doc ? eob(seg(lt, doc, doc + 0.35)) : 0);
+        K.man({ x: 830, y: 1010, s: 0.88, arm: K.ARM.point, finger: 0.1, brow: 0.8, mouth: 'flat', look: -1 });
         K.pill('نفس اليوم · Same day', 430, 1010, 56, C.red, C.white, lt > today ? eob(seg(lt, today, today + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + now, 'pop'); cue(st + doc, 'pop'); cue(st + today, 'slam', { gain: 0.6 });
@@ -250,9 +250,9 @@ export function buildShots() {
     add({ id: 'S10', at: st, cam: [540, 760], note: 'clear eye sparkles on سليمة, tap X on أبدا',
       draw(lt) {
         K.room();
-        eye(430, 680 + bob(lt, 5), 1.35, 0, 0, lt, true);
-        if (lt > ok) K.burst(430, 680, 2.2, clamp(1 - (lt - ok) * 1.0));
-        K.woman({ x: 430, y: 1100, s: 0.78, mouth: 'grin', eyes: 'closed' });
+        eye(430, 590 + bob(lt, 5), 1.3, 0, 0, lt, true);
+        if (lt > ok) K.burst(430, 590, 2.2, clamp(1 - (lt - ok) * 1.0));
+        K.woman({ x: 430, y: 1150, s: 0.74, mouth: 'grin', eyes: 'closed' });
         faucet(820, 600, 1.0, 0.4, lt);
         if (lt > never) K.redX(820, 680, 0.5 * eob(seg(lt, never, never + 0.22)), 1);
         K.pill('لا ماء صنبور أبداً · Never tap water', 540, 350, 50, C.ink, C.yellow, lt > never ? eob(seg(lt, never, never + 0.3)) : 0);
@@ -267,7 +267,7 @@ export function buildShots() {
     add({ id: 'S11', at: st, cam: [540, 760], note: 'three summary pills on their words',
       draw(lt) {
         bg();
-        eye(540, 420 + bob(lt), 1.0, 0, 0, lt, true);
+        eye(540, 450 + bob(lt), 1.2, 0, 0, lt, true);
         facts.forEach(([txt, at], i) => {
           const last = i === 2;
           K.pill(txt, 540, 720 + i * 145, last ? 66 : 62, last ? C.red : C.ink, last ? C.white : C.yellow, lt > at ? eob(seg(lt, at, at + 0.3)) : 0);
