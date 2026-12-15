@@ -1,0 +1,35 @@
+name: Medical voice test (tashkeel + ASR gate)
+on:
+  workflow_dispatch:
+jobs:
+  voice-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: |
+          pip install -q edge-tts faster-whisper soundfile "transformers>=4.44,<5" torch --index-url https://download.pytorch.org/whl/cpu || pip install -q edge-tts faster-whisper soundfile "transformers>=4.44,<5" torch
+      - name: Generate edge-tts (fixed text)
+        run: python voice-test/scripts/gen_edge.py
+      - name: Generate tiny-voca-arabic (comparison, best effort)
+        run: python voice-test/scripts/gen_voca.py
+      - name: ASR gate on edge output
+        run: python voice-test/scripts/asr_gate.py voice-test/out/edge || true
+      - name: ASR gate on voca output
+        run: |
+          if ls voice-test/out/voca/*.wav >/dev/null 2>&1; then
+            for f in voice-test/out/voca/*.wav; do ffmpeg -y -v error -i "$f" "${f%.wav}.mp3"; done
+            python voice-test/scripts/asr_gate.py voice-test/out/voca || true
+          else
+            echo "no voca output"
+          fi
+      - name: Upload voices + reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: medical-voice-test
+          path: voice-test/out/
+          retention-days: 30
