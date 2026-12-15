@@ -203,9 +203,9 @@ export function buildShots() {
         if (v3 > 0) { ctx.save(); ctx.translate(830, 640); ctx.scale(v3, v3);
           armMuscle(0, 30, 0.62, 0.6); rr(-70, -66, 140, 76, 20); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.cyan; ctx.stroke();
           circle(0, -28, 12, C.cyan); ctx.restore(); }
-        K.pill('لقاحات · Vaccines', 270, 380, 46, C.ink, C.white, lt > vac ? eob(seg(lt, vac, vac + 0.3)) : 0);
-        K.pill('أنسيولين · Insulin', 560, 380, 46, C.ink, C.white, lt > ins ? eob(seg(lt, ins, ins + 0.3)) : 0);
-        K.pill('تخدير موضعي', 830, 380, 48, C.ink, C.white, lt > loc ? eob(seg(lt, loc, loc + 0.3)) : 0);
+        K.pill('لقاحات · Vaccines', 255, 380, 38, C.ink, C.white, lt > vac ? eob(seg(lt, vac, vac + 0.3)) : 0);
+        K.pill('أنسيولين · Insulin', 550, 380, 38, C.ink, C.white, lt > ins ? eob(seg(lt, ins, ins + 0.3)) : 0);
+        K.pill('تخدير موضعي', 835, 380, 42, C.ink, C.white, lt > loc ? eob(seg(lt, loc, loc + 0.3)) : 0);
         K.pill('كلها بالحقنة', 540, 1180, 58, C.ink, C.yellow, lt > loc + 0.4 ? eob(seg(lt, loc + 0.4, loc + 0.7)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + vac, 'pop'); cue(st + ins, 'pop', { gain: 0.7 }); cue(st + loc, 'pop', { gain: 0.7 });
@@ -315,11 +315,11 @@ export function buildShots() {
         ctx.fillStyle = '#EFE3CC'; ctx.fillRect(-300, -300, W / 2 + 300, H + 600);
         ctx.fillStyle = '#EAF6FB'; ctx.fillRect(W / 2, -300, W / 2 + 300, H + 600);
         K.woman({ x: 260, y: 950, s: 0.85, eyes: 'n', mouth: 'smile' });
-        syringeOld(260, 560, 0.9, -0.08);
+        syringeOld(185, 430, 0.72, -0.08);
         doctor(800, 950, 0.9, { look: -1 });
-        syringeNew(800, 560, 1.0, 0.08, 0.5, true);
+        syringeNew(875, 430, 0.8, 0.08, 0.5, true);
         const ak = eio(seg(lt, time, time + 0.7));
-        K.arrow(540, 560, 260 * ak, 0, ak);
+        K.arrow(540, 430, 260 * ak, 0, ak);
         K.pill('دواء فم', 260, 330, 56, C.ink, C.white, lt > time ? eob(seg(lt, time, time + 0.3)) : 0);
         K.pill('جرعة دقيقة', 800, 330, 56, C.ink, C.cyan, lt > prec ? eob(seg(lt, prec, prec + 0.3)) : 0);
         K.pill('لقاء عبر الزمن', 540, 1180, 60, C.ink, C.yellow, lt > prec + 0.3 ? eob(seg(lt, prec + 0.3, prec + 0.6)) : 0);
