@@ -128,9 +128,9 @@ export function buildShots() {
         K.room();
         K.woman({ x: 540, y: 880, s: 1.05, eyes: 'n', brow: 0.1, mouth: 'smile' });
         K.tears(540, 580, 0.9, 0.55, t);
-        K.heart(540, 380, 0.6, 0.5 + 0.5 * Math.sin(t * 4));
+        K.heart(845, 430, 0.6, 0.5 + 0.5 * Math.sin(t * 4));
         K.pill('دموع صادقة', 540, 1120, 66, C.ink, C.yellow, lt > dm ? eob(seg(lt, dm, dm + 0.3)) : 0);
-        if (lt > dm) K.burst(540, 380, 2.2, clamp(1 - (lt - dm) * 1.2));
+        if (lt > dm) K.burst(845, 430, 2.2, clamp(1 - (lt - dm) * 1.2));
       } });
     cue(st, 'whoosh'); cue(st + dm, 'sparkle', { dur: 0.9, gain: 0.6 }); }
 
