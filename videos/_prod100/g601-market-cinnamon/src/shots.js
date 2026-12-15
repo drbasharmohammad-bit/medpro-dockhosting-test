@@ -166,14 +166,14 @@ export function buildShots() {
     add({ id: 'S4', at: st, cam: [540, 770], note: 'oats/coffee/apple appear on their words',
       draw(lt) {
         bg();
-        K.woman({ x: 540, y: 1050, s: 0.92, arm: K.ARM.point, finger: 0.2, mouth: 'smile' });
+        K.woman({ x: 540, y: 1140, s: 0.85, arm: K.ARM.point, finger: 0.2, mouth: 'smile' });
         const items = [['oats', 235, oats], ['coffee', 540, cof], ['apple', 845, app]];
         for (const [kind, x, at] of items) {
           if (lt <= at) continue;
           const p = eob(seg(lt, at, at + 0.35));
-          bowl(x, 640 + bob(lt + x, 6), 1.05 * p, kind);
-          sticks(x, 430, 0.4 * p, 0.7);
-          for (let i = 0; i < 6; i++) { const ph = (lt * 1.2 + i * 0.17) % 1; circle(x - 40 + i * 16, 470 + ph * 120, 5, '#A9713F'); }
+          bowl(x, 590 + bob(lt + x, 6), 1.05 * p, kind);
+          sticks(x, 390, 0.4 * p, 0.7);
+          for (let i = 0; i < 6; i++) { const ph = (lt * 1.2 + i * 0.17) % 1; circle(x - 40 + i * 16, 430 + ph * 110, 5, '#A9713F'); }
         }
         K.pill('شوفان · قهوة · تفاح', 540, 300, 54, C.ink, C.white, lt > app ? eob(seg(lt, app, app + 0.3)) : 0);
       } });
@@ -220,11 +220,11 @@ export function buildShots() {
         bg();
         const dots = Math.floor(eio(seg(lt, cou, cou + 1.4)) * 10);
         liver(540, 700 + bob(lt, 5) + (lt > exc ? Math.sin((lt - exc) * 18) * 5 * Math.max(0, 1 - (lt - exc) * 0.8) : 0), 1.25, dots);
-        K.pill('إفراط طويل · Long excess', 540, 1030, 50, C.ink, C.white, lt > exc ? eob(seg(lt, exc, exc + 0.3)) : 0);
+        K.pill('إفراط طويل · Long excess', 430, 1090, 50, C.ink, C.white, lt > exc ? eob(seg(lt, exc, exc + 0.3)) : 0);
         K.tag('الكبد · Liver', 540, 330, 540, 540, 58, lt > liv ? eob(seg(lt, liv, liv + 0.3)) : 0);
         if (lt > liv) K.warning(855, 500, eob(seg(lt, liv, liv + 0.3)));
         K.man({ x: 215, y: 1020, s: 0.82, brow: 1, frown: true, mouth: 'flat', look: 1 });
-        K.pill('كومارين · Coumarin', 800, 1080, 52, C.red, C.white, lt > cou ? eob(seg(lt, cou, cou + 0.3)) : 0);
+        K.pill('كومارين · Coumarin', 830, 950, 52, C.red, C.white, lt > cou ? eob(seg(lt, cou, cou + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + cou, 'pop'); cue(st + liv, 'alarm', { dur: 0.8, gain: 0.5 });
   }
@@ -241,10 +241,10 @@ export function buildShots() {
         K.pill('سيلانية · Ceylon', 780, 400, 50, C.leaf, C.white, 1);
         checkMark(780, 520, eob(seg(lt, cey, cey + 0.35)), lt > cey ? 1 : 0);
         const bal = eio(seg(lt, amt, amt + 0.8));
-        line([[440, 1050], [640, 1050]], C.ink, 12);
-        ctx.save(); ctx.translate(540, 1050); ctx.rotate(lerp(0.22, 0, bal));
+        line([[440, 990], [640, 990]], C.ink, 12);
+        ctx.save(); ctx.translate(540, 990); ctx.rotate(lerp(0.22, 0, bal));
         line([[-150, 0], [150, 0]], C.ink, 12); circle(-150, 26, 34, '#A9713F'); circle(150, 26, 34, C.leaf); ctx.restore();
-        K.woman({ x: 540, y: 1180, s: 0.7, mouth: 'smile' });
+        K.woman({ x: 540, y: 1220, s: 0.68, mouth: 'smile' });
       } });
     cue(st, 'whoosh'); cue(st + cey, 'pop'); cue(st + amt, 'sparkle', { dur: 0.8, gain: 0.6 });
   }
@@ -291,7 +291,7 @@ export function buildShots() {
     add({ id: 'S11', at: st, cam: [540, 760], note: 'three summary pills on their words',
       draw(lt) {
         bg();
-        sticks(540, 430 + bob(lt), 0.85, 0.05, true, 1); steam(540, 250, lt, 0.8);
+        sticks(540, 460 + bob(lt), 1.05, 0.05, true, 1); steam(540, 270, lt, 0.8);
         facts.forEach(([txt, at], i) => {
           const last = i === 2;
           K.pill(txt, 540, 730 + i * 145, last ? 66 : 62, last ? C.red : C.ink, last ? C.white : C.yellow, lt > at ? eob(seg(lt, at, at + 0.3)) : 0);
