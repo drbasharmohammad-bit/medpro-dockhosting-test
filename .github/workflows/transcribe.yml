@@ -16,11 +16,13 @@ jobs:
           openssl enc -d -aes-256-cbc -pbkdf2 -in lecture.mp3.enc -out lecture.mp3 -pass file:/tmp/key.txt
           rm /tmp/key.txt
           ls -la lecture.mp3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
       - name: Install faster-whisper
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          python3 --version
-          pip install -q "faster-whisper==1.1.1" "av==12.3.0" || pip install -q "faster-whisper==1.1.1"
+          pip install -q "faster-whisper==1.1.1" "av==12.3.0"
+          python3 -c "import faster_whisper, av; print('fw ok')"
       - name: Transcribe
         run: |
           python3 - <<'PY'
