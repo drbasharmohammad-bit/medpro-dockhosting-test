@@ -165,8 +165,8 @@ export function buildShots() {
     add({ id: 'S8', at: st, cam: [540, 780], note: 'plate assembles: beans, rice mound, lemon wedge on their words',
       draw(lt) {
         K.room();
-        K.beanPlate(540, 720, 1.25);
-        K.woman({ x: 540, y: 1060, s: 0.8, eyes: 'n', mouth: 'smile' });
+        K.beanPlate(540, 600, 1.25);
+        K.woman({ x: 540, y: 1120, s: 0.72, eyes: 'n', mouth: 'smile' });
         K.pill('أرز', 300, 420, 54, C.ink, C.white, lt > rice ? eob(seg(lt, rice, rice + 0.3)) : 0);
         K.pill('ليمون وبقدونس', 780, 420, 52, C.leaf, C.white, lt > lemon ? eob(seg(lt, lemon, lemon + 0.3)) : 0);
         if (lt > lemon) K.burst(540, 640, 2, clamp(1 - (lt - lemon) * 1.2));
@@ -200,11 +200,11 @@ export function buildShots() {
     add({ id: 'S10', at: st, cam: [540, 780], note: 'heroine serves plate proudly; no gas bubbles, ✓ on فضيحة',
       draw(lt) {
         K.room();
-        K.beanPlate(540, 700, 1.3);
-        K.woman({ x: 540, y: 1050, s: 0.85, mouth: 'grin', eyes: 'n', brow: 0.1 });
+        K.beanPlate(540, 600, 1.3);
+        K.woman({ x: 540, y: 1120, s: 0.72, mouth: 'grin', eyes: 'n', brow: 0.1 });
         K.pill('نقع · تدرج · ليمون', 540, 340, 56, C.ink, C.yellow, lt > soak ? eob(seg(lt, soak, soak + 0.3)) : 0);
         K.pill('بلا فضيحة ✓', 540, 480, 60, C.leaf, C.white, lt > noemb ? eob(seg(lt, noemb, noemb + 0.3)) : 0);
-        if (lt > noemb) K.burst(540, 700, 2.2, clamp(1 - (lt - noemb) * 1.2));
+        if (lt > noemb) K.burst(540, 600, 2.2, clamp(1 - (lt - noemb) * 1.2));
       } });
     cue(st, 'whoosh'); cue(st + soak, 'pop'); cue(st + noemb, 'sparkle', { dur: 0.9 });
   }
