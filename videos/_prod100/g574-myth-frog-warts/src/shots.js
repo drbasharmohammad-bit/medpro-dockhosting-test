@@ -1,7 +1,7 @@
 // g574-myth-frog-warts — Inside Out. 13 shots, one per line; reveals land on Wd() word times.
 // Cast: دكتور ميدبرو (male, explanation lines) · زقزوق (female voice, questioner).
 // Subject: frog skin glands vs HPV warts — virus enters through micro-cuts.
-import { ctx, C, W, H, clamp, lerp, seg, eo, eio, eob, bigText } from './core/lib.js';
+import { ctx, C, W, H, clamp, lerp, seg, eo, eio, eob, bigText, ell, rr } from './core/lib.js';
 import { L, Wd } from './core/timing.js';
 import * as K from './core/kit.js';
 
