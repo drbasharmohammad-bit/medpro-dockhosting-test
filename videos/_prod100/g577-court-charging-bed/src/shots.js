@@ -1,6 +1,6 @@
 // g577 charging phone in bed — Inside Out. 13 shots, one per line; reveals land on Wd() word times.
 // Cast: زقزوق (female voice) · دكتور ميدبرو (male voice, court explainer over x-ray battery).
-import { ctx, C, W, H, clamp, lerp, seg, eo, eio, eob, bigText } from './core/lib.js';
+import { ctx, C, W, H, clamp, lerp, seg, eo, eio, eob, bigText, rr, ell, circle } from './core/lib.js';
 import { L, Wd } from './core/timing.js';
 import * as K from './core/kit.js';
 

@@ -1,6 +1,6 @@
 // g578 microscope history — Inside Out. 13 shots, one per line; reveals land on Wd() word times.
 // Cast: دكتور ميدبرو modern doctor (male voice) · old doctor questioner (female voice).
-import { ctx, C, W, H, clamp, lerp, seg, eo, eio, eob, bigText } from './core/lib.js';
+import { ctx, C, W, H, clamp, lerp, seg, eo, eio, eob, bigText, rr, ell, circle } from './core/lib.js';
 import { L, Wd } from './core/timing.js';
 import * as K from './core/kit.js';
 

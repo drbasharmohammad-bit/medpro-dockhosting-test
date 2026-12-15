@@ -189,7 +189,7 @@ export function buildShots(E) {
       flame.visible = false; candle.visible = false;
       cam.position.copy(lerpV(V3(0.5, 1.5, 2.6), V3(0.25, 1.25, 1.9), eio(lt / d))); cam.lookAt(-0.1, 0.95, -0.45);
       E.render(K.scene, cam, { ...KLOOK, focus: cam.position.distanceTo(V3(-0.1, 0.95, -0.45)) }); blit();
-      label('أمر المشي · WALK', 700, 350, ...screen(V3(-0.15, 1.62, -0.45), cam), eob(seg(lt, walk, walk + 0.3)));
+      label('أمر المشي · WALK', 720, 330, ...screen(V3(-0.03, 1.68, -0.45), cam), eob(seg(lt, walk, walk + 0.3)));
       pill('ساقاك فورا', 540, 1180, eob(seg(lt, now, now + 0.3)), '#FFD43B');
     } });
     cue(st, 'whoosh'); cue(Wd('المشي', 3), 'slide', { dur: 0.9, gain: 0.5 }); cue(Wd('ساقاك', 3), 'pop'); cue(Wd('فورا', 3), 'pop'); }
@@ -269,7 +269,7 @@ export function buildShots(E) {
       cam.position.copy(lerpV(V3(-0.8, 1.6, 2.9), V3(-0.4, 1.35, 2.3), eio(lt / d))); cam.lookAt(0, 1.1, 0); xRender(); blit();
       label('جمجمة · SKULL', 720, 330, ...screen(brainPt(), cam), eob(seg(lt, skullW, skullW + 0.3)));
       label('فقرات · VERTEBRAE', 660, 1150, ...screen(cordPt(0.75), cam), eob(seg(lt, spineW, spineW + 0.3)));
-      pill('عظم يحمينا', 540, 270, eob(seg(lt, prot, prot + 0.3)), '#8FE8F5');
+      pill('عظم يحمينا', 265, 270, eob(seg(lt, prot, prot + 0.3)), '#8FE8F5');
     } });
     cue(st, 'whoosh'); cue(Wd('يحمينا', 8), 'pop'); cue(Wd('الجمجمة', 8), 'sparkle', { dur: 0.7, gain: 0.5 }); cue(Wd('الفقري', 8), 'pop'); }
 

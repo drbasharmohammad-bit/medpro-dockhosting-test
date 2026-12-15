@@ -160,6 +160,7 @@ export function buildShots() {
       ctx.fillStyle = C.navy; ctx.fillRect(-300, -300, W + 600, H + 600);
       K.moonCrescent(180, 300, 0.8, C.navy);
       K.tongueBig(540, 460, 0.6, { coat: 0.7, clean: 0.3 });
+      K.pill('رحلة اليوم', 540, 250, 60, C.yellow, C.ink, eob(seg(lt, 0.3, 0.6)));
       K.bacteriaField(540, 390, 130, 80, 10, t, eio(seg(lt, wak, wak + 0.4)));
       facts.forEach(([txt, at], i) => K.pill(txt, 540, 720 + i * 118, i === 3 ? 58 : 56, i === 3 ? C.red : C.ink, i === 3 ? C.white : C.yellow, lt > at ? eob(seg(lt, at, at + 0.3)) : 0));
     } });
