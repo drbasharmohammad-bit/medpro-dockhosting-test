@@ -137,7 +137,7 @@ export function buildShots(E) {
   man.group.position.set(0, 0, -0.55); man.group.rotation.y = 0.12; K.scene.add(man.group);
   // steam bowl + saline bottle on counter in front of man
   const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.1, 0.09, 24), new THREE.MeshStandardMaterial({ color: '#F2EEE6', roughness: 0.35 }));
-  bowl.position.set(0.05, 0.98, -1.15); bowl.castShadow = true; K.scene.add(bowl);
+  bowl.position.set(0.05, 1.0, -0.92); bowl.castShadow = true; K.scene.add(bowl);
   const steamDots = [];
   for (let i = 0; i < 14; i++) {
     const d = new THREE.Mesh(new THREE.SphereGeometry(0.02, 10, 8), new THREE.MeshBasicMaterial({ color: '#FFFFFF', transparent: true, opacity: 0.5 }));
@@ -148,7 +148,7 @@ export function buildShots(E) {
   bBody.position.y = 0.08; bottle.add(bBody);
   const bCap = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.028, 0.07, 14), new THREE.MeshStandardMaterial({ color: '#F2F2F2', roughness: 0.4 }));
   bCap.position.y = 0.19; bottle.add(bCap);
-  bottle.position.set(0.42, 0.95, -1.12); bottle.visible = false; K.scene.add(bottle);
+  bottle.position.set(0.45, 0.97, -0.9); bottle.visible = false; K.scene.add(bottle);
 
   const X = SETS.xrayStage(E);
   const sk = buildSkull(); sk.g.position.set(0, 1.2, 0); X.scene.add(sk.g);
@@ -157,12 +157,12 @@ export function buildShots(E) {
 
   // macro nasal cavity scene
   const IS = new THREE.Scene(); IS.background = new THREE.Color('#2A0508'); IS.fog = new THREE.FogExp2('#3A070C', 0.09);
-  IS.add(new THREE.HemisphereLight('#FF8A7A', '#300308', 1.0));
-  const il = new THREE.PointLight('#FFB0A0', 10, 8, 1.5); il.position.set(0.4, 0.5, 1.2); IS.add(il);
+  IS.add(new THREE.HemisphereLight('#FFB0A0', '#4A0A12', 1.9));
+  const il = new THREE.PointLight('#FFC4B0', 16, 8, 1.2); il.position.set(0.2, 0.3, 0.9); IS.add(il);
   const wallMat = new THREE.MeshPhysicalMaterial({ color: '#E57A8A', roughness: 0.45, clearcoat: 0.7, emissive: '#5A1420', emissiveIntensity: 0.4 });
   for (const s of [-1, 1]) {
     const wall = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 18), wallMat);
-    wall.scale.set(0.5, 1.1, 1.4); wall.position.set(s * 0.85, 0, -0.3); IS.add(wall);
+    wall.scale.set(0.5, 1.1, 1.4); wall.position.set(s * 0.72, 0, -0.3); IS.add(wall);
     for (let i = 0; i < 3; i++) {
       const tb = new THREE.Mesh(mesh((p) => capsule(p, [0, 0, -0.5], [0, 0, 0.5], 0.09, 0.07), [[-0.14, -0.14, -0.62], [0.14, 0.14, 0.62]], 0.02), wallMat);
       tb.position.set(s * 0.42, -0.25 + i * 0.25, -0.2); IS.add(tb);
@@ -172,7 +172,7 @@ export function buildShots(E) {
   const cilMat = new THREE.MeshStandardMaterial({ color: '#F29AA7', roughness: 0.5, emissive: '#7A2436', emissiveIntensity: 0.3 });
   for (let i = 0; i < 40; i++) {
     const s = i % 2 === 0 ? -1 : 1;
-    const c = new THREE.Mesh(new THREE.ConeGeometry(0.012, 0.09, 6), cilMat);
+    const c = new THREE.Mesh(new THREE.ConeGeometry(0.02, 0.15, 6), cilMat);
     c.position.set(s * (0.38 + (i % 5) * 0.015), -0.45 + Math.floor(i / 2) % 10 * 0.1, -0.6 + (i % 7) * 0.18);
     c.rotation.z = s * Math.PI / 2.4; IS.add(c); cilia.push(c);
   }
@@ -255,7 +255,7 @@ export function buildShots(E) {
         dd.position.set(Math.sin(i * 2.7) * 0.25, stuck ? -0.48 : 0.3 - u * 0.75, 0.5 - u * 1.2);
         dd.scale.setScalar(stuck ? 1.25 : 1);
       });
-      cam.position.copy(lerpV(V3(0, 0.15, 1.6), V3(0.15, 0.05, 1.1), eio(lt / d))); cam.lookAt(0, -0.1, -0.3);
+      cam.position.copy(lerpV(V3(0, 0.1, 1.15), V3(0.12, 0.0, 0.8), eio(lt / d))); cam.lookAt(0, -0.12, -0.3);
       E.render(IS, cam, { ...ILOOK, focus: cam.position.distanceTo(V3(0, -0.1, -0.3)) }); blit();
       label('شعيرات ومخاط · Cilia & mucus', 660, 370, 540, 700, eob(seg(lt, wAt('شعيراتي', 3) - st, wAt('شعيراتي', 3) - st + 0.3)));
       pill('يحبسان الغبار والجراثيم', 540, 1180, eob(seg(lt, wAt('الغبار', 3) - st, wAt('الغبار', 3) - st + 0.3)), '#FFD43B', 'rgba(12,14,20,0.8)', 52);
@@ -310,10 +310,10 @@ export function buildShots(E) {
       steamDots.forEach((s, i) => {
         s.visible = true;
         const u = (t * 0.35 + i / steamDots.length) % 1;
-        s.position.set(0.05 + Math.sin(u * 6 + i) * 0.05, 1.05 + u * 0.45, -1.15);
-        s.scale.setScalar(0.6 + u * 1.6); s.material.opacity = 0.55 * (1 - u);
+        s.position.set(0.05 + Math.sin(u * 6 + i) * 0.06, 1.08 + u * 0.5, -0.92);
+        s.scale.setScalar(0.9 + u * 2.2); s.material.opacity = 0.7 * (1 - u);
       });
-      cam.position.copy(lerpV(V3(0.3, 1.45, 2.3), V3(0.15, 1.32, 1.7), eio(lt / d))); cam.lookAt(0.05, 1.05, -0.8);
+      cam.position.copy(lerpV(V3(0.3, 1.5, 2.5), V3(0.15, 1.4, 2.0), eio(lt / d))); cam.lookAt(0.05, 1.12, -0.8);
       E.render(K.scene, cam, { ...KLOOK, focus: cam.position.distanceTo(V3(0.05, 1.05, -0.8)) }); blit();
       pill('بخار', 300, 1150, eob(seg(lt, wAt('بخار', 7) - st, wAt('بخار', 7) - st + 0.3)), '#FFFFFF', 'rgba(12,14,20,0.8)', 54);
       pill('محلول ملحي', 780, 1150, eob(seg(lt, wAt('ومحلول', 7) - st, wAt('ومحلول', 7) - st + 0.3)), '#8FE8F5', 'rgba(12,14,20,0.8)', 54);
@@ -361,7 +361,7 @@ export function buildShots(E) {
       runAir(sk, t, 1.0, true); runMucus(sk, t, true);
       orbit(0.25, -0.15, lt, d, 2.7); xRender(); blit();
       label('بوابة هواء · Air gate', 300, 400, ...screen(headPt(0, -0.2, 0.26), cam), eob(seg(lt, wAt('بوابة', 10) - st, wAt('بوابة', 10) - st + 0.3)));
-      label('غرف رنين · Resonance chambers', 730, 340, ...screen(headPt(0.1, 0.14, 0.22), cam), eob(seg(lt, wAt('رنين', 10) - st, wAt('رنين', 10) - st + 0.3)));
+      label('غرف رنين · Resonance chambers', 680, 340, ...screen(headPt(0.1, 0.14, 0.22), cam), eob(seg(lt, wAt('رنين', 10) - st, wAt('رنين', 10) - st + 0.3)));
       pill('فريق تنفس واحد', 540, 1170, eob(seg(lt, wAt('فريق', 10) - st, wAt('فريق', 10) - st + 0.3)), '#8FE8F5', 'rgba(12,14,20,0.8)', 56);
     } });
     cue(st, 'whoosh'); cue(wAt('بوابة', 10), 'pop', { gain: 0.5 }); cue(wAt('فريق', 10), 'sparkle', { dur: 0.8, gain: 0.5 }); }
