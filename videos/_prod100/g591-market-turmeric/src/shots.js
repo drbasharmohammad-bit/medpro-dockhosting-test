@@ -75,10 +75,10 @@ export function buildShots() {
     add({ id: 'S4', at: st, cam: [540, 760], note: 'pepper + oil join the bowl on their words',
       draw(lt) {
         K.room();
-        K.powderBowl(540, 780, 1.3);
-        K.pepper(lerp(150, 330, eio(seg(lt, pep, pep + 0.6))), 560, 1.0);
-        K.oilDrop(lerp(930, 750, eio(seg(lt, pep + 0.5, pep + 1.1))), 540, 1.0);
-        K.woman({ x: 540, y: 1080, s: 0.8, eyes: 'wide', brow: 0.9, mouth: 'o' });
+        K.powderBowl(540, 610, 1.3);
+        K.pepper(lerp(150, 320, eio(seg(lt, pep, pep + 0.6))), 430, 1.0);
+        K.oilDrop(lerp(930, 760, eio(seg(lt, pep + 0.5, pep + 1.1))), 420, 1.0);
+        K.woman({ x: 540, y: 1140, s: 0.72, eyes: 'wide', brow: 0.9, mouth: 'o' });
         if (lt > abs) bigText('؟', 540, 320, 170, C.yellow, -0.08, eob(seg(lt, abs, abs + 0.25)));
       } });
     cue(st, 'whoosh'); cue(st + pep, 'pop'); cue(st + pep + 0.5, 'plop'); cue(st + abs, 'boing', { gain: 0.5 });
@@ -126,7 +126,12 @@ export function buildShots() {
         K.doctor({ x: 290, y: 920, s: 0.92, mouth: 'flat', brow: 0.6 });
         for (let i = 0; i < 5; i++) {
           const p = eob(seg(lt, dose + i * 0.18, dose + i * 0.18 + 0.3));
-          if (p > 0) K.gum(640 + (i % 3) * 120 - 60, 640 + Math.floor(i / 3) * 110, 1.15 * p, i * 0.7);
+          if (p > 0) {
+            ctx.save(); ctx.translate(640 + (i % 3) * 120 - 60, 640 + Math.floor(i / 3) * 110); ctx.rotate(i * 0.7); ctx.scale(p, p);
+            ctx.beginPath(); ctx.roundRect(-52, -26, 104, 52, 26); ctx.fillStyle = C.yellow; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.stroke();
+            ctx.beginPath(); ctx.roundRect(-52, -26, 52, 52, [26, 0, 0, 26]); ctx.fillStyle = C.pink; ctx.fill(); ctx.stroke();
+            ctx.restore();
+          }
         }
         if (lt > inter) { ctx.save(); ctx.globalAlpha = 0.5 + 0.3 * Math.sin(lt * 6); ctx.beginPath(); ctx.ellipse(700, 690, 260, 170, 0, 0, Math.PI * 2); ctx.strokeStyle = C.red; ctx.lineWidth = 16; ctx.stroke(); ctx.restore(); }
         K.clinicCross(700, 330, 0.95, lt > ask ? eob(seg(lt, ask, ask + 0.35)) : 0);
@@ -173,8 +178,8 @@ export function buildShots() {
     add({ id: 'S10', at: st, cam: [540, 780], note: 'plate of gold food; magic wand crossed on سحري',
       draw(lt) {
         K.room();
-        K.powderBowl(540, 700, 1.5);
-        K.woman({ x: 540, y: 1060, s: 0.82, mouth: 'smile', eyes: 'n' });
+        K.powderBowl(540, 590, 1.5);
+        K.woman({ x: 540, y: 1120, s: 0.74, mouth: 'smile', eyes: 'n' });
         K.pill('باعتدال', 540, 340, 62, C.leaf, C.white, lt > plate ? eob(seg(lt, plate, plate + 0.3)) : 0);
         K.pill('دواء سحري', 540, 480, 56, C.ink, C.white, lt > magic - 0.5 ? eob(seg(lt, magic - 0.5, magic - 0.2)) : 0);
         if (lt > magic) { const p = seg(lt, magic, magic + 0.2); K.redX(540, 480, lerp(0.7, 0.34, eo(p)), clamp(p * 3)); }
@@ -189,7 +194,7 @@ export function buildShots() {
     add({ id: 'S11', at: st, cam: [540, 760], note: 'three fact pills build under the sack',
       draw(lt) {
         bg();
-        K.spiceSack(540, 440, 0.8, 0.6 + 0.3 * Math.sin(lt * 4));
+        K.spiceSack(540, 470, 1.05, 0.6 + 0.3 * Math.sin(lt * 4));
         facts.forEach(([txt, at], i) => {
           K.pill(txt, 540, 730 + i * 150, i === 2 ? 66 : 60, i === 2 ? C.leaf : C.ink, i === 2 ? C.white : C.yellow, lt > at ? eob(seg(lt, at, at + 0.3)) : 0);
         });
