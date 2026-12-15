@@ -1,0 +1,46 @@
+name: render-medpro-proofs
+on:
+  push:
+    branches: [render-medpro]
+    paths: [".render-trigger-proofs"]
+permissions:
+  contents: read
+jobs:
+  proofs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: render-medpro
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Render presenter sample 7 (g634)
+        working-directory: videos/_remotion_proof
+        run: |
+          npm install --no-audit --no-fund
+          npx remotion render src/index.ts Presenter634 out-g644.mp4 --props="props/g634v2-proof.json" --crf=17
+      - name: Render drama sample 8 (g634)
+        working-directory: videos/_remotion_proof
+        run: npx remotion render src/index.ts Drama634 out-c001.mp4 --props="props/g634v2-proof.json" --crf=17
+      - name: Verify and compress
+        run: |
+          mkdir -p renders
+          for v in g644 c001; do
+            ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name -of default=noprint_wrappers=1 "videos/_remotion_proof/out-$v.mp4"
+            ffmpeg -y -loglevel error -i "videos/_remotion_proof/out-$v.mp4" -vf scale=1080:1920:flags=lanczos -r 30 -c:v libx264 -profile:v high -level 4.2 -preset medium -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "renders/$v-proof.mp4"
+            ls -la "renders/$v-proof.mp4"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: g644-proof
+          path: renders/g644-proof.mp4
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c001-proof
+          path: renders/c001-proof.mp4
+          retention-days: 7
