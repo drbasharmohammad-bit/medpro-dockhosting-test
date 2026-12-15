@@ -10,7 +10,7 @@ import * as SETS from './core/sets3d.js';
 import * as K from './core/kit.js';
 
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z), lerpV = (a, b, k) => a.clone().lerp(b, k);
-const NIGHT = { exposure: 1.3, bloom: 0.8, bloomThreshold: 0.5, vignette: 0.55, grain: 0.045, warm: 0.02 };
+const NIGHT = { exposure: 1.45, bloom: 0.8, bloomThreshold: 0.5, vignette: 0.55, grain: 0.045, warm: 0.02 };
 const FONT = 'ThmanyahSans';
 
 /* ---------------- sagittal knee drawing (shared by lightbox texture + 2D film inserts) ---------------- */
@@ -19,33 +19,37 @@ function drawKnee(g, o = {}) {
   const bone = '#D7DEE8', boneD = '#9FB0C4';
   g.save();
   if (o.effusion > 0) { const rg = g.createRadialGradient(10, 30, 10, 10, 30, 150); rg.addColorStop(0, `rgba(228,50,43,${0.5 * o.effusion})`); rg.addColorStop(1, 'rgba(228,50,43,0)'); g.fillStyle = rg; g.fillRect(-170, -140, 340, 340); }
+  // femur: angled shaft widening into a round condyle
   g.fillStyle = bone; g.beginPath();
-  g.moveTo(-58, -260); g.lineTo(38, -260); g.lineTo(52, -96); g.quadraticCurveTo(96, -70, 92, -18); g.quadraticCurveTo(88, 34, 34, 44);
-  g.quadraticCurveTo(-16, 52, -44, 18); g.quadraticCurveTo(-66, -8, -60, -60); g.closePath(); g.fill();
-  g.fillStyle = boneD; g.beginPath(); g.ellipse(14, -6, 40, 34, 0, 0, Math.PI * 2); g.fill();
-  g.fillStyle = bone; g.beginPath(); g.ellipse(10, -12, 32, 27, 0, 0, Math.PI * 2); g.fill();
+  g.moveTo(-96, -260); g.lineTo(-6, -260); g.lineTo(30, -120); g.quadraticCurveTo(78, -96, 84, -44); g.quadraticCurveTo(90, 8, 52, 34);
+  g.quadraticCurveTo(6, 56, -38, 34); g.quadraticCurveTo(-74, 16, -78, -34); g.quadraticCurveTo(-82, -80, -70, -140); g.closePath(); g.fill();
+  g.fillStyle = boneD; g.beginPath(); g.ellipse(4, -8, 52, 44, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = bone; g.beginPath(); g.ellipse(0, -14, 44, 38, 0, 0, Math.PI * 2); g.fill();
+  // patella (kneecap) in front
+  g.fillStyle = '#E8EEF6'; g.beginPath(); g.ellipse(88, 6, 17, 30, 0.15, 0, Math.PI * 2); g.fill();
+  g.fillStyle = boneD; g.beginPath(); g.ellipse(88, 6, 9, 20, 0.15, 0, Math.PI * 2); g.fill();
   const dx = (o.drawer || 0) * 34;
   g.save(); g.translate(dx, 0);
   g.fillStyle = bone; g.beginPath();
-  g.moveTo(-72, 78); g.quadraticCurveTo(-70, 58, -34, 56); g.lineTo(30, 56); g.quadraticCurveTo(66, 58, 64, 84);
-  g.lineTo(50, 260); g.lineTo(-46, 260); g.lineTo(-64, 120); g.closePath(); g.fill();
-  g.fillStyle = boneD; g.beginPath(); g.ellipse(-2, 66, 58, 10, 0, 0, Math.PI * 2); g.fill();
+  g.moveTo(-96, 92); g.quadraticCurveTo(-98, 62, -52, 58); g.lineTo(-16, 58); g.quadraticCurveTo(-4, 44, 6, 58); g.lineTo(48, 58);
+  g.quadraticCurveTo(88, 62, 84, 96); g.lineTo(64, 260); g.lineTo(-62, 260); g.lineTo(-84, 140); g.closePath(); g.fill();
+  g.fillStyle = boneD; g.beginPath(); g.ellipse(-4, 70, 76, 11, 0, 0, Math.PI * 2); g.fill();
   g.fillStyle = boneD; g.beginPath(); g.ellipse(-88, 116, 17, 26, 0.2, 0, Math.PI * 2); g.fill();
   if (o.meniscus) { g.fillStyle = '#E9C46A'; g.shadowColor = '#E9C46A'; g.shadowBlur = 18; g.beginPath(); g.moveTo(-58, 56); g.quadraticCurveTo(-20, 44, 8, 56); g.quadraticCurveTo(-20, 62, -58, 56); g.fill(); g.shadowBlur = 0; }
   if (o.chip != null) { const cy = 52 - (o.chip || 0) * 26; g.fillStyle = '#F2F5FA'; g.shadowColor = 'rgba(255,255,255,.7)'; g.shadowBlur = 8 * (o.chip || 0); g.beginPath(); g.moveTo(2, cy); g.lineTo(22, cy - 8); g.lineTo(26, cy + 6); g.lineTo(8, cy + 8); g.closePath(); g.fill(); g.shadowBlur = 0; }
   g.restore();
-  const a = [26, -22], b = [8 + dx, 52];
+  const a = [30, -26], b = [4 + dx, 54];
   const aclCol = o.acl === 'hi' ? '#FFC94D' : '#C8A24A';
   g.lineCap = 'round';
   if (o.acl === 'torn') {
     const p = o.tearP ?? 1, mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, gap = 10 + p * 16;
     const ux = (b[0] - a[0]), uy = (b[1] - a[1]), ul = Math.hypot(ux, uy), nx = ux / ul, ny = uy / ul;
-    g.strokeStyle = aclCol; g.lineWidth = 15; g.shadowColor = 'rgba(228,50,43,.85)'; g.shadowBlur = 16 * p;
+    g.strokeStyle = aclCol; g.lineWidth = 21; g.shadowColor = 'rgba(228,50,43,.85)'; g.shadowBlur = 16 * p;
     g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(mx - nx * gap, my - ny * gap); g.stroke();
     g.beginPath(); g.moveTo(mx + nx * gap, my + ny * gap); g.lineTo(b[0], b[1]); g.stroke(); g.shadowBlur = 0;
     g.fillStyle = `rgba(255,70,55,${0.85 * p})`; g.beginPath(); g.ellipse(mx, my, 12, 9, 0.6, 0, Math.PI * 2); g.fill();
   } else {
-    g.strokeStyle = aclCol; g.lineWidth = 15; if (o.acl === 'hi') { g.shadowColor = '#FFC94D'; g.shadowBlur = 20; }
+    g.strokeStyle = aclCol; g.lineWidth = 21; if (o.acl === 'hi') { g.shadowColor = '#FFC94D'; g.shadowBlur = 20; }
     g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); g.shadowBlur = 0;
   }
   if (o.collateral) { g.strokeStyle = '#7FD1E8'; g.lineWidth = 9; g.shadowColor = '#7FD1E8'; g.shadowBlur = 14; g.beginPath(); g.moveTo(-38, -16); g.lineTo(-52 + dx, 74); g.stroke(); g.shadowBlur = 0; }
@@ -108,8 +112,8 @@ function clinic() {
   fg.save(); fg.translate(200, 260); drawKnee(fg, { acl: 'hi', effusion: 0.35 }); fg.restore();
   const tex = new THREE.CanvasTexture(fc); tex.colorSpace = THREE.SRGBColorSpace;
   box(1.06, 1.36, 0.07, std('#39445A', 0.5), -0.55, 1.85, -4.5);
-  const lb = new THREE.Mesh(new THREE.PlaneGeometry(0.92, 1.2), new THREE.MeshBasicMaterial({ map: tex })); lb.position.set(-0.55, 1.85, -4.45); scene.add(lb);
-  const lbLight = new THREE.PointLight('#BFD8FF', 3.2, 5, 1.6); lbLight.position.set(-0.55, 1.85, -3.9); scene.add(lbLight);
+  const lb = new THREE.Mesh(new THREE.PlaneGeometry(0.92, 1.2), new THREE.MeshBasicMaterial({ map: tex, color: '#AFC2D8' })); lb.position.set(-0.55, 1.85, -4.45); scene.add(lb);
+  const lbLight = new THREE.PointLight('#BFD8FF', 2.2, 5, 1.6); lbLight.position.set(-0.55, 1.85, -3.9); scene.add(lbLight);
   box(2.2, 0.08, 0.9, std('#3A2E22', 0.6), -0.4, 0.78, -2.9);
   box(0.08, 0.78, 0.08, std('#2A2118'), -1.4, 0.39, -2.9); box(0.08, 0.78, 0.08, std('#2A2118'), 0.6, 0.39, -2.9);
   const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 0.04, 20), std('#1C1F26', 0.4)); lampBase.position.set(-1.15, 0.84, -3.0); scene.add(lampBase);
@@ -128,7 +132,7 @@ function clinic() {
   const rim = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.02, 10, 40), std('#1C1F26', 0.5)); clockG.add(rim);
   const mkHand = (len, w, c) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, len, 0.005), std(c, 0.5)); m.geometry.translate(0, len / 2, 0); m.position.z = 0.01; clockG.add(m); return m; };
   const hH = mkHand(0.13, 0.02, '#14161C'), mH = mkHand(0.2, 0.012, '#14161C'), sH = mkHand(0.22, 0.005, '#E4322B');
-  scene.add(new THREE.HemisphereLight('#33415E', '#05070C', 0.5));
+  scene.add(new THREE.HemisphereLight('#3D4E70', '#05070C', 0.75));
   const glow = new THREE.Mesh(new THREE.SphereGeometry(0.075, 20, 14), new THREE.MeshStandardMaterial({ color: '#2A0503', emissive: '#E4322B', emissiveIntensity: 0, roughness: 0.5 }));
   const glowL = new THREE.PointLight('#E4322B', 0, 1.6, 1.8); scene.add(glow, glowL);
   return { scene, glow, glowL, hH, mH, sH, spot };
@@ -146,7 +150,7 @@ export function buildShots(E) {
   const _v = new THREE.Vector3();
   const kneeGlow = (k, t) => { patient.leg.R.kn.getWorldPosition(_v); CL.glow.position.copy(_v); CL.glowL.position.copy(_v); const p = k * (0.8 + 0.2 * Math.sin(t * 5)); CL.glow.material.emissiveIntensity = p * 2.6; CL.glowL.intensity = p * 2.4; CL.glow.scale.setScalar(0.7 + p * 0.5); };
   const render = (focusP, extra = {}) => { if (cam.fov !== (extra.fov || 40)) { cam.fov = extra.fov || 40; cam.updateProjectionMatrix(); } E.render(CL.scene, cam, { ...NIGHT, focus: cam.position.distanceTo(focusP), aperture: 0.0012, ...extra }); };
-  const wide = (lt, d, glowK, t, point = 0) => { sitPatient(); standDoctor(point); kneeGlow(glowK, t); cam.position.copy(lerpV(V3(0.25, 1.5, 1.6), V3(0.1, 1.42, 0.6), eio(lt / d))); cam.lookAt(0.05, 1.05, -3.2); render(V3(0.3, 1, -2.7)); };
+  const wide = (lt, d, glowK, t, point = 0) => { sitPatient(); standDoctor(point); doctor.group.visible = patient.group.visible = true; kneeGlow(glowK, t); cam.position.copy(lerpV(V3(0.2, 1.45, 0.9), V3(0.05, 1.4, 0.1), eio(lt / d))); cam.lookAt(0.05, 1.05, -3.2); render(V3(0.3, 1, -2.7)); };
   const clockTick = (t, speed = 1) => { const s = t * speed; CL.sH.rotation.z = -s * Math.PI * 2 / 60 * 6; CL.mH.rotation.z = -((s * 0.6) % 60) * Math.PI / 30; CL.hH.rotation.z = -((11 + s * 0.01) % 12) * Math.PI / 6; };
 
   { const st = 0, dm = Wd('دمًا', 0) - st;
@@ -157,7 +161,7 @@ export function buildShots(E) {
 
   { const st = cut(1), acl = Wd('المتصالب', 1) - st;
     add({ id: 'S1', at: st, note: 'x-ray film, ACL highlighted', draw(lt, d, t, blit) {
-      sitPatient(); standDoctor(seg(lt, acl, acl + 0.5)); kneeGlow(0.5, t); clockTick(t);
+      sitPatient(); standDoctor(seg(lt, acl, acl + 0.5)); doctor.group.visible = patient.group.visible = false; kneeGlow(0.5, t); clockTick(t);
       cam.position.copy(lerpV(V3(0.1, 1.42, 0.6), V3(-0.3, 1.6, -1.2), eio(lt / d))); cam.lookAt(-0.55, 1.7, -4.4); render(V3(-0.55, 1.8, -4.4), { aperture: 0.004 }); blit();
       film(540, 780, 560, 728, { acl: lt > acl ? 'hi' : 'intact', effusion: lt > acl ? 0.45 : 0.15 }, eob(seg(lt, 0.15, 0.55)));
       if (lt > acl) { K.redCircle(565, 770, 130, 170, seg(lt, acl, acl + 0.5)); tag(540, 1230, 'المتصالب الأمامي · ACL', eob(seg(lt, acl + 0.2, acl + 0.55))); }
@@ -165,7 +169,7 @@ export function buildShots(E) {
 
   { const st = cut(2), ch = Wd('تنقلع', 2) - st;
     add({ id: 'S2', at: st, note: 'bone chip lifts, question', draw(lt, d, t, blit) {
-      sitPatient(); standDoctor(0.4); kneeGlow(0.4, t); clockTick(t);
+      sitPatient(); standDoctor(0.4); doctor.group.visible = patient.group.visible = false; kneeGlow(0.4, t); clockTick(t);
       cam.position.set(0, 1.45, -0.4); cam.lookAt(-0.4, 1.6, -4.4); render(V3(-0.5, 1.8, -4.4), { aperture: 0.009, maxblur: 0.013, exposure: 1.05 }); blit();
       film(540, 790, 600, 780, { acl: 'intact', chip: eio(seg(lt, ch, ch + 0.7)), effusion: 0.3 }, eob(seg(lt, 0.1, 0.45)));
       if (lt > ch) tag(760, 420, 'قطعة عظم؟', eob(seg(lt, ch + 0.1, ch + 0.4)), '#F5EFE0', 0.05);
@@ -173,7 +177,7 @@ export function buildShots(E) {
 
   { const st = cut(3), tr = Wd('التمزق', 3) - st;
     add({ id: 'S3', at: st, note: 'ACL tear splits', draw(lt, d, t, blit) {
-      sitPatient(); standDoctor(0.6); kneeGlow(lt > tr ? 0.85 : 0.35, t); clockTick(t);
+      sitPatient(); standDoctor(0.6); doctor.group.visible = patient.group.visible = false; kneeGlow(lt > tr ? 0.85 : 0.35, t); clockTick(t);
       cam.position.copy(lerpV(V3(-0.2, 1.55, -1.4), V3(-0.35, 1.6, -2.2), eio(lt / d))); cam.lookAt(-0.55, 1.8, -4.4); render(V3(-0.55, 1.8, -4.4), { aperture: 0.006 }); blit();
       film(540, 790, 640, 832, { acl: 'torn', tearP: eio(seg(lt, tr, tr + 0.6)), effusion: 0.4 }, eob(seg(lt, 0.1, 0.45)));
       tag(540, 1265, 'التمزق في جسم الرباط', eob(seg(lt, tr + 0.25, tr + 0.6)));
@@ -191,21 +195,21 @@ export function buildShots(E) {
     add({ id: 'S5', at: st, note: 'X stamp, torn film', draw(lt, d, t, blit) {
       wide(lt, d, 0.35, t); clockTick(t); blit();
       ctx.save(); ctx.fillStyle = 'rgba(4,6,10,0.5)'; ctx.fillRect(0, 0, W, H); ctx.restore();
-      notePaper(540, 640, 1, seg(lt, wr, wr + 0.22));
-      film(540, 1160, 420, 546, { acl: 'torn', tearP: eio(seg(lt, wr + 0.3, wr + 1.0)) }, eob(seg(lt, wr + 0.25, wr + 0.6)));
+      notePaper(540, 580, 0.95, seg(lt, wr, wr + 0.22));
+      film(540, 1220, 400, 520, { acl: 'torn', tearP: eio(seg(lt, wr + 0.3, wr + 1.0)) }, eob(seg(lt, wr + 0.25, wr + 0.6)));
     } }); cue(st, 'whoosh', { gain: 0.5 }); cue(st + wr, 'slam', { gain: 0.7 }); }
 
   { const st = cut(6), fw = Wd('فورًا', 6) - st;
     add({ id: 'S6', at: st, note: 'clock urgency', draw(lt, d, t, blit) {
-      sitPatient(); standDoctor(0.2); kneeGlow(0.55 + 0.3 * Math.sin(t * 3), t); clockTick(t, 6);
-      cam.position.copy(lerpV(V3(0.4, 1.6, -0.6), V3(0.8, 1.85, -1.8), eio(lt / d))); cam.lookAt(1.5, 2.3, -4.5); render(V3(1.5, 2.4, -4.5), { fov: 46 }); blit();
-      K.clock(540, 760, 1.7, 11, (lt * 9) % 60);
+      sitPatient(); standDoctor(0.2); doctor.group.visible = patient.group.visible = true; kneeGlow(0.55 + 0.3 * Math.sin(t * 3), t); clockTick(t, 6);
+      cam.position.copy(lerpV(V3(0.15, 1.5, 0.6), V3(0.35, 1.7, -0.7), eio(lt / d))); cam.lookAt(0.6, 1.6, -4.4); render(V3(0.8, 1.6, -3.4), { fov: 46 }); blit();
+      K.clock(540, 720, 1.45, 11, (lt * 9) % 60);
       K.dateStampAr('الوقت يمر', 'شو أعمل فورًا؟', seg(lt, fw - 0.4, fw + 0.8), 1000, 1180);
     } }); cue(st, 'whoosh', { gain: 0.5 }); for (let i = 0; i < 6; i++) cue(st + 0.4 + i * 0.55, 'tock', { gain: 0.3 }); cue(st + fw, 'heartbeat', { gain: 0.5 }); }
 
   { const st = cut(7), rv = Wd('راجع', 7) - st;
     add({ id: 'S7', at: st, note: 'doctor points, effusion fades', draw(lt, d, t, blit) {
-      sitPatient(); standDoctor(seg(lt, rv, rv + 0.5)); kneeGlow(lerp(0.6, 0.15, seg(lt, rv, d)), t); clockTick(t);
+      sitPatient(); standDoctor(seg(lt, rv, rv + 0.5)); doctor.group.visible = patient.group.visible = true; kneeGlow(lerp(0.6, 0.15, seg(lt, rv, d)), t); clockTick(t);
       cam.position.copy(lerpV(V3(0.3, 1.5, 0.8), V3(-0.1, 1.55, -0.6), eio(lt / d))); cam.lookAt(-0.5, 1.6, -4.2); render(V3(-0.6, 1.6, -3.4)); blit();
       film(540, 800, 520, 676, { acl: 'torn', tearP: 1, effusion: lerp(0.55, 0.05, seg(lt, rv, d - 0.4)) }, eob(seg(lt, 0.2, 0.6)));
       tag(540, 1225, 'راجع الطبيب', eob(seg(lt, rv + 0.15, rv + 0.5)));
@@ -213,7 +217,7 @@ export function buildShots(E) {
 
   { const st = cut(8), dr = Wd('الجارور', 8) - st;
     add({ id: 'S8', at: st, note: 'drawer test shift', draw(lt, d, t, blit) {
-      sitPatient(); standDoctor(0.7); kneeGlow(0.5, t); clockTick(t);
+      sitPatient(); standDoctor(0.7); doctor.group.visible = patient.group.visible = false; kneeGlow(0.5, t); clockTick(t);
       cam.position.set(-0.1, 1.5, -0.8); cam.lookAt(-0.5, 1.7, -4.4); render(V3(-0.55, 1.8, -4.4), { aperture: 0.006 }); blit();
       film(540, 790, 620, 806, { acl: 'torn', tearP: 1, drawer: eio(seg(lt, dr, dr + 0.7)) }, eob(seg(lt, 0.1, 0.45)));
       tag(540, 1265, 'علامة الجارور +', eob(seg(lt, dr + 0.3, dr + 0.65)), '#F5EFE0');
@@ -221,7 +225,7 @@ export function buildShots(E) {
 
   { const st = cut(9), mn = Wd('هلالية', 9) - st, co = Wd('جانبية', 9) - st;
     add({ id: 'S9', at: st, note: 'meniscus + collateral', draw(lt, d, t, blit) {
-      sitPatient(); standDoctor(0.7); kneeGlow(0.45, t); clockTick(t);
+      sitPatient(); standDoctor(0.7); doctor.group.visible = patient.group.visible = false; kneeGlow(0.45, t); clockTick(t);
       cam.position.set(-0.1, 1.5, -0.8); cam.lookAt(-0.5, 1.7, -4.4); render(V3(-0.55, 1.8, -4.4), { aperture: 0.006 }); blit();
       film(540, 790, 620, 806, { acl: 'torn', tearP: 1, meniscus: lt > mn, collateral: lt > co }, eob(seg(lt, 0.1, 0.45)));
       if (lt > mn) tag(360, 1250, 'أذية هلالية', eob(seg(lt, mn, mn + 0.35)), '#E9C46A', -0.04);
