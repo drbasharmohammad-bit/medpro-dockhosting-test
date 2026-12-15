@@ -1,7 +1,6 @@
 import React from 'react';
 
 const SKIN_D = '#F4C79B';
-const SKIN_Z = '#F0B98A';
 const DARK = '#2A1410';
 const MAROON = '#7A2432';
 const GOLD = '#C9973F';
@@ -11,35 +10,45 @@ const blink = (frame: number, fps: number, phase: number) => {
   return cycle < 0.12 ? 0.12 : 1;
 };
 
+// 120ms talking cycle (3.6 frames at 30fps)
 const mouthTalk = (frame: number, active: boolean) =>
-  active ? (Math.sin(frame * 0.85) > -0.2 ? 1 : 0.25) : 0;
+  active ? (Math.sin(frame * 1.745) > -0.2 ? 1 : 0.25) : 0;
 
-type DocExpr = 'explain' | 'firm' | 'calm' | 'listen' | 'smile';
-type ZaqExpr = 'curious' | 'alarmed' | 'grin' | 'listen' | 'relieved';
+export type DocPose = 'idle' | 'point' | 'explain' | 'thinking' | 'celebrate';
+export type DocExpr = 'explain' | 'firm' | 'calm' | 'listen' | 'smile';
+export type ZaqPose = 'idle' | 'point' | 'surprised' | 'thinking' | 'celebrate';
+export type ZaqExpr = 'curious' | 'alarmed' | 'grin' | 'listen' | 'relieved';
 
+/** Doctor (دكتورة ليلى): white coat with maroon accents, hijab, stethoscope.
+ *  Point pose raises her LEFT arm toward the knee (she stands on the right). */
 export const Doctor: React.FC<{
   expr: DocExpr;
+  pose: DocPose;
+  poseK: number; // 0..1 spring toward pose
   active: boolean;
   frame: number;
   fps: number;
-  gesture: number; // 0..1 pointing arm raise
-  wave?: number; // 0..1
-}> = ({expr, active, frame, fps, gesture, wave = 0}) => {
+}> = ({expr, pose, poseK, active, frame, fps}) => {
   const t = frame / fps;
   const bob = Math.sin(t * Math.PI * 2 * 0.45) * 4;
   const bl = blink(frame, fps, 0.4);
   const talk = mouthTalk(frame, active);
-  const armAngle = -gesture * 58 - wave * (38 + Math.sin(t * Math.PI * 2 * 2.2) * 14);
   const browY = expr === 'explain' ? -6 : expr === 'firm' ? 3 : 0;
   const browTilt = expr === 'firm' ? 14 : expr === 'explain' ? -6 : 0;
+  // left arm (knee side): point = extended toward knee; explain = open hands
+  const leftAngle = pose === 'point' ? 105 * poseK : pose === 'explain' ? 52 * poseK : 0;
+  // right arm: thinking = hand to chin; celebrate = raised wave; explain = open
+  const rightAngle = pose === 'celebrate' ? -(150 + Math.sin(t * Math.PI * 2 * 2.2) * 16) * poseK
+    : pose === 'thinking' ? 126 * poseK
+    : pose === 'explain' ? -52 * poseK : 0;
   return (
-    <svg viewBox="0 0 320 480" width="100%" height="100%">
+    <svg viewBox="0 0 320 480" width="100%" height="100%" style={{overflow: 'visible'}}>
       <g transform={`translate(0 ${bob})`}>
-        {/* pointing arm (behind coat edge, rotates at shoulder) */}
-        <g transform={`rotate(${armAngle} 258 238)`}>
+        {/* right arm (celebrate / explain) */}
+        <g transform={`rotate(${rightAngle} 258 238)`}>
           <path d="M 246 226 L 288 226 L 298 352 L 258 358 Z" fill="#FFFFFF" stroke="#D8CDBB" strokeWidth={4} />
+          <path d="M 246 226 L 288 226 L 290 258 L 248 258 Z" fill={MAROON} opacity={0.85} />
           <circle cx={280} cy={366} r={18} fill={SKIN_D} />
-          <rect x={274} y={350} width={11} height={28} rx={5} fill={SKIN_D} transform="rotate(-18 279 364)" />
         </g>
         {/* coat body */}
         <path d="M 62 222 C 62 205 84 196 160 196 C 236 196 258 205 258 222 L 272 472 L 48 472 Z"
@@ -47,12 +56,17 @@ export const Doctor: React.FC<{
         <path d="M 128 200 L 160 268 L 192 200 L 176 196 L 160 232 L 144 196 Z" fill={MAROON} />
         <path d="M 128 200 L 160 268 L 150 330 L 108 222 Z" fill="#F3EDE0" />
         <path d="M 192 200 L 160 268 L 170 330 L 212 222 Z" fill="#F3EDE0" />
+        <rect x={52} y={448} width={216} height={14} fill={MAROON} opacity={0.8} />
         {/* stethoscope */}
         <path d="M 128 210 C 118 258 128 292 158 306 C 184 318 208 310 214 292" fill="none" stroke="#3A3A44" strokeWidth={7} strokeLinecap="round" />
         <circle cx={216} cy={286} r={13} fill={GOLD} stroke="#8A6A28" strokeWidth={3} />
-        {/* resting arm */}
-        <path d="M 74 226 L 44 330 L 72 340 L 92 250 Z" fill="#FFFFFF" stroke="#D8CDBB" strokeWidth={4} />
-        <circle cx={56} cy={346} r={15} fill={SKIN_D} />
+        {/* left arm (pointing arm, knee side) */}
+        <g transform={`rotate(${leftAngle} 70 238)`}>
+          <path d="M 58 226 L 100 226 L 92 352 L 52 346 Z" fill="#FFFFFF" stroke="#D8CDBB" strokeWidth={4} />
+          <path d="M 58 226 L 100 226 L 98 258 L 56 258 Z" fill={MAROON} opacity={0.85} />
+          <circle cx={72} cy={362} r={18} fill={SKIN_D} />
+          <rect x={66} y={344} width={11} height={28} rx={5} fill={SKIN_D} transform="rotate(14 71 358)" />
+        </g>
         {/* hijab */}
         <path d="M 160 14 C 96 14 66 66 68 128 C 69 168 60 196 46 224 C 84 244 236 244 274 224 C 260 196 251 168 252 128 C 254 66 224 14 160 14 Z"
           fill={MAROON} />
@@ -61,14 +75,11 @@ export const Doctor: React.FC<{
         <ellipse cx={160} cy={124} rx={60} ry={70} fill={SKIN_D} />
         <ellipse cx={118} cy={148} rx={12} ry={7} fill="#E8907C" opacity={0.4} />
         <ellipse cx={202} cy={148} rx={12} ry={7} fill="#E8907C" opacity={0.4} />
-        {/* brows */}
         <path d={`M 122 ${104 + browY} Q 138 ${96 + browY + browTilt * 0.3} 152 ${103 + browY}`} fill="none" stroke={DARK} strokeWidth={5} strokeLinecap="round" />
         <path d={`M 168 ${103 + browY} Q 182 ${96 + browY + browTilt * 0.3} 198 ${104 + browY}`} fill="none" stroke={DARK} strokeWidth={5} strokeLinecap="round" />
-        {/* eyes */}
         <g transform={`translate(138 120) scale(1 ${bl})`}><ellipse cx={0} cy={0} rx={7.5} ry={10} fill={DARK} /><circle cx={2.5} cy={-3} r={2.4} fill="#FFF" /></g>
         <g transform={`translate(182 120) scale(1 ${bl})`}><ellipse cx={0} cy={0} rx={7.5} ry={10} fill={DARK} /><circle cx={2.5} cy={-3} r={2.4} fill="#FFF" /></g>
         <path d="M 160 126 Q 165 140 159 146" fill="none" stroke="#C98A5E" strokeWidth={3.5} strokeLinecap="round" />
-        {/* mouth */}
         {talk > 0.1 ? (
           <ellipse cx={160} cy={164} rx={11} ry={4 + 6 * talk} fill="#7A2E2E" />
         ) : expr === 'firm' ? (
@@ -81,73 +92,70 @@ export const Doctor: React.FC<{
   );
 };
 
+/** Zaqzouq: small round bird, ivory/gold, curious. Stands on the left;
+ *  point pose extends his RIGHT wing toward the knee. */
 export const Zaqzouq: React.FC<{
   expr: ZaqExpr;
+  pose: ZaqPose;
+  poseK: number;
   active: boolean;
   frame: number;
   fps: number;
-  handsUp: number; // 0..1
-  wave?: number;
-}> = ({expr, active, frame, fps, handsUp, wave = 0}) => {
+}> = ({expr, pose, poseK, active, frame, fps}) => {
   const t = frame / fps;
-  const bob = Math.sin(t * Math.PI * 2 * 0.45 + 1.3) * 4;
+  const hop = pose === 'celebrate' ? Math.abs(Math.sin(t * Math.PI * 2 * 1.6)) * -14 * poseK : 0;
+  const bob = Math.sin(t * Math.PI * 2 * 0.45 + 1.3) * 4 + hop;
   const bl = blink(frame, fps, 1.9);
   const talk = mouthTalk(frame, active);
-  const tilt = expr === 'curious' ? 6 : 0;
-  const armL = -handsUp * 105 - wave * (120 + Math.sin(t * Math.PI * 2 * 2.4) * 16);
-  const armR = handsUp * 105;
+  const tilt = expr === 'curious' || pose === 'thinking' ? 7 : 0;
+  const wingR = pose === 'point' ? -72 * poseK : pose === 'surprised' ? -118 * poseK
+    : pose === 'celebrate' ? -(118 + Math.sin(t * Math.PI * 2 * 2.4) * 14) * poseK
+    : pose === 'thinking' ? -38 * poseK : 0;
+  const wingL = pose === 'surprised' ? 118 * poseK : pose === 'celebrate' ? (118 + Math.sin(t * Math.PI * 2 * 2.4 + 1) * 14) * poseK : 0;
   const browY = expr === 'alarmed' ? -9 : expr === 'curious' ? -5 : 0;
+  const beakOpen = talk > 0.1 ? 4 + 7 * talk : expr === 'alarmed' ? 9 : 1.5;
   return (
-    <svg viewBox="0 0 320 480" width="100%" height="100%">
+    <svg viewBox="0 0 320 480" width="100%" height="100%" style={{overflow: 'visible'}}>
       <g transform={`translate(0 ${bob})`}>
-        {/* arms */}
-        <g transform={`rotate(${armL} 66 240)`}>
-          <path d="M 52 228 L 86 232 L 78 336 L 46 330 Z" fill="#C98F33" stroke="#A87424" strokeWidth={4} />
-          <circle cx={62} cy={344} r={15} fill={SKIN_Z} />
+        {/* tail */}
+        <path d="M 84 392 L 40 440 L 66 446 L 52 462 L 96 452 Z" fill="#B9832C" />
+        {/* legs + feet */}
+        <path d="M 138 428 L 138 458 M 182 428 L 182 458" stroke="#C98F33" strokeWidth={7} strokeLinecap="round" />
+        <path d="M 122 462 L 154 462 M 166 462 L 198 462" stroke="#C98F33" strokeWidth={7} strokeLinecap="round" />
+        {/* left wing */}
+        <g transform={`rotate(${wingL} 92 300)`}>
+          <path d="M 96 268 C 58 282 44 330 58 372 C 76 358 96 330 102 300 Z" fill="#D9A441" stroke="#A87424" strokeWidth={4} />
         </g>
-        <g transform={`rotate(${armR} 254 240)`}>
-          <path d="M 234 232 L 268 228 L 274 330 L 242 336 Z" fill="#C98F33" stroke="#A87424" strokeWidth={4} />
-          <circle cx={258} cy={344} r={15} fill={SKIN_Z} />
-        </g>
-        {/* hoodie body */}
-        <path d="M 66 228 C 66 208 92 198 160 198 C 228 198 254 208 254 228 L 262 472 L 58 472 Z"
-          fill="#D9A441" stroke="#A87424" strokeWidth={4} />
-        <path d="M 118 202 C 130 226 190 226 202 202 L 190 196 C 178 210 142 210 130 196 Z" fill="#B9832C" />
-        <path d="M 146 224 L 142 262 M 174 224 L 178 262" stroke="#8A5F1C" strokeWidth={5} strokeLinecap="round" />
-        <rect x={118} y={392} width={84} height={52} rx={12} fill="#C98F33" stroke="#A87424" strokeWidth={3.5} />
-        {/* head group */}
-        <g transform={`rotate(${tilt} 160 190)`}>
-          <ellipse cx={160} cy={128} rx={63} ry={70} fill={SKIN_Z} />
-          {/* hair */}
-          <path d="M 96 116 C 90 62 118 34 140 44 L 136 26 L 158 40 L 166 20 L 180 40 L 204 26 L 198 46 C 222 56 230 88 224 118 C 214 92 196 78 160 78 C 124 78 106 92 96 116 Z" fill="#3A2418" />
-          <ellipse cx={116} cy={152} rx={12} ry={7} fill="#E8907C" opacity={0.35} />
-          <ellipse cx={204} cy={152} rx={12} ry={7} fill="#E8907C" opacity={0.35} />
+        {/* body: round ivory bird */}
+        <ellipse cx={160} cy={318} rx={104} ry={118} fill="#FFF6E5" stroke="#D8C9A8" strokeWidth={4} />
+        <ellipse cx={160} cy={352} rx={66} ry={74} fill="#F7DFA8" />
+        {/* head */}
+        <g transform={`rotate(${tilt} 160 200)`}>
+          <circle cx={160} cy={168} r={84} fill="#FFF6E5" stroke="#D8C9A8" strokeWidth={4} />
+          {/* crest */}
+          <path d="M 138 92 C 132 62 146 44 158 56 C 158 38 172 30 178 46 C 188 34 200 44 194 62 C 206 70 204 88 196 96 C 178 82 156 82 138 92 Z" fill={GOLD} />
+          {/* cheeks */}
+          <ellipse cx={104} cy={190} rx={14} ry={9} fill="#E8907C" opacity={0.45} />
+          <ellipse cx={216} cy={190} rx={14} ry={9} fill="#E8907C" opacity={0.45} />
           {/* brows */}
-          <path d={`M 118 ${106 + browY} Q 134 ${97 + browY} 150 ${104 + browY}`} fill="none" stroke={DARK} strokeWidth={5.5} strokeLinecap="round" />
-          <path d={`M 170 ${expr === 'curious' ? 98 : 104 + browY} Q 186 ${expr === 'curious' ? 90 : 97 + browY} 202 ${expr === 'curious' ? 99 : 106 + browY}`} fill="none" stroke={DARK} strokeWidth={5.5} strokeLinecap="round" />
+          <path d={`M 112 ${140 + browY} Q 128 ${131 + browY} 144 ${138 + browY}`} fill="none" stroke={DARK} strokeWidth={5.5} strokeLinecap="round" />
+          <path d={`M 176 ${expr === 'curious' ? 132 : 138 + browY} Q 192 ${expr === 'curious' ? 124 : 131 + browY} 208 ${expr === 'curious' ? 133 : 140 + browY}`} fill="none" stroke={DARK} strokeWidth={5.5} strokeLinecap="round" />
           {/* eyes */}
-          <g transform={`translate(136 124) scale(1 ${bl})`}>
-            <ellipse cx={0} cy={0} rx={expr === 'alarmed' ? 10.5 : 8.5} ry={expr === 'alarmed' ? 14 : 11.5} fill={DARK} />
-            <circle cx={3} cy={-4} r={2.8} fill="#FFF" />
+          <g transform={`translate(130 158) scale(1 ${bl})`}>
+            <ellipse cx={0} cy={0} rx={expr === 'alarmed' ? 11 : 9} ry={expr === 'alarmed' ? 15 : 12} fill={DARK} />
+            <circle cx={3} cy={-4} r={3} fill="#FFF" />
           </g>
-          <g transform={`translate(184 124) scale(1 ${bl})`}>
-            <ellipse cx={0} cy={0} rx={expr === 'alarmed' ? 10.5 : 8.5} ry={expr === 'alarmed' ? 14 : 11.5} fill={DARK} />
-            <circle cx={3} cy={-4} r={2.8} fill="#FFF" />
+          <g transform={`translate(190 158) scale(1 ${bl})`}>
+            <ellipse cx={0} cy={0} rx={expr === 'alarmed' ? 11 : 9} ry={expr === 'alarmed' ? 15 : 12} fill={DARK} />
+            <circle cx={3} cy={-4} r={3} fill="#FFF" />
           </g>
-          <path d="M 160 130 Q 166 144 159 150" fill="none" stroke="#C98A5E" strokeWidth={3.5} strokeLinecap="round" />
-          {/* mouth */}
-          {expr === 'alarmed' && talk <= 0.1 ? (
-            <ellipse cx={160} cy={168} rx={10} ry={13} fill="#7A2E2E" />
-          ) : talk > 0.1 ? (
-            <ellipse cx={160} cy={166} rx={12} ry={4 + 6 * talk} fill="#7A2E2E" />
-          ) : expr === 'grin' ? (
-            <g>
-              <path d="M 138 158 Q 160 180 182 158 Q 160 168 138 158 Z" fill="#7A2E2E" />
-              <path d="M 142 160 Q 160 170 178 160 L 176 166 Q 160 174 144 166 Z" fill="#FFF" />
-            </g>
-          ) : (
-            <path d="M 144 162 Q 160 176 176 162" fill="none" stroke="#7A2E2E" strokeWidth={4.5} strokeLinecap="round" />
-          )}
+          {/* beak */}
+          <path d={`M 138 182 L 182 182 L 160 ${196 + beakOpen} Z`} fill="#E8A33D" stroke="#B97A1E" strokeWidth={3} strokeLinejoin="round" />
+          <path d={`M 146 184 L 174 184 L 160 ${192 + beakOpen * 0.7} Z`} fill="#C97F22" />
+        </g>
+        {/* right wing (pointing wing, knee side) */}
+        <g transform={`rotate(${wingR} 228 300)`}>
+          <path d="M 224 268 C 262 282 276 330 262 372 C 244 358 224 330 218 300 Z" fill="#D9A441" stroke="#A87424" strokeWidth={4} />
         </g>
       </g>
     </svg>

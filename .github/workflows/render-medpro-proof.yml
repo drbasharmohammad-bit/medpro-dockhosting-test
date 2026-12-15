@@ -27,7 +27,7 @@ jobs:
         run: |
           ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name -of default=noprint_wrappers=1 "videos/_remotion_proof/out.mp4"
           mkdir -p renders
-          ffmpeg -y -loglevel error -i "videos/_remotion_proof/out.mp4" -vf scale=1080:1920:flags=lanczos -r 30 -c:v libx264 -profile:v high -level 4.2 -preset medium -crf 21 -maxrate 5M -bufsize 10M -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart "renders/g634-proof.mp4"
+          ffmpeg -y -loglevel error -i "videos/_remotion_proof/out.mp4" -vf scale=1080:1920:flags=lanczos -r 30 -c:v libx264 -profile:v high -level 4.2 -preset medium -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "renders/g634-proof.mp4"
           ls -la "renders/g634-proof.mp4"
       - uses: actions/upload-artifact@v4
         with:

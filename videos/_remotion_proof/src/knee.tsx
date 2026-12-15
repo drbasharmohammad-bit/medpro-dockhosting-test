@@ -4,6 +4,7 @@ export type KneeParams = {
   draw: number; // 0..1 cover draw-on
   effusion: number; // blood in joint
   aclGlow: number;
+  aclDraw: number; // ACL stroke draw-on synced to its spoken name
   fragmentLift: number; // bone avulsion fragment lifted
   tearOpen: number; // ACL mid-substance tear
   drawerShift: number; // tibia translates forward
@@ -76,11 +77,11 @@ export const Knee: React.FC<{p: KneeParams; frame: number; fps: number}> = ({p, 
         {/* fibula head */}
         <ellipse cx={432} cy={486} rx={20} ry={30} fill={BONE} fillOpacity={fillOp} stroke={STROKE} strokeWidth={4}
           pathLength={100} {...dash(p.draw)} />
-        {/* meniscus wedges */}
+        {/* meniscus wedges (desaturate when another structure is the single highlight) */}
         <path d="M 232 424 L 288 424 L 258 444 Z" fill={p.meniscusGlow > 0.4 ? '#E8A33D' : '#9FB8C8'}
-          stroke={STROKE} strokeWidth={3} opacity={fillOp} />
+          stroke={STROKE} strokeWidth={3} opacity={fillOp * (p.aclGlow > 0.6 && p.meniscusGlow <= 0.4 ? 0.55 : 1)} />
         <path d="M 348 424 L 404 424 L 378 444 Z" fill={p.meniscusGlow > 0.4 ? '#E8A33D' : '#9FB8C8'}
-          stroke={STROKE} strokeWidth={3} opacity={fillOp} />
+          stroke={STROKE} strokeWidth={3} opacity={fillOp * (p.aclGlow > 0.6 && p.meniscusGlow <= 0.4 ? 0.55 : 1)} />
         {/* bone fragment at ACL tibial foot */}
         <g transform={`translate(${fragTx} ${fragTy}) rotate(${fragRot} 282 446)`}>
           <path d="M 266 436 L 298 438 L 294 456 L 270 454 Z" fill="#EFD9AC" stroke={STROKE} strokeWidth={3.5} opacity={fillOp} />
@@ -97,12 +98,18 @@ export const Knee: React.FC<{p: KneeParams; frame: number; fps: number}> = ({p, 
         pathLength={100} {...dash(p.draw)} />
       <path d="M 206 448 L 262 470" stroke={STROKE} strokeWidth={7} strokeLinecap="round" opacity={0.55 * fillOp} />
 
-      {/* ---------- PCL (behind, muted) ---------- */}
-      <path d="M 296 356 L 318 362 L 384 452 L 362 458 Z" fill="#B98A94" opacity={0.75 * fillOp} />
+      {/* ---------- PCL (behind, muted; desaturates under ACL highlight) ---------- */}
+      <path d="M 296 356 L 318 362 L 384 452 L 362 458 Z" fill="#B98A94"
+        opacity={fillOp * (p.aclGlow > 0.6 ? 0.45 : 0.75)} />
 
       {/* ---------- ACL ---------- */}
       {p.aclGlow > 0.05 && (
         <ellipse cx={312} cy={404} rx={52} ry={66} fill="#E74C3C" opacity={0.22 * p.aclGlow * (0.6 + 0.4 * pulse)} />
+      )}
+      {/* draw-on stroke synced to the spoken word «المتصالب» */}
+      {p.aclDraw > 0.01 && p.aclDraw < 0.99 && (
+        <path d="M 340 358 L 290 446" fill="none" stroke="#E74C3C" strokeWidth={30} strokeLinecap="round"
+          pathLength={100} strokeDasharray={100} strokeDashoffset={100 * (1 - p.aclDraw)} opacity={0.85} />
       )}
       {p.tearOpen < 0.5 ? (
         <path d="M 326 354 L 354 362 L 304 450 L 276 444 Z" fill={aclFill} stroke={MAROON} strokeWidth={3.5}
@@ -148,24 +155,27 @@ export const Knee: React.FC<{p: KneeParams; frame: number; fps: number}> = ({p, 
         </g>
       )}
 
-      {/* ---------- labels ---------- */}
-      <g fontFamily="ThmanyahSans" fontWeight={700} fontSize={29} fill={MAROON} opacity={labelOp}>
-        <text x={462} y={150}>عظم الفخذ</text>
-        <line x1={456} y1={142} x2={384} y2={150} stroke={MAROON} strokeWidth={2.5} opacity={0.6} />
-        <text x={462} y={636}>عظم الساق</text>
-        <line x1={456} y1={628} x2={392} y2={620} stroke={MAROON} strokeWidth={2.5} opacity={0.6} />
-        <text x={18} y={322}>الرضفة</text>
-        <line x1={92} y1={330} x2={172} y2={368} stroke={MAROON} strokeWidth={2.5} opacity={0.6} />
-        <text x={30} y={606}>الغضروف الهلالي</text>
-        <line x1={128} y1={588} x2={252} y2={440} stroke={MAROON} strokeWidth={2.5} opacity={0.6} />
+      {/* ---------- labels: Arabic + English, leader to the exact part ---------- */}
+      <g fontFamily="ThmanyahSans" fontWeight={700} fontSize={25} fill={MAROON} opacity={labelOp}>
+        <text x={446} y={150}>عظم الفخذ · Femur</text>
+        <line x1={442} y1={142} x2={384} y2={150} stroke={MAROON} strokeWidth={2.5} opacity={0.6} />
+        <text x={446} y={636}>عظم الساق · Tibia</text>
+        <line x1={442} y1={628} x2={392} y2={620} stroke={MAROON} strokeWidth={2.5} opacity={0.6} />
+        <text x={14} y={322}>الرضفة · Patella</text>
+        <line x1={150} y1={330} x2={174} y2={366} stroke={MAROON} strokeWidth={2.5} opacity={0.6} />
+        <text x={24} y={606}>الغضروف الهلالي · Meniscus</text>
+        <line x1={140} y1={588} x2={252} y2={440} stroke={MAROON} strokeWidth={2.5} opacity={0.6} />
       </g>
       <g opacity={labelOp}>
-        <rect x={6} y={196} width={252} height={52} rx={26}
+        <rect x={4} y={178} width={312} height={86} rx={24}
           fill={p.aclGlow > 0.5 ? GOLD : '#FFF7E8'} stroke={MAROON} strokeWidth={2.5} />
-        <text x={132} y={231} textAnchor="middle" fontFamily="ThmanyahSans" fontWeight={700} fontSize={27} fill={MAROON}>
+        <text x={160} y={216} textAnchor="middle" fontFamily="ThmanyahSans" fontWeight={700} fontSize={26} fill={MAROON}>
           الرباط المتصالب الأمامي
         </text>
-        <line x1={238} y1={248} x2={300} y2={392} stroke={MAROON} strokeWidth={2.5} opacity={0.7} />
+        <text x={160} y={246} textAnchor="middle" fontFamily="ThmanyahSans" fontWeight={500} fontSize={18} fill="#7A5A3A">
+          Anterior Cruciate Ligament · ACL
+        </text>
+        <line x1={252} y1={264} x2={300} y2={392} stroke={MAROON} strokeWidth={2.5} opacity={0.7} />
       </g>
     </svg>
   );
