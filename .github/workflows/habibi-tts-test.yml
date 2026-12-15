@@ -11,6 +11,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Install ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
       - name: Install f5-tts (CPU)
         run: |
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
