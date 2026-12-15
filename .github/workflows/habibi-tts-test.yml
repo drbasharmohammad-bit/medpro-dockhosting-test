@@ -13,7 +13,7 @@ jobs:
           python-version: "3.11"
       - name: Install f5-tts (CPU)
         run: |
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install -q f5-tts
       - name: Download Habibi MSA weights
         run: |
