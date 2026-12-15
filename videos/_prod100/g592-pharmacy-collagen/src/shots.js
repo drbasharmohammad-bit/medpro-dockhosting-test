@@ -86,7 +86,7 @@ export function buildShots() {
     add({ id: 'S5', at: st, cam: [540, 760], note: 'foods build skin fibers on بروتين; vitamin C sparkle',
       draw(lt) {
         bg();
-        K.fishIcon(300, 430, 1.0); K.eggIcon(540, 430, 0.95); K.bean(790, 430, 0.9, 0.4);
+        K.fishIcon(300, 430, 1.0); K.eggIcon(540, 430, 0.95); K.bean(790, 430, 1.5, 0.4);
         K.skinLayers(540, 850, 1.15, 0, eio(seg(lt, prot, prot + 0.7)));
         K.pill('بروتين كافٍ', 300, 640, 54, C.ink, C.white, lt > prot ? eob(seg(lt, prot, prot + 0.3)) : 0);
         K.pill('فيتامين ج · Vitamin C', 770, 640, 50, C.leaf, C.white, lt > vit ? eob(seg(lt, vit, vit + 0.3)) : 0);
@@ -161,10 +161,10 @@ export function buildShots() {
     add({ id: 'S10', at: st, cam: [540, 780], note: 'three icons assemble over glowing skin',
       draw(lt) {
         K.room();
-        K.skinLayers(540, 900, 1.0, 0, 0.8 + 0.2 * Math.sin(lt * 4));
-        K.fishIcon(300, 480, 1.0); K.eggIcon(540, 480, 0.9); K.sunscreen(790, 480, 0.85);
+        K.fishIcon(300, 400, 1.0); K.eggIcon(540, 400, 0.9); K.sunscreen(790, 400, 0.85);
+        K.skinLayers(540, 660, 0.95, 0, 0.8 + 0.2 * Math.sin(lt * 4));
         K.pill('شباب بلا وعود', 540, 300, 62, C.leaf, C.white, lt > prot2 ? eob(seg(lt, prot2, prot2 + 0.3)) : 0);
-        K.woman({ x: 540, y: 1120, s: 0.7, mouth: 'smile', eyes: 'n' });
+        K.woman({ x: 540, y: 1140, s: 0.68, mouth: 'smile', eyes: 'n' });
       } });
     cue(st, 'whoosh'); cue(st + prot, 'pop'); cue(st + prot2, 'sparkle', { dur: 0.9 });
   }
@@ -176,7 +176,7 @@ export function buildShots() {
     add({ id: 'S11', at: st, cam: [540, 760], note: 'fact pills build under skin layers',
       draw(lt) {
         bg();
-        K.skinLayers(540, 430, 0.95, 0, 0.7);
+        K.skinLayers(540, 460, 1.15, 0, 0.7);
         facts.forEach(([txt, at], i) => {
           K.pill(txt, 540, 720 + i * 150, i === 2 ? 66 : 60, i === 2 ? C.leaf : C.ink, i === 2 ? C.white : C.yellow, lt > at ? eob(seg(lt, at, at + 0.3)) : 0);
         });
