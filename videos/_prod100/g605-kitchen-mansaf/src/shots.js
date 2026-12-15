@@ -93,12 +93,12 @@ export function buildShots() {
       draw(lt) {
         bg();
         K.woman({ x: 320, y: 920, s: 1.05, arm: K.ARM.point, finger: 0.15, mouth: 'grin', look: 1 });
-        rr(230, 330, 180, 70, 30); ctx.fillStyle = C.white; ctx.fill(); // chef hat band
-        ell(320, 320, 95, 55, C.white);
+        rr(230, 385, 180, 60, 28); ctx.fillStyle = C.white; ctx.fill(); // chef hat band
+        ell(320, 380, 95, 55, C.white);
         K.pill('شيف أبو جميد', 320, 1080, 52, C.pinkDark, C.white, eob(seg(lt, 0.1, 0.4)));
         tray(720, 780, 1.0, { lt });
-        jameedBowl(720, 560, 1.1, lt);
-        K.tag('جميد · Jameed', 720, 360, 720, 480, 54, lt > jam ? eob(seg(lt, jam, jam + 0.3)) : 0);
+        jameedBowl(720, 650, 1.25, lt);
+        K.tag('جميد · Jameed', 720, 380, 720, 540, 54, lt > jam ? eob(seg(lt, jam, jam + 0.3)) : 0);
         if (lt > feast) K.burst(720, 700, 2.2, clamp(1 - (lt - feast) * 1.1));
       } });
     cue(st, 'whoosh'); cue(st + jam, 'pop'); cue(st + feast, 'sparkle', { dur: 0.9 });
@@ -182,9 +182,9 @@ export function buildShots() {
         K.woman({ x: 250, y: 980, s: 0.9, mouth: 'smile', look: 1 });
         tray(640, 820, 1.05, { ghee: 0.4, lt });
         const slide = eio(seg(lt, veg, veg + 0.8));
-        salad(lerp(1150, 850, slide), 560, 1.15);
+        salad(lerp(1150, 850, slide), 600, 1.35);
         if (lt > side) K.burst(850, 520, 1.7, clamp(1 - (lt - side) * 1.1));
-        K.tag('سلطة · Salad', 850, 330, 850, 460, 54, lt > veg ? eob(seg(lt, veg, veg + 0.3)) : 0);
+        K.tag('سلطة · Salad', 850, 350, 850, 490, 54, lt > veg ? eob(seg(lt, veg, veg + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + veg, 'slide', { dur: 0.8 }); cue(st + side, 'pop');
   }
@@ -196,7 +196,7 @@ export function buildShots() {
       draw(lt) {
         K.room();
         K.man({ x: 280, y: 950, s: 1.0, mouth: 'smile', look: 1 });
-        salad(640, 700, 1.3);
+        salad(640, 700, 1.45);
         if (lt > fib) for (let i = 0; i < 5; i++) { const ph = (lt * 0.9 + i * 0.2) % 1; ell(560 + i * 40, 600 - ph * 110, 20, 11, C.leaf, i * 0.5); }
         const lift = eio(seg(lt, heavy, heavy + 0.9));
         rr(800, 780 - lift * 120, 130, 100, 16); ctx.fillStyle = C.watch; ctx.fill();
@@ -247,10 +247,10 @@ export function buildShots() {
     add({ id: 'S10', at: st, cam: [540, 760], note: 'balanced tray on معتدل, excess crossed on إفراط',
       draw(lt) {
         K.room();
-        tray(540, 760 + bob(lt, 5), 1.15, { ghee: 0.35, lt });
-        salad(850, 560, 0.95); waterGlass(230, 580, 0.9, lt);
-        K.woman({ x: 540, y: 1100, s: 0.8, mouth: 'grin', eyes: 'closed' });
-        if (lt > mod) K.burst(540, 650, 2.0, clamp(1 - (lt - mod) * 1.1));
+        tray(540, 630 + bob(lt, 5), 1.05, { ghee: 0.35, lt });
+        salad(860, 600, 1.0); waterGlass(230, 580, 0.9, lt);
+        K.woman({ x: 540, y: 1180, s: 0.75, mouth: 'grin', eyes: 'closed' });
+        if (lt > mod) K.burst(540, 580, 2.0, clamp(1 - (lt - mod) * 1.1));
         if (lt > exc) { rr(820, 800, 120, 90, 14); ctx.fillStyle = C.yellow; ctx.fill(); K.redX(880, 845, 0.36 * eob(seg(lt, exc, exc + 0.22)), 1); }
         K.pill('وليمة بلا إفراط · Feast, no excess', 540, 350, 50, C.ink, C.yellow, lt > exc ? eob(seg(lt, exc, exc + 0.3)) : 0);
       } });
@@ -264,7 +264,7 @@ export function buildShots() {
     add({ id: 'S11', at: st, cam: [540, 760], note: 'three summary pills on their words',
       draw(lt) {
         bg();
-        tray(540, 430 + bob(lt), 0.95, { ghee: 0.35, lt });
+        tray(540, 470 + bob(lt), 1.15, { ghee: 0.35, lt });
         facts.forEach(([txt, at], i) => {
           const last = i === 2;
           K.pill(txt, 540, 730 + i * 145, last ? 66 : 62, last ? C.red : C.ink, last ? C.white : C.yellow, lt > at ? eob(seg(lt, at, at + 0.3)) : 0);
@@ -279,7 +279,7 @@ export function buildShots() {
     add({ id: 'S12', at: st, cam: [540, 760], zoom: 0.1, note: 'brand end card: subscribe + Med Pro app',
       draw(lt) {
         ctx.fillStyle = C.navy; ctx.fillRect(-300, -300, W + 600, H + 600);
-        tray(540, 520 + bob(lt), 1.05, { ghee: 0.35, lt });
+        tray(540, 510 + bob(lt), 1.2, { ghee: 0.35, lt });
         if (lt > sub) bigText('اشتركوا بالقناة', 540, 905, 118, C.yellow, 0, eob(seg(lt, sub, sub + 0.35)));
         if (lt > fol) K.pill('قناة ميد برو', 540, 685, 54, C.white, C.ink, eob(seg(lt, fol, fol + 0.3)));
         if (lt > cases) K.pill('حالات أغرب · Stranger cases', 540, 775, 50, C.pinkDark, C.white, eob(seg(lt, cases, cases + 0.3)));
