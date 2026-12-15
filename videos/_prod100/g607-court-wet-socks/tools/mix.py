@@ -133,6 +133,33 @@ def music_tension():
     x = lp(x, 2200); fade = np.ones(N); fo = int(1.5 * SR); fade[-fo:] = np.linspace(1, 0, fo); fi = int(0.8 * SR); fade[:fi] *= np.linspace(0, 1, fi)
     return x / (np.abs(x).max() + 1e-9) * fade
 
+
+def music_curious():
+    """playful plucked pentatonic bounce for curious explainers (script.json "music": "curious")"""
+    bpm = 112; beat = 60 / bpm; bar = beat * 4
+    chords = [[261.6, 329.6, 392.0], [349.2, 440.0, 523.3], [220.0, 261.6, 329.6], [196.0, 293.7, 392.0]]
+    penta = [523.3, 587.3, 659.3, 784.0, 880.0, 1046.5]
+    x = np.zeros(N)
+    nb = int(np.ceil(DUR / bar)) + 1
+    for b in range(nb):
+        ch = chords[b % 4]; st = int(b * bar * SR); n = int(bar * SR)
+        if st >= N: break
+        t = tt(bar); e = np.minimum(1, t / 0.3) * np.minimum(1, (bar - t) / 0.3)
+        pad = sum(np.sin(2 * np.pi * f / 2 * t) + 0.2 * np.sin(2 * np.pi * f * t) for f in ch) * e * 0.07
+        x[st:st + n] += pad[:max(0, min(n, N - st))]
+        for k in range(4):  # soft bass bounce on beats
+            f = ch[0] / 2; ps = st + int(k * beat * SR); pn = int(0.32 * SR)
+            if ps + pn >= N: continue
+            pt = tt(0.32); x[ps:ps + pn] += np.sin(2 * np.pi * f * pt) * env(pn, 0.004, 5) * 0.16
+        for k in range(8):  # curious pluck melody, eighth notes
+            f = penta[(b * 3 + [0, 2, 4, 3, 5, 4, 2, 1][k]) % len(penta)]; ps = st + int(k * beat / 2 * SR); pn = int(0.42 * SR)
+            if ps + pn >= N: continue
+            pt = tt(0.42); pl = (np.sin(2 * np.pi * f * pt) + 0.3 * np.sin(4 * np.pi * f * pt)) * env(pn, 0.003, 6) * 0.11
+            x[ps:ps + pn] += pl
+    x = lp(x, 3400)
+    fade = np.ones(N); fo = int(1.2 * SR); fade[-fo:] = np.linspace(1, 0, fo); fi = int(0.5 * SR); fade[:fi] *= np.linspace(0, 1, fi)
+    return x / (np.abs(x).max() + 1e-9) * fade
+
 def load_audio(f):
     out = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(f), '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
     a = np.frombuffer(out, dtype=np.float32).reshape(-1, 2).astype(np.float64); return a
@@ -149,7 +176,7 @@ if vf.exists():
 # music
 mus = script.get('music', 'bed')
 if mus and mus != 'none':
-    m = music_bed() if mus == 'bed' else music_tension() if mus == 'tension' else None
+    m = music_bed() if mus == 'bed' else music_tension() if mus == 'tension' else music_curious() if mus == 'curious' else None
     if m is None:
         a = load_audio(P / mus)[:N]; m = np.zeros(N); m[:len(a)] = a.mean(1); m /= np.abs(m).max() + 1e-9
     m = np.stack([m, m], 1) * db(-24 if voice is not None else -20)
