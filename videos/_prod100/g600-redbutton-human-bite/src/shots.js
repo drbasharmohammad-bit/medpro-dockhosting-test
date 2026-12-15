@@ -58,7 +58,7 @@ export function buildShots() {
         K.lips(320, 520, 0.95, { sore: 0, open: 0.8 });
         K.bacteriaRods(320, 520, 0.95, 5, eio(seg(lt, bk, bk + 0.6)), t);
         K.finger(800, 720, 1.05, { marks: 1, red: 0.7, joint: eio(seg(lt, mf, mf + 0.6)) }, t);
-        K.tag('مفصل الإصبع · Finger joint', 800, 290, 800, 680, 50, lt > mf ? eob(seg(lt, mf, mf + 0.3)) : 0);
+        K.tag('مفصل الإصبع · Joint', 640, 290, 800, 680, 50, lt > mf ? eob(seg(lt, mf, mf + 0.3)) : 0);
         K.pill('فم مليء بكتيريا', 320, 300, 56, C.ink, C.yellow, lt > bk ? eob(seg(lt, bk, bk + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + bk, 'pop', { gain: 0.6 }); cue(st + mf, 'alarm', { dur: 0.6, gain: 0.35 }); }
@@ -136,7 +136,7 @@ export function buildShots() {
         K.calendar(360, 620, 0.7, '✓', 'VACCINE');
         K.shield(360, 330, 0.5, lt > tr ? eob(seg(lt, tr, tr + 0.3)) : 0);
         if (lt > jr) K.syringe(800, 600, 1.0 * eob(seg(lt, jr, jr + 0.3)), 0.3, { fill: 0.9 });
-        K.tag('جرعة منشطة · Booster dose', 800, 300, 800, 520, 52, lt > jr ? eob(seg(lt, jr, jr + 0.3)) : 0);
+        K.tag('جرعة منشطة · Booster', 660, 300, 800, 520, 52, lt > jr ? eob(seg(lt, jr, jr + 0.3)) : 0);
         K.pill('تاريخ تطعيمك يقرر', 540, 1100, 60, C.ink, C.yellow, lt > tr ? eob(seg(lt, tr, tr + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + tr, 'pop'); cue(st + jr, 'sparkle', { dur: 0.7, gain: 0.5 }); }
