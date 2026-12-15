@@ -21,7 +21,7 @@ jobs:
           python-version: "3.11"
       - name: Install faster-whisper
         run: |
-          pip install -q "faster-whisper==1.1.1" "av==12.3.0"
+          pip install -q "faster-whisper==1.1.1" "av==12.3.0" requests huggingface_hub tokenizers onnxruntime
           python3 -c "import faster_whisper, av; print('fw ok')"
       - name: Transcribe
         run: |
