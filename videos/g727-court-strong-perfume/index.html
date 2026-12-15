@@ -1,0 +1,117 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>@font-face{font-family:Thmanyah;src:url(assets/thmanyah-bold.otf);font-weight:400 900}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#f6efe3}
+#root{position:relative;width:1080px;height:1920px}
+#fig{position:absolute;left:40px;top:330px;width:1000px;height:690px;object-fit:cover;border-radius:36px}
+canvas{position:absolute;left:0;top:0;display:block;width:1080px;height:1920px}</style></head>
+<body><div id="root" data-composition-id="main" data-start="0" data-duration="54.85" data-fps="30" data-width="1080" data-height="1920">
+<video id="fig" class="clip" data-start="0" data-duration="54.85" data-track-index="1" src="assets/figure.mp4" muted playsinline></video>
+<canvas id="c" width="1080" height="1920"></canvas>
+<audio class="clip" data-start="0" data-duration="54.85" data-track-index="5" src="voice.mp3"></audio>
+</div>
+<script>const W=1080,H=1920,FPS=30,DURATION=54.85;
+const WORDS=[{"w": "في", "start": 0.35, "end": 0.57}, {"w": "محكمة", "start": 0.57, "end": 1.02}, {"w": "الجسم", "start": 1.02, "end": 1.54}, {"w": "أنف", "start": 1.54, "end": 1.83}, {"w": "حساس", "start": 1.83, "end": 2.2}, {"w": "يرفع", "start": 2.2, "end": 2.57}, {"w": "دعوى", "start": 2.57, "end": 2.94}, {"w": "على", "start": 2.94, "end": 3.24}, {"w": "عطر", "start": 3.24, "end": 3.54}, {"w": "قوي", "start": 3.54, "end": 3.91}, {"w": "أنا", "start": 4.46, "end": 4.74}, {"w": "قاضية", "start": 4.74, "end": 5.17}, {"w": "المحكمة", "start": 5.17, "end": 5.81}, {"w": "والعطور", "start": 5.81, "end": 6.38}, {"w": "القوية", "start": 6.38, "end": 6.88}, {"w": "قد", "start": 6.88, "end": 7.1}, {"w": "تهيج", "start": 7.1, "end": 7.45}, {"w": "أنفاً", "start": 7.45, "end": 7.88}, {"w": "وصداعاً", "start": 7.88, "end": 8.45}, {"w": "عند", "start": 8.45, "end": 8.74}, {"w": "حساسين", "start": 8.74, "end": 9.31}, {"w": "أنا", "start": 9.79, "end": 10.13}, {"w": "زقزوق", "start": 10.13, "end": 10.72}, {"w": "رششت", "start": 10.72, "end": 11.14}, {"w": "عشر", "start": 11.14, "end": 11.48}, {"w": "رشات", "start": 11.48, "end": 11.91}, {"w": "لأبقى", "start": 11.91, "end": 12.42}, {"w": "فواحاً", "start": 12.42, "end": 13.09}, {"w": "رشة", "start": 13.57, "end": 13.93}, {"w": "أو", "start": 13.93, "end": 14.19}, {"w": "رشتان", "start": 14.19, "end": 14.72}, {"w": "تكفيان", "start": 14.72, "end": 15.42}, {"w": "وأنفك", "start": 15.42, "end": 15.95}, {"w": "يتعود", "start": 15.95, "end": 16.48}, {"w": "فلا", "start": 16.48, "end": 16.84}, {"w": "يشم", "start": 16.84, "end": 17.19}, {"w": "قوته", "start": 17.19, "end": 17.72}, {"w": "يعني", "start": 18.2, "end": 18.6}, {"w": "عندي", "start": 18.6, "end": 19.0}, {"w": "حساسية", "start": 19.0, "end": 19.56}, {"w": "عطر", "start": 19.56, "end": 19.95}, {"w": "تهيج", "start": 20.43, "end": 20.78}, {"w": "كيميائي", "start": 20.78, "end": 21.32}, {"w": "شائع", "start": 21.32, "end": 21.73}, {"w": "والحساسية", "start": 21.73, "end": 22.41}, {"w": "الحقيقية", "start": 22.41, "end": 23.02}, {"w": "أقل", "start": 23.02, "end": 23.3}, {"w": "حدوثاً", "start": 23.3, "end": 23.84}, {"w": "الربو", "start": 24.32, "end": 24.85}, {"w": "يتأثر", "start": 24.85, "end": 25.38}, {"w": "بالروائح", "start": 25.38, "end": 26.27}, {"w": "نعم", "start": 26.75, "end": 27.12}, {"w": "روائح", "start": 27.12, "end": 27.57}, {"w": "قوية", "start": 27.57, "end": 27.94}, {"w": "قد", "start": 27.94, "end": 28.17}, {"w": "تحفز", "start": 28.17, "end": 28.54}, {"w": "ضيق", "start": 28.54, "end": 28.84}, {"w": "نفس", "start": 28.84, "end": 29.14}, {"w": "عند", "start": 29.14, "end": 29.44}, {"w": "بعض", "start": 29.44, "end": 29.74}, {"w": "مرضى", "start": 29.74, "end": 30.11}, {"w": "الربو", "start": 30.11, "end": 30.63}, {"w": "أختار", "start": 31.11, "end": 31.52}, {"w": "عطراً", "start": 31.52, "end": 31.93}, {"w": "خفيفاً", "start": 31.93, "end": 32.41}, {"w": "للمكتب", "start": 32.41, "end": 32.95}, {"w": "احترام", "start": 33.43, "end": 33.93}, {"w": "مساحة", "start": 33.93, "end": 34.35}, {"w": "مشتركة", "start": 34.35, "end": 34.92}, {"w": "وتهوية", "start": 34.92, "end": 35.41}, {"w": "جيدة", "start": 35.41, "end": 35.76}, {"w": "تخفف", "start": 35.76, "end": 36.12}, {"w": "الإزعاج", "start": 36.12, "end": 36.75}, {"w": "فواح", "start": 37.23, "end": 37.68}, {"w": "باعتدال", "start": 37.68, "end": 38.48}, {"w": "وأنوف", "start": 38.48, "end": 39.01}, {"w": "الجيران", "start": 39.01, "end": 39.73}, {"w": "بأمان", "start": 39.73, "end": 40.35}, {"w": "العطر", "start": 40.83, "end": 41.27}, {"w": "القوي", "start": 41.27, "end": 41.7}, {"w": "قد", "start": 41.7, "end": 41.92}, {"w": "يهيج", "start": 41.92, "end": 42.28}, {"w": "الأنف", "start": 42.28, "end": 42.72}, {"w": "والصداع", "start": 42.72, "end": 43.3}, {"w": "والربو", "start": 43.3, "end": 43.81}, {"w": "عند", "start": 43.81, "end": 44.1}, {"w": "حساسين", "start": 44.1, "end": 44.69}, {"w": "والاعتدال", "start": 44.69, "end": 45.41}, {"w": "احترام", "start": 45.41, "end": 46.0}, {"w": "اشتركوا", "start": 46.48, "end": 46.96}, {"w": "بالقناة", "start": 46.96, "end": 47.51}, {"w": "لا", "start": 47.51, "end": 47.69}, {"w": "تنسوا", "start": 47.69, "end": 48.05}, {"w": "تشتركوا", "start": 48.05, "end": 48.54}, {"w": "بالقناة", "start": 48.54, "end": 49.09}, {"w": "وتابع", "start": 49.09, "end": 49.45}, {"w": "قناة", "start": 49.45, "end": 49.75}, {"w": "ميد", "start": 49.75, "end": 50.0}, {"w": "برو", "start": 50.0, "end": 50.3}, {"w": "حالات", "start": 50.3, "end": 50.66}, {"w": "أغرب", "start": 50.66, "end": 50.97}, {"w": "داخل", "start": 50.97, "end": 51.27}, {"w": "تطبيق", "start": 51.27, "end": 51.63}, {"w": "ميد", "start": 51.63, "end": 51.88}, {"w": "برو", "start": 51.88, "end": 52.18}, {"w": "التطبيق", "start": 52.18, "end": 52.67}, {"w": "موجود", "start": 52.67, "end": 53.03}, {"w": "في", "start": 53.03, "end": 53.21}, {"w": "البايو", "start": 53.21, "end": 53.7}];
+const PARA_OF=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12];
+const SCENE_T=[0.3, 4.41, 9.74, 13.52, 18.15, 20.38, 24.27, 26.7, 31.06, 33.38, 37.18, 40.78, 46.43];
+const DATA={"series": "محكمة الجسم", "coverQ": "عطر يخنق؟!", "coverW": "زجاجة عطر", "color": "#7c2d12", "chips": [["رشتان تكفيان", "اعتدال فواح"], ["أنف يتعود", "لا يشم قوته"], ["تهيج كيميائي", "شائع الحدوث"], ["ربو حساس", "روائح تحفز"]], "cards": [["صداع وعطاس", "أعراض تهيج"], ["مساحة مشتركة", "احترام لازم"], ["تهوية جيدة", "إزعاج أقل"], ["عطر خفيف", "مكتب ألطف"]], "characters": ["قاضية المحكمة", "زقزوق"], "skillLabel": "مهارة anatomy — شكلها الأصلي المتحرك"};
+const cv=document.getElementById('c');const g=cv.getContext('2d');
+const logo=new Image();let logoReady=false;logo.onload=()=>{logoReady=true;};logo.src='assets/logo.png';
+
+const D=DATA;
+const C={maroon:"#7a1e2b",maroonD:"#4a0f1a",gold:"#c9972b",goldHi:"#f2c14e",cream:"#fff4dc",ink:"#241726",paper:"#f6efe3"};
+function rr(x,y,w,h,r,fill,stroke,lw){g.beginPath();g.roundRect(x,y,w,h,r);if(fill){g.fillStyle=fill;g.fill();}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw||5;g.stroke();}}
+function txt(s,x,y,size,color,weight){g.save();g.direction="rtl";g.font=(weight||700)+" "+size+"px Thmanyah, sans-serif";g.fillStyle=color;g.textAlign="center";g.textBaseline="middle";g.fillText(s,x,y);g.restore();}
+function pop(lt,delay){const u=Math.min(1,Math.max(0,(lt-delay)/0.35));return 1-Math.pow(1-u,3);}
+function paraAt(t){let p=0;for(let i=0;i<SCENE_T.length;i++)if(t>=SCENE_T[i])p=i;return p;}
+window.renderFrame=function(t){
+  const si=paraAt(t), lt=t-SCENE_T[si];
+  // ivory paper bg with maroon/gold accents (impeccable wave12)
+  const grad=g.createLinearGradient(0,0,0,H);grad.addColorStop(0,"#fbf6ea");grad.addColorStop(1,"#f0e2c8");
+  g.fillStyle=grad;g.fillRect(0,0,W,H);
+  g.fillStyle=D.color;g.fillRect(0,0,W,18);
+  // header banner
+  const hu=pop(lt,0.05);
+  g.save();g.translate(540,175);g.scale(0.92+0.08*hu,0.92+0.08*hu);g.translate(-540,-175);
+  rr(45,55,990,240,48,C.maroon,C.gold,6);
+  txt(D.coverW,540,140,92,C.cream,900);
+  txt(D.coverQ+" — "+D.series,540,240,52,C.goldHi);
+  g.restore();
+  // figure window: transparent hole showing recorded original figure video
+  g.clearRect(40,330,1000,690);
+  rr(40,330,1000,690,36,null,C.gold,7);
+  g.save();g.beginPath();g.roundRect(28,318,1024,714,44);g.strokeStyle="rgba(201,151,43,.8)";
+  g.lineWidth=5;g.setLineDash([26,18]);g.lineDashOffset=-t*70;g.stroke();g.setLineDash([]);
+  g.beginPath();g.roundRect(16,306,1048,738,50);g.strokeStyle="rgba(122,30,43,.55)";
+  g.lineWidth=4;g.setLineDash([12,16]);g.lineDashOffset=t*55;g.stroke();g.setLineDash([]);g.restore();
+  rr(40,330,1000,64,36,"rgba(36,23,38,.88)",null,0);
+  txt(D.skillLabel,540,363,40,C.cream);
+  // chips/cards card
+  let card=null,cardFill="#ffffff";
+  if(si===0){card=D.chips[0];cardFill="#fff3b0";}
+  else if(si>=1&&si<=10){const idx=(si-1)>>1;card=(si%2===1)?D.chips[idx]:D.cards[idx];cardFill=(si%2===1)?"#ffffff":"#fff3b0";}
+  else if(si===11){card=D.chips[3];cardFill="#fff3b0";}
+  if(si===12){
+    rr(70,1060,940,300,52,C.maroon,C.gold,7);
+    txt("اشتركوا بالقناة!",540,1155,96,C.cream,900);
+    txt("تابع قناة ميد برو",540,1275,72,C.goldHi,900);
+    if(logoReady)g.drawImage(logo,440,700,200,200);
+  }else if(card){
+    const cu=pop(lt,0.25);
+    g.save();g.translate(540,1195);g.scale(0.94+0.06*cu,0.94+0.06*cu);g.translate(-540,-1195);
+    rr(70,1055,940,280,48,cardFill,D.color,6);
+    txt(card[0],540,1145,76,C.maroonD,900);
+    txt(card[1],540,1255,62,"#33302e");
+    g.restore();
+  }
+  // speaker capsules (voice matches character gender/age, meta documented)
+  const speaker=(si>=1&&si<=10)?(si%2===1?0:1):(si===11?0:-1);
+  [[D.characters[0],300,C.maroon,0],[D.characters[1],780,"#2f6f6a",1]].forEach(([name,x,col,i])=>{
+    const on=speaker===i||si===12;
+    g.save();g.font="700 42px Thmanyah, sans-serif";
+    const w=Math.min(440,g.measureText(name).width+76);
+    rr(x-w/2,1372,w,76,38,on?col:"rgba(36,23,38,.35)",on?C.gold:null,on?5:0);
+    txt(name,x,1412,42,C.cream);
+    if(on){g.beginPath();g.arc(x,1352,10+Math.sin(t*6)*2.5,0,7);g.fillStyle=C.gold;g.fill();
+      g.beginPath();g.arc(x,1412,62+Math.sin(t*5)*5,0,7);g.strokeStyle="rgba(242,193,78,.7)";g.lineWidth=5;g.setLineDash([14,10]);g.lineDashOffset=-t*50;g.stroke();g.setLineDash([]);}
+    g.restore();
+  });
+  // Med Pro pill separated above captions
+  rr(290,1508,500,50,25,C.maroon,4);
+  g.save();g.direction="ltr";g.font="700 32px Thmanyah, sans-serif";g.fillStyle=C.cream;
+  g.textAlign="center";g.textBaseline="middle";g.fillText("Med Pro • تابع قناة ميد برو",540,1535);g.restore();
+  // word captions, page of 3, active gold + filling underline
+  const words=WORDS.filter((w,i)=>PARA_OF[i]===si);
+  if(words.length){
+    const idx=words.findIndex(w=>t>=w.start-0.05&&t<w.end+0.25);
+    const cur=idx>=0?idx:(t<words[0].start?0:words.length-1);
+    const pageStart=Math.floor(cur/3)*3;
+    const page=words.slice(pageStart,pageStart+3);
+    rr(70,1592,940,150,42,"rgba(36,23,38,.92)",5);
+    g.save();g.font="700 64px Thmanyah, sans-serif";
+    const widths=page.map(w=>g.measureText(w.w).width);
+    const total=widths.reduce((a,b)=>a+b,0)+36*(page.length-1);
+    let x=540+total/2;
+    page.forEach((w,i)=>{
+      const active=pageStart+i===cur;
+      txt(w.w,x-widths[i]/2,1662,active?70:64,active?C.goldHi:C.cream);
+      if(active){const u=Math.min(1,Math.max(0,(t-w.start)/Math.max(.1,w.end-w.start)));
+        rr(x-widths[i],1712,widths[i]*u,8,4,C.gold,0);rr(x-widths[i],1724,widths[i]*u,4,2,"rgba(242,193,78,.65)",0);}
+      x-=widths[i]+36;
+    });
+    g.restore();
+  }
+  // scene dots bottom + progress
+  const dw=(SCENE_T.length-1)*46;
+  for(let i=0;i<SCENE_T.length;i++){g.beginPath();g.arc(540-dw/2+i*46,1838,i===si?11:6.5,0,7);
+    g.fillStyle=i===si?C.gold:"rgba(36,23,38,.4)";g.fill();}
+  g.fillStyle="rgba(36,23,38,.22)";g.fillRect(0,H-14,W,14);
+  g.fillStyle=C.gold;g.fillRect(0,H-14,W*Math.min(1,t/DURATION),14);
+};
+</script>
+<script>
+const proxy={t:0};const tl=gsap.timeline({paused:true});
+tl.to(proxy,{t:54.85,duration:54.85,ease:"none",onUpdate:()=>window.renderFrame(proxy.t)},0);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
+document.fonts.ready.then(()=>tl.seek(0));
+</script></body></html>
