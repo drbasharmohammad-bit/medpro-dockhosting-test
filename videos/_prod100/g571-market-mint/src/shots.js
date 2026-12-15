@@ -68,7 +68,7 @@ export function buildShots() {
         K.pill('حرارة أقل؟', 430, 290, 66, C.ink, C.yellow, eob(seg(lt, 0, 0.3)));
         if (lt > no) { const p = seg(lt, no, no + 0.2); K.redX(430, 290, lerp(0.85, 0.42, eo(p)), clamp(p * 3)); }
         K.thermometer(830, 730, 0.92, 0.62, '37°');
-        K.pill('الحرارة ثابتة · 37°C', 790, 290, 50, C.ink, C.white, lt > heat ? eob(seg(lt, heat, heat + 0.3)) : 0);
+        K.pill('الحرارة ثابتة · 37°C', 750, 290, 50, C.ink, C.white, lt > heat ? eob(seg(lt, heat, heat + 0.3)) : 0);
         K.tag('إحساس فقط · Sensation', 430, 1120, 430, 880, 52, lt > rec ? eob(seg(lt, rec, rec + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + no + 0.08, 'slam'); cue(st + rec, 'pop'); cue(st + heat, 'pop');
@@ -205,10 +205,10 @@ export function buildShots() {
         K.mintPlant(540, 500, 0.8, Math.sin(lt * 2.2) * 0.04);
         K.pill('Med Pro', 540, 185, 56, C.yellow, C.ink, eob(seg(lt, 0.1, 0.45)));
         if (lt > sub) bigText('اشتركوا بالقناة', 540, 830, 118, C.yellow, 0, eob(seg(lt, sub, sub + 0.35)));
-        if (lt > follow) K.pill('قناة ميد برو', 540, 945, 62, C.white, C.ink, eob(seg(lt, follow, follow + 0.3)));
-        if (lt > cases) { K.pill('حالات أغرب', 540, 1045, 56, C.cyan, C.ink, eob(seg(lt, cases, cases + 0.3))); K.burst(540, 500, 2.4, clamp(1 - (lt - cases) * 1.2)); }
-        if (lt > app) bigText('تطبيق ميد برو', 540, 1145, 84, C.white, 0, eob(seg(lt, app, app + 0.3)));
-        if (lt > bio) K.pill('الرابط بالبايو', 540, 1255, 58, C.yellow, C.ink, eob(seg(lt, bio, bio + 0.3)));
+        if (lt > follow) K.pill('قناة ميد برو', 540, 935, 62, C.white, C.ink, eob(seg(lt, follow, follow + 0.3)));
+        if (lt > cases) { K.pill('حالات أغرب', 540, 1030, 56, C.cyan, C.ink, eob(seg(lt, cases, cases + 0.3))); K.burst(540, 500, 2.4, clamp(1 - (lt - cases) * 1.2)); }
+        if (lt > app) bigText('تطبيق ميد برو', 540, 1120, 84, C.white, 0, eob(seg(lt, app, app + 0.3)));
+        if (lt > bio) K.pill('الرابط بالبايو', 540, 1225, 58, C.yellow, C.ink, eob(seg(lt, bio, bio + 0.3)));
       } });
     cue(st, 'whoosh'); cue(st + sub, 'pop'); cue(st + follow, 'pop', { gain: 0.7 }); cue(st + cases, 'sparkle', { dur: 0.9, gain: 0.6 }); cue(st + app, 'pop'); cue(st + bio, 'pop', { gain: 0.8 });
   }

@@ -38,7 +38,7 @@ export function buildShots() {
         K.vaultScene(540, 1080, 1.02, u, { t: lt });
         K.pill('دكتور ميدبرو', 540, 225, 56, C.yellow, C.ink, lt > doc ? eob(seg(lt, doc, doc + 0.3)) : 0);
         if (lt > run) K.speedLines(300, 880, clamp((lt - run) * 2));
-        K.tag('العصا تنحني · Pole bends', 300, 360, 560, 700, 54, lt > bend ? eob(seg(lt, bend, bend + 0.3)) : 0);
+        K.tag('العصا تنحني · Pole bends', 335, 360, 560, 700, 48, lt > bend ? eob(seg(lt, bend, bend + 0.3)) : 0);
         if (lt > launch) K.arrow(830, 480, 260, -Math.PI / 2, clamp((lt - launch) * 3));
       } });
     cue(st, 'whoosh'); cue(st + doc, 'pop', { gain: 0.7 }); cue(st + run, 'slide', { dur: 0.8, gain: 0.6 }); cue(st + bend, 'boing', { gain: 0.6 }); cue(st + launch, 'zip', { gain: 0.7 });
@@ -67,13 +67,13 @@ export function buildShots() {
         arena();
         const u = lt < elastic ? lerp(0.3, 0.58, eio(seg(lt, run, elastic))) : lerp(0.58, 0.86, eio(seg(lt, elastic, height + 0.6)));
         K.vaultScene(540, 1100, 0.98, u, { t: lt });
-        K.pill('العصا وحدها؟', 270, 280, 56, C.ink, C.yellow, eob(seg(lt, 0, 0.3)));
-        if (lt > no) { const p = seg(lt, no, no + 0.2); K.redX(270, 280, lerp(0.7, 0.34, eo(p)), clamp(p * 3)); }
-        K.pill('طاقة ركض · Kinetic', 270, 430, 50, C.ink, C.cyan, lt > run ? eob(seg(lt, run, run + 0.3)) : 0);
-        K.pill('طاقة مرنة · Elastic', 540, 300, 50, C.ink, C.yellow, lt > elastic ? eob(seg(lt, elastic, elastic + 0.3)) : 0);
-        K.pill('ارتفاع · Height', 820, 430, 50, C.red, C.white, lt > height ? eob(seg(lt, height, height + 0.3)) : 0);
-        if (lt > run) K.arrow(400, 430, 130, 0, clamp((lt - run) * 3));
-        if (lt > elastic) K.arrow(680, 360, 130, -0.5, clamp((lt - elastic) * 3));
+        K.pill('العصا وحدها؟', 255, 255, 50, C.ink, C.yellow, eob(seg(lt, 0, 0.3)));
+        if (lt > no) { const p = seg(lt, no, no + 0.2); K.redX(255, 255, lerp(0.7, 0.34, eo(p)), clamp(p * 3)); }
+        K.pill('طاقة ركض · Kinetic', 255, 395, 48, C.ink, C.cyan, lt > run ? eob(seg(lt, run, run + 0.3)) : 0);
+        K.pill('طاقة مرنة · Elastic', 560, 255, 48, C.ink, C.yellow, lt > elastic ? eob(seg(lt, elastic, elastic + 0.3)) : 0);
+        K.pill('ارتفاع · Height', 830, 395, 48, C.red, C.white, lt > height ? eob(seg(lt, height, height + 0.3)) : 0);
+        if (lt > run) K.arrow(395, 360, 120, -0.35, clamp((lt - run) * 3));
+        if (lt > elastic) K.arrow(700, 320, 120, -0.45, clamp((lt - elastic) * 3));
       } });
     cue(st, 'whoosh'); cue(st + no + 0.08, 'slam'); cue(st + run, 'pop'); cue(st + elastic, 'boing', { gain: 0.6 }); cue(st + height, 'zip', { gain: 0.6 });
   }
@@ -106,7 +106,7 @@ export function buildShots() {
         K.vaultScene(540, 1080, 1.05, u, { t: lt });
         K.pill('قبضة مدروسة · Grip', 290, 300, 52, C.ink, C.yellow, lt > grip ? eob(seg(lt, grip, grip + 0.3)) : 0);
         if (lt > plant) { ctx.save(); ctx.globalAlpha = clamp((lt - plant) * 2); ctx.beginPath(); ctx.ellipse(510, 1052, 90, 34, 0, 0, Math.PI * 2); ctx.strokeStyle = C.yellow; ctx.lineWidth = 10; ctx.stroke(); ctx.restore(); K.burst(510, 1052, 1.6, clamp(1 - (lt - plant) * 1.5)); }
-        K.tag('صندوق الغرس · Plant box', 790, 880, 520, 1040, 52, lt > box ? eob(seg(lt, box, box + 0.3)) : 0);
+        K.tag('صندوق الغرس · Plant box', 720, 880, 520, 1040, 48, lt > box ? eob(seg(lt, box, box + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + grip, 'pop'); cue(st + plant, 'thud', { gain: 0.7 }); cue(st + box, 'pop');
   }
@@ -136,7 +136,7 @@ export function buildShots() {
         arena();
         const u = lerp(0.84, 1.0, eio(seg(lt, 0.1, mat + 1.0)));
         K.vaultScene(540, 1080, 1.02, u, { t: lt });
-        K.pill('وسادة هبوط · Landing mat', 790, 880, 52, C.ink, C.cyan, lt > mat ? eob(seg(lt, mat, mat + 0.3)) : 0);
+        K.pill('وسادة هبوط · Landing mat', 720, 880, 48, C.ink, C.cyan, lt > mat ? eob(seg(lt, mat, mat + 0.3)) : 0);
         if (lt > watch) { K.man({ x: 220, y: 900, s: 0.78, arm: K.ARM.point, finger: 0.2, eyes: 'n', brow: 0.4, mouth: 'smile', look: 1 }); K.pill('مدرب · Coach', 220, 430, 50, C.ink, C.white, eob(seg(lt, watch, watch + 0.3))); }
         K.pill('تجارب وحدك؟', 540, 280, 56, C.ink, C.yellow, eob(seg(lt, 0.2, 0.5)));
         if (lt > alone) { const p = seg(lt, alone, alone + 0.2); K.redX(540, 280, lerp(0.7, 0.34, eo(p)), clamp(p * 3)); }
@@ -165,9 +165,9 @@ export function buildShots() {
       draw(lt, d, t) {
         K.xray(t);
         K.spineClose(540, 720, 1.0, { xray: true, legs: eio(seg(lt, legs, legs + 0.5)), arms: eio(seg(lt, arms, arms + 0.5)), muscle: eio(seg(lt, core, core + 0.5)) });
-        K.tag('ساقان سريعتان · Legs', 250, 1040, 460, 1040, 50, lt > legs ? eob(seg(lt, legs, legs + 0.3)) : 0);
-        K.tag('ذراعان قويتان · Arms', 830, 330, 740, 520, 50, lt > arms ? eob(seg(lt, arms, arms + 0.3)) : 0);
-        K.tag('جذع ثابت · Core', 540, 240, 540, 500, 54, lt > core ? eob(seg(lt, core, core + 0.3)) : 0);
+        K.tag('ساقان سريعتان · Legs', 300, 1040, 460, 1040, 48, lt > legs ? eob(seg(lt, legs, legs + 0.3)) : 0);
+        K.tag('ذراعان قويتان · Arms', 765, 330, 740, 520, 48, lt > arms ? eob(seg(lt, arms, arms + 0.3)) : 0);
+        K.tag('جذع ثابت · Core', 540, 225, 540, 500, 50, lt > core ? eob(seg(lt, core, core + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + legs, 'pop'); cue(st + arms, 'pop'); cue(st + core, 'pop');
   }
@@ -180,9 +180,9 @@ export function buildShots() {
         arena();
         const u = lerp(0.56, 0.93, eio(seg(lt, 0.1, fly + 0.8)));
         K.vaultScene(540, 1080, 1.02, u, { t: lt });
-        K.pill('فيزياء · Physics', 240, 300, 50, C.ink, C.cyan, lt > phys ? eob(seg(lt, phys, phys + 0.3)) : 0);
-        K.pill('سرعة · Speed', 540, 240, 50, C.ink, C.yellow, lt > spd ? eob(seg(lt, spd, spd + 0.3)) : 0);
-        K.pill('توقيت · Timing', 840, 300, 50, C.ink, C.white, lt > tim ? eob(seg(lt, tim, tim + 0.3)) : 0);
+        K.pill('فيزياء · Physics', 230, 320, 46, C.ink, C.cyan, lt > phys ? eob(seg(lt, phys, phys + 0.3)) : 0);
+        K.pill('سرعة · Speed', 540, 230, 46, C.ink, C.yellow, lt > spd ? eob(seg(lt, spd, spd + 0.3)) : 0);
+        K.pill('توقيت · Timing', 850, 320, 46, C.ink, C.white, lt > tim ? eob(seg(lt, tim, tim + 0.3)) : 0);
         if (lt > fly) K.burst(800, 640, 2.4, clamp(1 - (lt - fly) * 1.2));
       } });
     cue(st, 'whoosh'); cue(st + phys, 'pop'); cue(st + spd, 'pop'); cue(st + tim, 'pop'); cue(st + fly, 'sparkle', { dur: 0.9, gain: 0.6 });
@@ -213,10 +213,10 @@ export function buildShots() {
         K.vaultScene(540, 620, 0.66, 0.86, { t: lt });
         K.pill('Med Pro', 540, 185, 56, C.yellow, C.ink, eob(seg(lt, 0.1, 0.45)));
         if (lt > sub) bigText('اشتركوا بالقناة', 540, 830, 118, C.yellow, 0, eob(seg(lt, sub, sub + 0.35)));
-        if (lt > follow) K.pill('قناة ميد برو', 540, 945, 62, C.white, C.ink, eob(seg(lt, follow, follow + 0.3)));
-        if (lt > cases) { K.pill('حالات أغرب', 540, 1045, 56, C.cyan, C.ink, eob(seg(lt, cases, cases + 0.3))); K.burst(800, 500, 2.4, clamp(1 - (lt - cases) * 1.2)); }
-        if (lt > app) bigText('تطبيق ميد برو', 540, 1145, 84, C.white, 0, eob(seg(lt, app, app + 0.3)));
-        if (lt > bio) K.pill('الرابط بالبايو', 540, 1255, 58, C.yellow, C.ink, eob(seg(lt, bio, bio + 0.3)));
+        if (lt > follow) K.pill('قناة ميد برو', 540, 935, 62, C.white, C.ink, eob(seg(lt, follow, follow + 0.3)));
+        if (lt > cases) { K.pill('حالات أغرب', 540, 1030, 56, C.cyan, C.ink, eob(seg(lt, cases, cases + 0.3))); K.burst(800, 500, 2.4, clamp(1 - (lt - cases) * 1.2)); }
+        if (lt > app) bigText('تطبيق ميد برو', 540, 1120, 84, C.white, 0, eob(seg(lt, app, app + 0.3)));
+        if (lt > bio) K.pill('الرابط بالبايو', 540, 1225, 58, C.yellow, C.ink, eob(seg(lt, bio, bio + 0.3)));
       } });
     cue(st, 'whoosh'); cue(st + sub, 'pop'); cue(st + follow, 'pop', { gain: 0.7 }); cue(st + cases, 'sparkle', { dur: 0.9, gain: 0.6 }); cue(st + app, 'pop'); cue(st + bio, 'pop', { gain: 0.8 });
   }

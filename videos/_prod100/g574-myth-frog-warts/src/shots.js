@@ -39,7 +39,7 @@ export function buildShots() {
         K.frog(300, 780, 0.95, { hop: 0, blink: Math.sin(lt * 2) > 0.92 });
         K.hpv(790, 700, 1.7 * eob(seg(lt, virus, virus + 0.35)), lt * 0.7);
         K.pill('دكتور ميدبرو', 540, 225, 56, C.yellow, C.ink, lt > doc ? eob(seg(lt, doc, doc + 0.3)) : 0);
-        K.tag('فيروس بشري · Human virus', 790, 330, 790, 560, 52, lt > virus ? eob(seg(lt, virus, virus + 0.3)) : 0);
+        K.tag('فيروس بشري · Human virus', 740, 330, 790, 560, 48, lt > virus ? eob(seg(lt, virus, virus + 0.3)) : 0);
         K.pill('من الضفادع؟', 300, 330, 56, C.ink, C.yellow, eob(seg(lt, 0.2, 0.5)));
         if (lt > frogs) { const p = seg(lt, frogs, frogs + 0.2); K.redX(300, 330, lerp(0.7, 0.34, eo(p)), clamp(p * 3)); K.checkMark(790, 1020, 0.9, eob(seg(lt, frogs, frogs + 0.3))); }
       } });
@@ -67,10 +67,10 @@ export function buildShots() {
       draw(lt) {
         bg();
         K.frog(430, 760, 1.35, { hop: 0, blink: Math.sin(lt * 2) > 0.92 });
-        K.tag('غدد جلدية · Skin glands', 430, 300, 470, 600, 54, lt > glands ? eob(seg(lt, glands, glands + 0.3)) : 0);
+        K.tag('غدد جلدية · Skin glands', 400, 300, 470, 600, 48, lt > glands ? eob(seg(lt, glands, glands + 0.3)) : 0);
         if (lt > natural) K.checkMark(430, 1060, 0.95, eob(seg(lt, natural, natural + 0.3)));
         K.hpv(830, 700, 1.05, lt * 0.6);
-        if (lt > virus) { const p = seg(lt, virus, virus + 0.2); K.redX(830, 700, lerp(0.8, 0.38, eo(p)), clamp(p * 3)); K.pill('لا علاقة · No link', 830, 330, 52, C.ink, C.white, eob(seg(lt, virus, virus + 0.3))); }
+        if (lt > virus) { const p = seg(lt, virus, virus + 0.2); K.redX(830, 700, lerp(0.8, 0.38, eo(p)), clamp(p * 3)); K.pill('لا علاقة · No link', 800, 330, 48, C.ink, C.white, eob(seg(lt, virus, virus + 0.3))); }
       } });
     cue(st, 'whoosh'); cue(st + glands, 'pop'); cue(st + natural, 'pop'); cue(st + virus + 0.08, 'slam', { gain: 0.65 });
   }
@@ -97,7 +97,7 @@ export function buildShots() {
         bg();
         K.skinCut(540, 800, 1.02, { enter: eio(seg(lt, enter, enter + 1.2)), t: lt });
         K.tag('فيروس الورم الحليمي · HPV', 540, 280, 540, 480, 52, lt > hpvw ? eob(seg(lt, hpvw, hpvw + 0.3)) : 0);
-        K.tag('جرح صغير · Micro-cut', 250, 1080, 520, 640, 52, lt > cutw ? eob(seg(lt, cutw, cutw + 0.3)) : 0);
+        K.tag('جرح صغير · Micro-cut', 305, 1080, 520, 640, 48, lt > cutw ? eob(seg(lt, cutw, cutw + 0.3)) : 0);
         if (lt > enter) K.arrow(540, 420, 170, Math.PI / 2, clamp((lt - enter) * 3));
       } });
     cue(st, 'whoosh'); cue(st + hpvw, 'pop'); cue(st + enter, 'slide', { dur: 0.9, gain: 0.6 }); cue(st + cutw, 'pop');
@@ -128,7 +128,7 @@ export function buildShots() {
         if (lt > share) { const p = seg(lt, share, share + 0.2); K.redX(390, 540, lerp(0.7, 0.34, eo(p)), clamp(p * 3)); }
         K.pill('لا مشاركة · No sharing', 390, 300, 52, C.ink, C.white, lt > share ? eob(seg(lt, share, share + 0.3)) : 0);
         if (lt > wash) K.washHands(760, 760, 1.0, lt);
-        K.pill('اغسل يديك · Wash hands', 760, 1080, 54, C.ink, C.cyan, lt > hands ? eob(seg(lt, hands, hands + 0.3)) : 0);
+        K.pill('اغسل يديك · Wash hands', 700, 1060, 48, C.ink, C.cyan, lt > hands ? eob(seg(lt, hands, hands + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + share + 0.08, 'slam', { gain: 0.6 }); cue(st + wash, 'bubbles', { dur: 1.2, gain: 0.5 }); cue(st + hands, 'pop');
   }
@@ -158,8 +158,8 @@ export function buildShots() {
         bg();
         K.handWart(400, 720, 1.0, { wart: 1, glow: 0.8 });
         if (lt > bleed) for (let i = 0; i < 4; i++) { const ph = (lt * 1.6 + i * 0.24) % 1; K.drop(340 + i * 44, 560 + ph * 150, 0.85, C.red); }
-        K.pill('نزف · Bleeding', 400, 300, 54, C.red, C.white, lt > bleed ? eob(seg(lt, bleed, bleed + 0.3)) : 0);
-        if (lt > infect) { K.hpv(760, 560, 0.85, lt); K.hpv(860, 680, 0.6, -lt); K.hpv(690, 700, 0.55, lt * 1.4); K.pill('عدوى · Infection', 790, 330, 54, C.red, C.white, eob(seg(lt, infect, infect + 0.3))); }
+        K.pill('نزف · Bleeding', 360, 300, 48, C.red, C.white, lt > bleed ? eob(seg(lt, bleed, bleed + 0.3)) : 0);
+        if (lt > infect) { K.hpv(760, 560, 0.85, lt); K.hpv(860, 680, 0.6, -lt); K.hpv(690, 700, 0.55, lt * 1.4); K.pill('عدوى · Infection', 800, 300, 48, C.red, C.white, eob(seg(lt, infect, infect + 0.3))); }
         if (lt > safe) { K.clinicCross(790, 950, 0.85, eob(seg(lt, safe, safe + 0.3))); K.checkMark(400, 1020, 0.9, eob(seg(lt, safe, safe + 0.3))); K.pill('الطبيب بأمان · Doctor treats', 540, 1140, 52, C.ink, C.yellow, eob(seg(lt, safe, safe + 0.3))); }
       } });
     cue(st, 'whoosh'); cue(st + bleed, 'alarm', { dur: 0.8, gain: 0.5 }); cue(st + infect, 'pop'); cue(st + safe, 'sparkle', { dur: 0.8, gain: 0.5 });
@@ -212,10 +212,10 @@ export function buildShots() {
         K.frog(540, 520, 1.05, { hop: Math.abs(Math.sin(lt * 3)) * 0.25, blink: Math.sin(lt * 2.2) > 0.92 });
         K.pill('Med Pro', 540, 185, 56, C.yellow, C.ink, eob(seg(lt, 0.1, 0.45)));
         if (lt > sub) bigText('اشتركوا بالقناة', 540, 830, 118, C.yellow, 0, eob(seg(lt, sub, sub + 0.35)));
-        if (lt > follow) K.pill('قناة ميد برو', 540, 945, 62, C.white, C.ink, eob(seg(lt, follow, follow + 0.3)));
-        if (lt > cases) { K.pill('حالات أغرب', 540, 1045, 56, C.cyan, C.ink, eob(seg(lt, cases, cases + 0.3))); K.burst(540, 520, 2.4, clamp(1 - (lt - cases) * 1.2)); }
-        if (lt > app) bigText('تطبيق ميد برو', 540, 1145, 84, C.white, 0, eob(seg(lt, app, app + 0.3)));
-        if (lt > bio) K.pill('الرابط بالبايو', 540, 1255, 58, C.yellow, C.ink, eob(seg(lt, bio, bio + 0.3)));
+        if (lt > follow) K.pill('قناة ميد برو', 540, 935, 62, C.white, C.ink, eob(seg(lt, follow, follow + 0.3)));
+        if (lt > cases) { K.pill('حالات أغرب', 540, 1030, 56, C.cyan, C.ink, eob(seg(lt, cases, cases + 0.3))); K.burst(540, 520, 2.4, clamp(1 - (lt - cases) * 1.2)); }
+        if (lt > app) bigText('تطبيق ميد برو', 540, 1120, 84, C.white, 0, eob(seg(lt, app, app + 0.3)));
+        if (lt > bio) K.pill('الرابط بالبايو', 540, 1225, 58, C.yellow, C.ink, eob(seg(lt, bio, bio + 0.3)));
       } });
     cue(st, 'whoosh'); cue(st + sub, 'pop'); cue(st + follow, 'pop', { gain: 0.7 }); cue(st + cases, 'sparkle', { dur: 0.9, gain: 0.6 }); cue(st + app, 'pop'); cue(st + bio, 'pop', { gain: 0.8 });
   }

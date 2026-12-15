@@ -39,9 +39,9 @@ export function buildShots() {
         ctx.restore();
         K.pill('دكتور ميدبرو', 540, 225, 56, C.yellow, C.ink, lt > doc ? eob(seg(lt, doc, doc + 0.3)) : 0);
         K.tag('حشوة · Filling', 540, 340, 540, 560, 54, lt > stuffed ? eob(seg(lt, stuffed, stuffed + 0.3)) : 0);
-        K.pill('أرز · Rice', 310, 900, 52, C.ink, C.white, lt > rice ? eob(seg(lt, rice, rice + 0.3)) : 0);
-        K.pill('لحم · Meat', 520, 1020, 48, C.ink, C.white, lt > rice + 0.5 ? eob(seg(lt, rice + 0.5, rice + 0.8)) : 0);
-        if (lt > lemon) { K.lemonHalf(800, 885, 1.0, 0.3); K.pill('ليمون · Lemon', 800, 1020, 48, C.ink, C.yellow, eob(seg(lt, lemon, lemon + 0.3))); }
+        K.pill('أرز · Rice', 345, 900, 52, C.ink, C.white, lt > rice ? eob(seg(lt, rice, rice + 0.3)) : 0);
+        K.pill('لحم · Meat', 490, 1020, 48, C.ink, C.white, lt > rice + 0.5 ? eob(seg(lt, rice + 0.5, rice + 0.8)) : 0);
+        if (lt > lemon) { K.lemonHalf(800, 885, 1.0, 0.3); K.pill('ليمون · Lemon', 815, 1020, 48, C.ink, C.yellow, eob(seg(lt, lemon, lemon + 0.3))); }
       } });
     cue(st, 'whoosh'); cue(st + doc, 'pop', { gain: 0.7 }); cue(st + stuffed, 'pop'); cue(st + rice, 'pop'); cue(st + lemon, 'pop');
   }
@@ -101,7 +101,7 @@ export function buildShots() {
       draw(lt) {
         bg();
         const riceU = eio(seg(lt, less, less + 0.6));
-        ctx.save(); ctx.translate(300, 620); ctx.scale(1 - riceU * 0.35, 1 - riceU * 0.35);
+        ctx.save(); ctx.translate(300, 620); ctx.scale(1.25 - riceU * 0.4, 1.25 - riceU * 0.4);
         ell(0, 0, 120, 70, C.white); ell(-40, -16, 60, 30, '#EFE9DC'); ell(30, 6, 52, 26, '#EFE9DC'); for (let i = 0; i < 8; i++) ell(-70 + (i % 4) * 44, -26 + Math.floor(i / 4) * 34, 17, 8, '#D9C9A3', 0.4); ctx.restore();
         K.pill('أرز أقل · Less rice', 300, 400, 52, C.ink, C.white, lt > less ? eob(seg(lt, less, less + 0.3)) : 0);
         if (lt > more) K.vegSet(780, 620, 1.15 * eob(seg(lt, more, more + 0.35)));
@@ -213,10 +213,10 @@ export function buildShots() {
         K.potRolls(540, 520, 0.95, lt, 0);
         K.pill('Med Pro', 540, 185, 56, C.yellow, C.ink, eob(seg(lt, 0.1, 0.45)));
         if (lt > sub) bigText('اشتركوا بالقناة', 540, 830, 118, C.yellow, 0, eob(seg(lt, sub, sub + 0.35)));
-        if (lt > follow) K.pill('قناة ميد برو', 540, 945, 62, C.white, C.ink, eob(seg(lt, follow, follow + 0.3)));
-        if (lt > cases) { K.pill('حالات أغرب', 540, 1045, 56, C.cyan, C.ink, eob(seg(lt, cases, cases + 0.3))); K.burst(540, 520, 2.4, clamp(1 - (lt - cases) * 1.2)); }
-        if (lt > app) bigText('تطبيق ميد برو', 540, 1145, 84, C.white, 0, eob(seg(lt, app, app + 0.3)));
-        if (lt > bio) K.pill('الرابط بالبايو', 540, 1255, 58, C.yellow, C.ink, eob(seg(lt, bio, bio + 0.3)));
+        if (lt > follow) K.pill('قناة ميد برو', 540, 935, 62, C.white, C.ink, eob(seg(lt, follow, follow + 0.3)));
+        if (lt > cases) { K.pill('حالات أغرب', 540, 1030, 56, C.cyan, C.ink, eob(seg(lt, cases, cases + 0.3))); K.burst(540, 520, 2.4, clamp(1 - (lt - cases) * 1.2)); }
+        if (lt > app) bigText('تطبيق ميد برو', 540, 1120, 84, C.white, 0, eob(seg(lt, app, app + 0.3)));
+        if (lt > bio) K.pill('الرابط بالبايو', 540, 1225, 58, C.yellow, C.ink, eob(seg(lt, bio, bio + 0.3)));
       } });
     cue(st, 'whoosh'); cue(st + sub, 'pop'); cue(st + follow, 'pop', { gain: 0.7 }); cue(st + cases, 'sparkle', { dur: 0.9, gain: 0.6 }); cue(st + app, 'pop'); cue(st + bio, 'pop', { gain: 0.8 });
   }
