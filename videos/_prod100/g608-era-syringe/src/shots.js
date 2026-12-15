@@ -315,13 +315,13 @@ export function buildShots() {
         ctx.fillStyle = '#EFE3CC'; ctx.fillRect(-300, -300, W / 2 + 300, H + 600);
         ctx.fillStyle = '#EAF6FB'; ctx.fillRect(W / 2, -300, W / 2 + 300, H + 600);
         K.woman({ x: 260, y: 950, s: 0.85, eyes: 'n', mouth: 'smile' });
-        syringeOld(185, 430, 0.72, -0.08);
+        syringeOld(145, 345, 0.62, -0.08);
         doctor(800, 950, 0.9, { look: -1 });
-        syringeNew(875, 430, 0.8, 0.08, 0.5, true);
+        syringeNew(935, 345, 0.7, 0.08, 0.5, true);
         const ak = eio(seg(lt, time, time + 0.7));
-        K.arrow(540, 430, 260 * ak, 0, ak);
-        K.pill('دواء فم', 260, 330, 56, C.ink, C.white, lt > time ? eob(seg(lt, time, time + 0.3)) : 0);
-        K.pill('جرعة دقيقة', 800, 330, 56, C.ink, C.cyan, lt > prec ? eob(seg(lt, prec, prec + 0.3)) : 0);
+        K.arrow(540, 345, 300 * ak, 0, ak);
+        K.pill('دواء فم', 260, 560, 56, C.ink, C.white, lt > time ? eob(seg(lt, time, time + 0.3)) : 0);
+        K.pill('جرعة دقيقة', 800, 560, 56, C.ink, C.cyan, lt > prec ? eob(seg(lt, prec, prec + 0.3)) : 0);
         K.pill('لقاء عبر الزمن', 540, 1180, 60, C.ink, C.yellow, lt > prec + 0.3 ? eob(seg(lt, prec + 0.3, prec + 0.6)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + time, 'slide', { dur: 0.8 }); cue(st + prec, 'pop');
