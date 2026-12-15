@@ -1,0 +1,41 @@
+name: render-medpro-w13fix746
+on:
+  push:
+    branches: [render-medpro]
+    paths: [".render-trigger-w13fix746"]
+permissions:
+  contents: read
+jobs:
+  w13fix746:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        video:
+          - g746-body-tear-duct
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: render-medpro
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Render QA fix Remotion
+        working-directory: videos/_w13fix746
+        run: |
+          npm install --no-audit --no-fund
+          npx remotion render src/index.ts ShotcraftBatch out.mp4 --props="props/${{ matrix.video }}.json" --crf=17
+      - name: Verify and compress CRF17
+        run: |
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name -of default=noprint_wrappers=1 "videos/_w13fix746/out.mp4"
+          mkdir -p renders
+          ffmpeg -y -loglevel error -i "videos/_w13fix746/out.mp4" -vf scale=1080:1920:flags=lanczos -r 30 -c:v libx264 -profile:v high -level 4.2 -preset medium -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "renders/${{ matrix.video }}.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.video }}
+          path: renders/${{ matrix.video }}.mp4
+          retention-days: 7
