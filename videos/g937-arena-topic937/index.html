@@ -1,0 +1,90 @@
+<!doctype html><html lang="ar" dir="ltr"><head><meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:Thmanyah;font-weight:400 900;src:url(assets/thmanyah-bold.otf)}
+html,body{margin:0;background:#111}
+#stage{position:relative;width:720px;height:1280px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#1d1d1b 0%,#141413 55%,#0b0b0b 100%);transform-origin:0 0}
+svg{position:absolute;inset:0;filter:brightness(1.92) saturate(1.42) drop-shadow(0 0 24px rgba(245,217,10,.55))}
+#cap{position:absolute;left:55px;right:55px;top:955px;direction:rtl;text-align:center;font-family:Thmanyah;font-weight:700;font-size:40px;line-height:1.55;color:#a8a89e}
+#cap span{display:inline-block;margin:0 6px}#cap .on{color:#f2f0ea}
+#cap .key.on{color:#f5d90a;text-shadow:0 0 14px rgba(245,217,10,.55)}
+#dots{position:absolute;bottom:26px;left:0;right:0;display:flex;justify-content:center;gap:9px}
+#dots i{width:7px;height:7px;border-radius:50%;background:#3a3a37}#dots i.on{background:#e9e6dc;box-shadow:0 0 6px #fff8}
+#prog{position:absolute;bottom:0;left:0;height:9px;background:#f5d90a;width:0}
+#hud{position:absolute;top:64px;left:0;right:0;text-align:center;font-family:ui-monospace,Menlo,monospace;font-weight:600;letter-spacing:3px;font-size:21px;color:#7fd6cc;text-shadow:0 0 10px rgba(79,183,173,.6)}
+#title{position:absolute;top:104px;left:40px;right:40px;text-align:center;direction:rtl;font-family:Thmanyah;font-weight:800;font-size:44px;line-height:1.35;color:#f2f0ea}
+#q{position:absolute;top:150px;left:0;right:0;text-align:center;font-family:Thmanyah;font-weight:800;font-size:140px;color:#f5d90a;text-shadow:0 0 30px rgba(245,217,10,.7);opacity:0}
+#logo{direction:rtl;position:absolute;top:400px;left:0;right:0;text-align:center;opacity:0}
+#logo b{display:inline-block;font-family:Thmanyah;font-weight:800;font-size:92px;color:#f5d90a;text-shadow:0 0 26px rgba(245,217,10,.65)}
+#logo small{display:block;font-family:Thmanyah;font-weight:700;font-size:34px;color:#7fd6cc;margin-top:10px}
+
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0b0b}
+#root{position:relative;width:1080px;height:1920px}
+#stage{position:absolute;left:0;top:0;transform:scale(1.5)}</style></head>
+<body><div id="root" data-composition-id="main" data-start="0" data-duration="56.28" data-fps="30" data-width="1080" data-height="1920">
+<div id="stage">
+<svg viewBox="0 0 720 1280" width="720" height="1280"><defs>
+<pattern id="ht" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#f5d90a"/></pattern>
+<pattern id="htp" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#ff5c7a"/></pattern>
+<pattern id="htt" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1" fill="#4fb7ad"/></pattern>
+<pattern id="dotgrid" width="2.6" height="2.6" patternUnits="userSpaceOnUse"><circle cx="1.3" cy="1.3" r="1.15" fill="#fff"/></pattern>
+<mask id="dotMask" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="1280"><rect width="720" height="1280" fill="url(#dotgrid)"/></mask>
+<linearGradient id="bot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0d0c" stop-opacity="0"/><stop offset=".35" stop-color="#0d0d0c" stop-opacity=".92"/><stop offset="1" stop-color="#0d0d0c" stop-opacity=".97"/></linearGradient>
+</defs>
+<g mask="url(#dotMask)"><g id="artRoot"><g id="cam"><path class="d" d="M255,300 L465,300 L450,500 C445,580 275,580 270,500 Z" fill="url(#ht)" stroke="#f5d90a" stroke-width="3"/>
+<path class="d" d="M255,340 C180,340 175,450 262,470 M465,340 C540,340 545,450 458,470" fill="none" stroke="#4fb7ad" stroke-width="3"/>
+<path class="d" d="M360,580 L360,690 M270,720 L450,720 M300,690 L420,690 L435,720 L285,720 Z" fill="none" stroke="#e8c63a" stroke-width="3"/>
+<circle class="d" cx="360" cy="430" r="52" fill="none" stroke="#ff5c7a" stroke-width="3"/><g id="parts"></g></g></g></g>
+<rect x="0" y="850" width="720" height="430" fill="url(#bot)"/></svg>
+<div id="hud"></div><div id="title">أميلاز طبيعي يعني سليم؟! رض البنكرياس</div><div id="q">؟</div>
+<div id="logo"><b>Med Pro</b><small>اشتركوا بالقناة — تابع قناة ميد برو</small></div>
+<div id="cap"></div><div id="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="prog"></div></div>
+<script>
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),prog=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const mk=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);(parent||document.querySelector('svg')).appendChild(e);return e};
+const CAPS=[{"a": 0.35, "w": [{"t": "زقزوق", "s": 0.35, "k": 0}, {"t": "ضربة", "s": 0.82, "k": 0}, {"t": "بطن", "s": 1.16, "k": 0}, {"t": "قوية", "s": 1.43, "k": 0}, {"t": "قد", "s": 1.77, "k": 0}, {"t": "تمزق", "s": 1.97, "k": 0}, {"t": "البنكرياس", "s": 2.3, "k": 1}, {"t": "فعلًا", "s": 2.98, "k": 0}]}, {"a": 4.07, "w": [{"t": "أنا", "s": 4.07, "k": 0}, {"t": "دكتورة", "s": 4.32, "k": 0}, {"t": "ليلى", "s": 4.75, "k": 0}, {"t": "رض", "s": 5.12, "k": 0}, {"t": "البنكرياس", "s": 5.31, "k": 1}, {"t": "يضغطه", "s": 5.93, "k": 0}, {"t": "على", "s": 6.3, "k": 0}, {"t": "العمود", "s": 6.55, "k": 0}, {"t": "الفقري", "s": 6.98, "k": 0}]}, {"a": 7.9, "w": [{"t": "بس", "s": 7.9, "k": 0}, {"t": "هو", "s": 8.1, "k": 0}, {"t": "مختبئ", "s": 8.3, "k": 0}, {"t": "عميقًا", "s": 8.71, "k": 1}, {"t": "كيف", "s": 9.25, "k": 0}, {"t": "تصيبه", "s": 9.52, "k": 0}, {"t": "الضربة", "s": 9.93, "k": 0}, {"t": "أصلًا", "s": 10.41, "k": 0}]}, {"a": 11.36, "w": [{"t": "القوة", "s": 11.36, "k": 0}, {"t": "الأمامية", "s": 11.79, "k": 1}, {"t": "تسحقه", "s": 12.43, "k": 0}, {"t": "على", "s": 12.85, "k": 0}, {"t": "الفقرات", "s": 13.13, "k": 0}, {"t": "فيتمزق", "s": 13.7, "k": 0}, {"t": "عرضيًا", "s": 14.2, "k": 0}, {"t": "غالبًا", "s": 14.7, "k": 0}]}, {"a": 15.67, "w": [{"t": "وأميلاز", "s": 15.67, "k": 0}, {"t": "طبيعي", "s": 16.19, "k": 0}, {"t": "بالمخبر", "s": 16.58, "k": 0}, {"t": "يعني", "s": 17.1, "k": 0}, {"t": "البنكرياس", "s": 17.42, "k": 1}, {"t": "سليم", "s": 18.06, "k": 0}, {"t": "أكيد", "s": 18.39, "k": 0}, {"t": "طبعًا", "s": 18.71, "k": 0}]}, {"a": 19.64, "w": [{"t": "لا", "s": 19.64, "k": 0}, {"t": "الأميلاز", "s": 19.91, "k": 1}, {"t": "يتأخر", "s": 20.49, "k": 0}, {"t": "ساعات", "s": 20.89, "k": 0}, {"t": "وطبيعته", "s": 21.28, "k": 0}, {"t": "المبكرة", "s": 21.8, "k": 0}, {"t": "لا", "s": 22.32, "k": 0}, {"t": "تنفي", "s": 22.52, "k": 0}, {"t": "الأذية", "s": 22.85, "k": 0}]}, {"a": 23.79, "w": [{"t": "شو", "s": 23.79, "k": 0}, {"t": "أعمل", "s": 24.01, "k": 0}, {"t": "بعد", "s": 24.38, "k": 0}, {"t": "ضربة", "s": 24.68, "k": 0}, {"t": "بطن", "s": 25.05, "k": 0}, {"t": "قوية", "s": 25.35, "k": 0}, {"t": "إذًا", "s": 25.72, "k": 0}, {"t": "بالضبط", "s": 26.09, "k": 1}]}, {"a": 27.17, "w": [{"t": "اذهب", "s": 27.17, "k": 0}, {"t": "للإسعاف", "s": 27.53, "k": 1}, {"t": "فورًا", "s": 28.11, "k": 0}, {"t": "فالطبقي", "s": 28.61, "k": 0}, {"t": "المحوري", "s": 29.18, "k": 0}, {"t": "يكشف", "s": 29.76, "k": 0}, {"t": "الأذية", "s": 30.12, "k": 0}, {"t": "وقناتها", "s": 30.62, "k": 0}]}, {"a": 31.68, "w": [{"t": "يعني", "s": 31.68, "k": 0}, {"t": "الصورة", "s": 32.0, "k": 0}, {"t": "تقرر", "s": 32.44, "k": 0}, {"t": "الجراحة", "s": 32.76, "k": 0}, {"t": "أو", "s": 33.27, "k": 0}, {"t": "المراقبة", "s": 33.46, "k": 1}, {"t": "فقط", "s": 34.04, "k": 0}, {"t": "هنا", "s": 34.29, "k": 0}]}, {"a": 35.09, "w": [{"t": "نعم", "s": 35.09, "k": 0}, {"t": "وانتبه", "s": 35.46, "k": 0}, {"t": "فالقوة", "s": 35.98, "k": 0}, {"t": "قد", "s": 36.51, "k": 0}, {"t": "تصيب", "s": 36.73, "k": 0}, {"t": "الكبد", "s": 37.1, "k": 0}, {"t": "والطحال", "s": 37.55, "k": 1}, {"t": "والعفج", "s": 38.15, "k": 0}]}, {"a": 39.15, "w": [{"t": "البنكرياس", "s": 39.15, "k": 1}, {"t": "بطل", "s": 39.93, "k": 0}, {"t": "خفي", "s": 40.24, "k": 0}, {"t": "والطبقي", "s": 40.63, "k": 0}, {"t": "يكشف", "s": 41.25, "k": 0}, {"t": "جرحه", "s": 41.64, "k": 0}, {"t": "السري", "s": 42.03, "k": 0}, {"t": "دائمًا", "s": 42.5, "k": 0}]}, {"a": 43.6, "w": [{"t": "رض", "s": 43.6, "k": 0}, {"t": "البنكرياس", "s": 43.81, "k": 1}, {"t": "يحتاج", "s": 44.53, "k": 0}, {"t": "طبقيًا", "s": 44.96, "k": 0}, {"t": "محوريًا", "s": 45.46, "k": 0}, {"t": "لتحديد", "s": 46.03, "k": 0}, {"t": "أذية", "s": 46.53, "k": 0}, {"t": "قناته", "s": 46.89, "k": 0}]}, {"a": 47.8, "w": [{"t": "اشتركوا", "s": 47.8, "k": 1}, {"t": "بالقناة", "s": 48.29, "k": 0}, {"t": "لا", "s": 48.84, "k": 0}, {"t": "تنسوا", "s": 49.03, "k": 0}, {"t": "تشتركوا", "s": 49.4, "k": 0}, {"t": "بالقناة", "s": 49.89, "k": 0}, {"t": "وتابع", "s": 50.45, "k": 0}, {"t": "قناة", "s": 50.82, "k": 0}, {"t": "ميد", "s": 51.12, "k": 0}, {"t": "برو", "s": 51.37, "k": 0}, {"t": "حالات", "s": 51.68, "k": 0}, {"t": "أغرب", "s": 52.05, "k": 0}, {"t": "داخل", "s": 52.36, "k": 0}, {"t": "تطبيق", "s": 52.67, "k": 0}, {"t": "ميد", "s": 53.03, "k": 0}, {"t": "برو", "s": 53.28, "k": 0}, {"t": "التطبيق", "s": 53.59, "k": 0}, {"t": "موجود", "s": 54.08, "k": 0}, {"t": "في", "s": 54.45, "k": 0}, {"t": "البايو", "s": 54.64, "k": 0}]}],LABELS=["ARENA", "ARENA \u00b7 1", "ARENA \u00b7 2", "ARENA \u00b7 3", "ARENA \u00b7 4", "ARENA \u00b7 5", "ARENA \u00b7 6", "ARENA \u00b7 7", "ARENA \u00b7 8", "ARENA \u00b7 9", "ARENA \u00b7 10", "ARENA \u00b7 11", "MED PRO"],DUR=56.28;
+const S=CAPS.map(c=>c.a);
+
+function art(t,si,p){const sc=1+.035*Math.sin(t*3.4)+.05*p;
+ const root=$('artRoot');root.setAttribute('transform',`translate(360,540) scale(${sc}) translate(-360,-540)`);
+ const ecg=$('ecg');if(ecg)ecg.style.strokeDashoffset=(-t*120)%700;
+ const btn=$('btn');if(btn)btn.setAttribute('r',128+10*Math.sin(t*5));
+ const hh=$('handH');if(hh)hh.setAttribute('transform',`rotate(${t*24} 360 520)`);
+ const hm=$('handM');if(hm)hm.setAttribute('transform',`rotate(${t*120} 360 520)`);
+ const cap=$('capsule');if(cap)cap.setAttribute('transform',`rotate(${Math.sin(t*2)*7} 360 520)`);
+ ['steam1','steam2'].forEach((id,i)=>{const e=$(id);if(e)e.setAttribute('opacity',.45+.45*Math.sin(t*3+i*2))});
+}
+
+for(let i=0;i<56;i++)mk('circle',{r:2.4,fill:'#f5d90a',class:'pt'},$('parts'));
+const dps=[...document.querySelectorAll('.d')].map(p=>{try{const L=p.getTotalLength();p.style.strokeDasharray=L+' '+L;return[p,L]}catch(e){return[p,0]}});
+let cur=-1;
+window.render=function(t){
+ const si=Math.max(0,CAPS.findIndex((c,i)=>t<(CAPS[i+1]?CAPS[i+1].a:DUR)));
+ const dp=prog(t,.2,S[1]||4);
+ dps.forEach(([p,L])=>{if(L&&p.id!=='ecg')p.style.strokeDashoffset=L*(1-dp)});
+ const zoom=1+.03*prog(t,0,DUR)+.16*ease(prog(t,S[9]||S[4],(S[9]||S[4])+1.2))-.16*ease(prog(t,S[12],S[12]+1));
+ $('cam').setAttribute('transform',`translate(360,540) scale(${zoom}) translate(-360,-540)`);
+ art(t,si,prog(t,S[si],(CAPS[si+1]?CAPS[si+1].a:DUR)));
+ document.querySelectorAll('.pt').forEach((c,i)=>{const a=t*.5+i*2.4;c.setAttribute('cx',360+Math.cos(a)*(215+40*Math.sin(i)));c.setAttribute('cy',535+Math.sin(a*1.3)*295);c.setAttribute('opacity',.25+.5*Math.abs(Math.sin(t+i)))});
+ $('hud').textContent=LABELS[si].slice(0,Math.floor(prog(t,S[si],S[si]+.7)*LABELS[si].length))+(prog(t,S[si],S[si]+.7)<1?'▌':'');
+ $('title').style.opacity=si===0?1:Math.max(0,1-prog(t,S[1],S[1]+.6));
+ $('q').style.opacity=(si===3||si===7)?prog(t,S[si]+.4,S[si]+.9)*(1-prog(t,(CAPS[si+1]?CAPS[si+1].a:DUR)-.4,CAPS[si+1]?CAPS[si+1].a:DUR)):0;
+ $('logo').style.opacity=si===12?prog(t,S[12]+.2,S[12]+1):0;
+ $('cam').style.opacity=si===12?1-.78*prog(t,S[12],S[12]+1):1;
+ document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('on',i===si));
+ $('prog').style.width=(Math.min(1,t/DUR)*720)+'px';
+ const cap=$('cap');
+ if(si!==cur){cur=si;cap.innerHTML=CAPS[si].w.map(w=>`<span class="${w.k?'key':''}">${w.t}</span>`).join(' ')}
+ [...cap.children].forEach((s,j)=>s.classList.toggle('on',t>=CAPS[si].w[j].s));
+};
+window.renderFrame=window.render;render(0);
+</script>
+<audio class="clip" data-start="0" data-duration="56.28" data-track-index="5" src="voice.mp3"></audio>
+</div>
+<script>
+const proxy={t:0};const tl=gsap.timeline({paused:true});
+tl.to(proxy,{t:56.28,duration:56.28,ease:"none",onUpdate:()=>window.render(proxy.t)},0);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
+</script></body></html>
