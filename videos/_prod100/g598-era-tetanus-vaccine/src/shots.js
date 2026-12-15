@@ -34,7 +34,7 @@ export function buildShots() {
         K.jawFace(540, 660, 1.25, { lock, spasm: lock * 0.7, sweat: lock }, t);
         K.foot(250, 1010, 0.6, { wound: eio(seg(lt, ml, ml + 0.6)) }, t);
         K.pill('طبيب قديم', 540, 290, 62, C.ink, C.white, lt > ml ? eob(seg(lt, ml, ml + 0.3)) : 0);
-        K.tag('جرح ملوث · Contaminated wound', 760, 1020, 280, 1080, 48, lt > ml ? eob(seg(lt, ml, ml + 0.3)) : 0);
+        K.tag('جرح ملوث · Dirty wound', 620, 1020, 280, 1080, 48, lt > ml ? eob(seg(lt, ml, ml + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + ml, 'pop'); cue(st + shd, 'slide', { dur: 1.2, gain: 0.5 }); }
 
@@ -142,7 +142,7 @@ export function buildShots() {
         bg();
         if (lt > lk) K.syringe(340, 640, 1.15 * eob(seg(lt, lk, lk + 0.3)), 0.25, { fill: 0.9 });
         K.jawFace(790, 640, 0.95, { lock: 0, spasm: 0, sweat: 0 }, t);
-        K.shield(790, 360, 0.55, lt > ts ? eob(seg(lt, ts, ts + 0.3)) : 0);
+        K.shield(600, 400, 0.5, lt > ts ? eob(seg(lt, ts, ts + 0.3)) : 0);
         K.pill('إبرة صغيرة تمنع تشنجًا قاتلًا', 540, 1100, 56, C.ink, C.yellow, lt > ts ? eob(seg(lt, ts, ts + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + lk, 'pop'); cue(st + ts, 'sparkle', { dur: 0.8, gain: 0.5 }); }

@@ -765,7 +765,7 @@ export function jawFace(x, y, s, o = {}, t = 0) {
   }
   ctx.restore();
   // neck muscles bulge with lock
-  for (const sd of [-1, 1]) { ctx.save(); ctx.globalAlpha = 0.25 + 0.6 * lock; ell(sd * 105, 120, 34 + lock * 16, 62, C.red, sd * 0.25); ctx.restore(); }
+  for (const sd of [-1, 1]) { ctx.save(); ctx.globalAlpha = 0.12 + 0.38 * lock; ell(sd * 118, 150, 24 + lock * 10, 58, C.red, sd * 0.25); ctx.restore(); }
   if (sweat > 0) {
     ctx.save(); ctx.globalAlpha = sweat;
     for (const [sx, sy] of [[-150, -90], [152, -70], [-128, -150]]) { ctx.beginPath(); ctx.moveTo(sx, sy - 18); ctx.bezierCurveTo(sx + 13, sy + 4, sx + 14, sy + 16, sx, sy + 22); ctx.bezierCurveTo(sx - 14, sy + 16, sx - 13, sy + 4, sx, sy - 18); ctx.closePath(); ctx.fillStyle = C.cyan; ctx.fill(); }
