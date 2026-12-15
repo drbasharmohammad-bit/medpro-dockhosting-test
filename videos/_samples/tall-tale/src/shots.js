@@ -543,10 +543,10 @@ export function buildShots(E) {
       stPat.at(-4.85, 0.18, walkZ);
       const up = seg(lt, d * 0.45, d * 0.6);
       stPat.set({ legs: 'walk', phase: t * 8, mood: 'laugh', talk: spkP(10, t), armR: [lerp(30, 138, up), lerp(10, -45, up)], armL: [35, -80], holdL: PROPS.purse, v: 'purse', bob: Math.abs(Math.sin(t * 8)) * 4, blink: blink(t, 1) });
-      stDoc.at(-3.55, 0.18, walkZ - 1.7);
+      stDoc.at(-3.95, 0.18, walkZ - 1.15);
       const clap = Math.sin(t * 10) * 14;
       stDoc.set({ legs: 'walk', phase: t * 7.4, mood: 'happy', armR: [70 + clap, -70], armL: [70 - clap, -70], holdL: clipboard, v: 'clip', blink: blink(t) });
-      shoot(ST.scene, streetPeople(), V3(-1.6, 1.8, walkZ + 4.4), V3(-2.1, 1.65, walkZ + 3.4), V3(-4.5, 1.25, walkZ - 0.4), null, eio(k), { ...LOOKS.street, fov: 44 });
+      shoot(ST.scene, streetPeople(), V3(-1.6, 1.8, walkZ + 4.4), V3(-2.1, 1.65, walkZ + 3.4), V3(-4.35, 1.25, walkZ - 0.3), null, eio(k), { ...LOOKS.street, fov: 44 });
       blit();
     } });
     cue(st, 'whoosh'); cue(wTear2, 'pop', { gain: 0.6 }); cue(wTear2 + 0.8, 'sparkle', { gain: 0.5 }); }
