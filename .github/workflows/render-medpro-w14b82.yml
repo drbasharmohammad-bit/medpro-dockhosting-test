@@ -1,0 +1,56 @@
+name: render-medpro-w14b82
+on:
+  push:
+    branches: [render-medpro]
+    paths: [".render-trigger-w14b82"]
+permissions:
+  contents: read
+jobs:
+  w14b82:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        video:
+          - g831-redbutton-topic831
+          - g832-myth-topic832
+          - g833-pharmacy-topic833
+          - g834-kitchen-topic834
+          - g835-body-topic835
+          - g836-court-topic836
+          - g837-arena-topic837
+          - g838-era-topic838
+          - g839-organ-topic839
+          - g840-market-topic840
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: render-medpro
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Shared font
+        run: |
+          mkdir -p "videos/${{ matrix.video }}/assets"
+          cp videos/_shared/thmanyah-bold.otf "videos/${{ matrix.video }}/assets/thmanyah-bold.otf"
+      - name: Render with HyperFrames
+        working-directory: videos/${{ matrix.video }}
+        env:
+          HYPERFRAMES_NO_TELEMETRY: "1"
+          DO_NOT_TRACK: "1"
+        run: npx --yes hyperframes render -o out.mp4
+      - name: Verify and compress CRF17
+        run: |
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name -of default=noprint_wrappers=1 "videos/${{ matrix.video }}/out.mp4"
+          mkdir -p renders
+          ffmpeg -y -loglevel error -i "videos/${{ matrix.video }}/out.mp4" -vf scale=1080:1920:flags=lanczos -r 30 -c:v libx264 -profile:v high -level 4.2 -preset medium -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "renders/${{ matrix.video }}.mp4"
+          ls -la "renders/${{ matrix.video }}.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.video }}
+          path: renders/${{ matrix.video }}.mp4
+          retention-days: 7
