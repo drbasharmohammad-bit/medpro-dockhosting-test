@@ -484,7 +484,7 @@ export function feather(x, y, s, rot = 0) {
 /** flat brain with squiggle folds. glow 0..1 yellow halo */
 export function brain(x, y, s, glow = 0) {
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-  if (glow > 0) { ctx.save(); ctx.globalAlpha = 0.35 * glow; ell(0, 0, 300, 220, C.yellow); ctx.restore(); }
+  if (glow > 0) { ctx.save(); ctx.globalAlpha = 0.22 * glow; ell(0, 0, 300, 220, C.cyan); ctx.restore(); }
   const blob = () => { ctx.beginPath(); ctx.moveTo(-190, 60);
     ctx.bezierCurveTo(-230, -40, -150, -110, -80, -95); ctx.bezierCurveTo(-60, -160, 60, -160, 90, -95);
     ctx.bezierCurveTo(180, -110, 230, -30, 190, 60); ctx.bezierCurveTo(150, 120, -150, 120, -190, 60); ctx.closePath(); };
@@ -507,7 +507,7 @@ export function nerve(x1, y1, x2, y2, u = 0, a = 1) {
 }
 /** pulsing rings at tickle zones around a man/woman drawn at (x,y,s) */
 export function zoneDots(x, y, s, t, which = 4) {
-  const pts = [[0, -315], [-155, -150], [155, -150], [0, 130], [-72, 600], [72, 600]];
+  const pts = [[98, -248], [-155, -150], [155, -150], [0, 130], [-72, 600], [72, 600]];
   pts.slice(0, which).forEach(([dx, dy], i) => {
     const r = (34 + 10 * Math.sin(t * 5 + i)) * s;
     ctx.save(); ctx.globalAlpha = 0.35; circle(x + dx * s, y + dy * s, r * 1.7, C.yellow); ctx.restore();

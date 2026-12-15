@@ -89,9 +89,9 @@ export function buildShots() {
   { const st = cut(7), feet = Wd('القدمين', 7) - st, neck = Wd('والرقبة', 7) - st, waist = Wd('والخصر', 7) - st;
     add({ id: 'S7', at: st, cam: [540, 760], zoom: 0.18, note: 'zone dots: feet, neck/armpits, waist',
       draw(lt) { bg();
-        K.man({ x: 540, y: 790, s: 1.02, eyes: 'closed', mouth: 'grin', brow: 0.5 });
+        K.man({ x: 540, y: 680, s: 0.85, eyes: 'closed', mouth: 'grin', brow: 0.5 });
         const n = lt > waist ? 6 : lt > neck ? 3 : lt > feet ? 6 : 0;
-        if (n > 0) K.zoneDots(540, 790, 1.02, lt, n);
+        if (n > 0) K.zoneDots(540, 680, 0.85, lt, n);
         K.pill('باطن القدمين · SOLES', 300, 1150, 46, C.ink, C.white, lt > feet ? eob(seg(lt, feet, feet + 0.3)) : 0);
         K.pill('الرقبة والإبطان', 540, 300, 52, C.ink, C.yellow, lt > neck ? eob(seg(lt, neck, neck + 0.3)) : 0);
         K.pill('الخصر · WAIST', 790, 1150, 46, C.ink, C.white, lt > waist ? eob(seg(lt, waist, waist + 0.3)) : 0);
@@ -102,8 +102,8 @@ export function buildShots() {
     add({ id: 'S8', at: st, cam: [540, 760], note: 'does tickling protect? bug approaches',
       draw(lt) { bg();
         K.man({ x: 420, y: 820, s: 1.0, eyes: 'wide', mouth: 'o', brow: 1, look: 1 });
-        const bugX = lerp(950, 660, eio(seg(lt, 0.3, protect + 0.8)));
-        K.germ(bugX, 700 + Math.sin(lt * 6) * 16, 0.85, 2);
+        const bugX = lerp(920, 680, eio(seg(lt, 0.3, protect + 0.8)));
+        K.germ(bugX, 700 + Math.sin(lt * 6) * 16, 1.25, 2);
         K.pill('تحمي الجسم؟ · PROTECT?', 540, 300, 54, C.ink, C.white, eob(seg(lt, 0.2, 0.5)));
         if (lt > protect) K.shockLines(420, 470, 200, clamp((lt - protect) * 4));
       } });
