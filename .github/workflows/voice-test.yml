@@ -1,6 +1,9 @@
 name: Medical voice test (tashkeel + ASR gate)
 on:
   workflow_dispatch:
+  push:
+    branches: [voice-test]
+    paths: ["voice-test/**", ".github/workflows/voice-test.yml"]
 jobs:
   voice-test:
     runs-on: ubuntu-latest
