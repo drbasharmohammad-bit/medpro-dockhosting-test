@@ -161,8 +161,8 @@ export function buildShots() {
     add({ id: 'S10', at: st, cam: [540, 780], note: 'three icons assemble over glowing skin',
       draw(lt) {
         K.room();
-        K.fishIcon(300, 400, 1.0); K.eggIcon(540, 400, 0.9); K.sunscreen(790, 400, 0.85);
-        K.skinLayers(540, 660, 0.95, 0, 0.8 + 0.2 * Math.sin(lt * 4));
+        K.fishIcon(300, 360, 1.0); K.eggIcon(540, 360, 0.9); K.sunscreen(790, 360, 0.85);
+        K.skinLayers(540, 600, 0.85, 0, 0.8 + 0.2 * Math.sin(lt * 4));
         K.pill('شباب بلا وعود', 540, 300, 62, C.leaf, C.white, lt > prot2 ? eob(seg(lt, prot2, prot2 + 0.3)) : 0);
         K.woman({ x: 540, y: 1140, s: 0.68, mouth: 'smile', eyes: 'n' });
       } });
