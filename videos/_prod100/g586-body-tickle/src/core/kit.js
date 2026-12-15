@@ -507,7 +507,7 @@ export function nerve(x1, y1, x2, y2, u = 0, a = 1) {
 }
 /** pulsing rings at tickle zones around a man/woman drawn at (x,y,s) */
 export function zoneDots(x, y, s, t, which = 4) {
-  const pts = [[105, -222], [-150, -95], [150, -95], [0, 130], [-72, 600], [72, 600]];
+  const pts = [[118, -195], [-150, -95], [150, -95], [0, 130], [-72, 600], [72, 600]];
   const sel = Array.isArray(which) ? which : pts.map((_, i) => i).slice(0, which);
   sel.forEach((pi, i) => { const [dx, dy] = pts[pi];
     const r = (34 + 10 * Math.sin(t * 5 + i)) * s;

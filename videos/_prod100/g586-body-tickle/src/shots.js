@@ -92,9 +92,9 @@ export function buildShots() {
         K.man({ x: 540, y: 680, s: 0.85, eyes: 'closed', mouth: 'grin', brow: 0.5 });
         const idx = []; if (lt > feet) idx.push(4, 5); if (lt > neck) idx.push(0, 1, 2); if (lt > waist) idx.push(3);
         if (idx.length) K.zoneDots(540, 680, 0.85, lt, idx);
-        K.pill('باطن القدمين · SOLES', 300, 1150, 46, C.ink, C.white, lt > feet ? eob(seg(lt, feet, feet + 0.3)) : 0);
+        K.pill('باطن القدمين · SOLES', 262, 1055, 46, C.ink, C.white, lt > feet ? eob(seg(lt, feet, feet + 0.3)) : 0);
         K.pill('الرقبة والإبطان', 540, 300, 52, C.ink, C.yellow, lt > neck ? eob(seg(lt, neck, neck + 0.3)) : 0);
-        K.pill('الخصر · WAIST', 790, 1150, 46, C.ink, C.white, lt > waist ? eob(seg(lt, waist, waist + 0.3)) : 0);
+        K.pill('الخصر · WAIST', 818, 1055, 46, C.ink, C.white, lt > waist ? eob(seg(lt, waist, waist + 0.3)) : 0);
       } });
     cue(st, 'whoosh'); cue(st + feet, 'pop'); cue(st + neck, 'pop'); cue(st + waist, 'pop'); }
 
