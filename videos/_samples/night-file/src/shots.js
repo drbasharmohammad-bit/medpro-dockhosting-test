@@ -66,7 +66,7 @@ function film(x, y, w, h, o = {}, sc = 1, rot = -0.015) {
   rr(-w / 2, -h / 2, w, h, 6); const gr = ctx.createLinearGradient(0, -h / 2, 0, h / 2); gr.addColorStop(0, '#16222F'); gr.addColorStop(1, '#0B1420'); ctx.fillStyle = gr; ctx.fill();
   ctx.save(); rr(-w / 2, -h / 2, w, h, 6); ctx.clip(); ctx.scale(w / 400, h / 520); drawKnee(ctx, o); ctx.restore();
   ctx.font = '700 26px FreeMono'; ctx.fillStyle = 'rgba(200,215,235,0.75)'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-  ctx.fillText('KNEE · LAT', -w / 2 + 22, -h / 2 + 40); ctx.fillText('634', w / 2 - 70, h / 2 - 20);
+  ctx.fillText('KNEE · LAT', -w / 2 + 22, h / 2 - 20); ctx.fillText('634', w / 2 - 70, h / 2 - 20);
   ctx.restore();
 }
 function tag(x, y, text, sc = 1, col = '#E9C46A', rot = -0.03) {
