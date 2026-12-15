@@ -1,0 +1,55 @@
+name: render-sample-paper-atlas
+on:
+  push:
+    branches: [render-medpro]
+    paths: [".render-trigger-sample-paper-atlas"]
+permissions:
+  contents: read
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: render-medpro
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install ffmpeg + chrome check
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          which google-chrome google-chrome-stable chromium chromium-browser || true
+          ls /usr/bin | grep -i -E "chrome|chromium" || true
+      - name: Ensure Chrome for capture
+        run: |
+          if [ ! -x /usr/bin/google-chrome ] && [ ! -x /usr/bin/google-chrome-stable ] && [ ! -x /usr/bin/chromium ] && [ ! -x /usr/bin/chromium-browser ]; then
+            npx -y @puppeteer/browsers install chrome@stable --path /tmp/browsers
+            CHROME_BIN=$(find /tmp/browsers -name chrome -type f | head -1)
+            echo "CHROME=$CHROME_BIN" >> "$GITHUB_ENV"
+            echo "installed chrome: $CHROME_BIN"
+          fi
+      - name: Python deps for mix
+        run: pip install -q numpy scipy
+      - name: Capture check
+        working-directory: videos/_samples/paper-atlas
+        run: node tools/capture.mjs check
+      - name: Cues + mix
+        working-directory: videos/_samples/paper-atlas
+        run: |
+          node tools/capture.mjs cues
+          python3 tools/mix.py .
+      - name: Capture video
+        working-directory: videos/_samples/paper-atlas
+        run: node tools/capture.mjs video renders/paper-atlas-raw.mp4
+      - name: Final encode CRF17 AAC192k
+        run: |
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name -of default=noprint_wrappers=1 "videos/_samples/paper-atlas/renders/paper-atlas-raw.mp4"
+          mkdir -p renders
+          ffmpeg -y -loglevel error -i "videos/_samples/paper-atlas/renders/paper-atlas-raw.mp4" -vf scale=1080:1920:flags=lanczos -r 30 -c:v libx264 -profile:v high -level 4.2 -preset medium -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "renders/paper-atlas-sample.mp4"
+          ls -la "renders/paper-atlas-sample.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paper-atlas-sample
+          path: renders/paper-atlas-sample.mp4
+          retention-days: 7
