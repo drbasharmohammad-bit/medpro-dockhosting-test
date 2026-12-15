@@ -1,0 +1,45 @@
+name: audio-board-transcribe
+on:
+  push:
+    branches: [audio-board-test]
+jobs:
+  transcribe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decrypt lecture
+        env:
+          AUDIO_BOARD_KEY: ${{ secrets.AUDIO_BOARD_KEY }}
+        run: |
+          printf '%s' "$AUDIO_BOARD_KEY" > /tmp/key.txt
+          openssl enc -d -aes-256-cbc -pbkdf2 -in lecture.mp3.enc -out lecture.mp3 -pass file:/tmp/key.txt
+          rm /tmp/key.txt
+          ls -la lecture.mp3
+      - name: Install faster-whisper
+        run: |
+          pip install -q "faster-whisper==1.1.1" "av==12.3.0"
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Transcribe
+        run: |
+          python3 - <<'PY'
+          import json
+          from faster_whisper import WhisperModel
+          model = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8", cpu_threads=4)
+          segments, info = model.transcribe("lecture.mp3", language="ar", word_timestamps=True, vad_filter=True, beam_size=5)
+          out = {"language": info.language, "duration": info.duration, "segments": []}
+          for s in segments:
+              out["segments"].append({
+                  "start": round(s.start, 2), "end": round(s.end, 2), "text": s.text.strip(),
+                  "words": [{"w": w.word, "start": round(w.start, 2), "end": round(w.end, 2), "p": round(w.probability, 3)} for w in (s.words or [])]
+              })
+              print(f"{s.start:7.1f}-{s.end:7.1f} {s.text.strip()[:70]}", flush=True)
+          json.dump(out, open("transcript.json", "w", encoding="utf-8"), ensure_ascii=False)
+          print("SEGMENTS:", len(out["segments"]))
+          PY
+      - name: Upload transcript
+        uses: actions/upload-artifact@v4
+        with:
+          name: transcript
+          path: transcript.json
+          retention-days: 3
