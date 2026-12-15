@@ -1,0 +1,47 @@
+name: render-sample-tall-tale
+on:
+  push:
+    branches: [render-medpro]
+    paths: [".render-trigger-sample-tall-tale"]
+permissions:
+  contents: read
+jobs:
+  tall-tale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: render-medpro
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install ffmpeg, verify Chrome, pip numpy+scipy
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          (google-chrome --version || chromium --version || chromium-browser --version)
+          python3 -m pip install --quiet numpy scipy
+      - name: Capture check
+        working-directory: videos/_samples/tall-tale
+        run: |
+          SOFTWARE_GL=1 QS='&res=0.6&aa=0&shadow=1024' FPS=24 node tools/capture.mjs check | tee check.log
+          grep -q "CHECK OK" check.log
+      - name: Cues + mix
+        working-directory: videos/_samples/tall-tale
+        run: |
+          SOFTWARE_GL=1 QS='&res=0.6&aa=0&shadow=1024' FPS=24 node tools/capture.mjs cues
+          python3 tools/mix.py .
+      - name: Capture video (software GL)
+        working-directory: videos/_samples/tall-tale
+        run: SOFTWARE_GL=1 QS='&res=0.6&aa=0&shadow=1024' FPS=24 node tools/capture.mjs video renders/raw.mp4
+      - name: Final encode CRF17 AAC192k + verify
+        run: |
+          mkdir -p renders
+          ffmpeg -y -loglevel error -i "videos/_samples/tall-tale/renders/raw.mp4" -vf scale=1080:1920:flags=lanczos -r 24 -c:v libx264 -profile:v high -level 4.2 -preset medium -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "renders/tall-tale-sample.mp4"
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name,r_frame_rate -of default=noprint_wrappers=1 "renders/tall-tale-sample.mp4"
+          ls -la "renders/tall-tale-sample.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tall-tale-sample
+          path: renders/tall-tale-sample.mp4
+          retention-days: 7
