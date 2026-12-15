@@ -31,7 +31,7 @@ function tube(a, b, r, m, parent) {
 // ── the friendly 3D knee model ────────────────────────────────────────────────
 function makeKnee() {
   const g = new THREE.Group();
-  const bone = WD.mat({ color: '#F2E6CF', roughness: 0.55 });
+  const bone = WD.mat({ color: '#F8F0DC', roughness: 0.55 });
   const boneShade = WD.mat({ color: '#E4D2AC', roughness: 0.6 });
   const metal = WD.mat({ color: '#3A4A52', roughness: 0.35, metalness: 0.55 });
   const aclMat = WD.mat({ color: '#E2B33C', emissive: '#E2B33C', emissiveIntensity: 0.4, roughness: 0.4 });
@@ -44,7 +44,7 @@ function makeKnee() {
   const joint = new THREE.Group(); joint.position.set(0, 1.34, 0); g.add(joint);
   // femur (top bone) with two rounded condyles
   const femur = new THREE.Group(); joint.add(femur);
-  const fShaft = cyl(0.115, 0.14, 0.92, bone, 0.05, 0.52, -0.03, femur); fShaft.rotation.z = 0.1;
+  const fShaft = cyl(0.115, 0.14, 0.76, bone, 0.05, 0.44, -0.03, femur); fShaft.rotation.z = 0.1;
   sph(0.165, bone, -0.12, 0.02, 0, femur).scale.set(1, 1.18, 1.05);
   sph(0.165, bone, 0.13, 0.02, 0, femur).scale.set(1, 1.18, 1.05);
   sph(0.1, boneShade, 0, 0.1, -0.05, femur);
@@ -353,9 +353,9 @@ export function buildShots(E) {
   // thought bubble with a mini knee (S2)
   const bubble = new THREE.Group(); bubble.visible = false; IN.scene.add(bubble);
   const bubM = WD.mat({ color: '#FFFFFF', roughness: 0.35 });
-  sph(0.62, bubM, 0, 0, 0, bubble).scale.set(1.25, 0.95, 0.4);
+  sph(0.62, bubM, 0, 0, -0.14, bubble).scale.set(1.3, 1.0, 0.18);
   sph(0.16, bubM, -0.55, -0.55, 0, bubble); sph(0.1, bubM, -0.78, -0.8, 0, bubble); sph(0.06, bubM, -0.95, -0.98, 0, bubble);
-  const mini = makeKnee(); mini.group.scale.setScalar(0.42); mini.group.position.set(0, -0.62, 0.16); bubble.add(mini.group);
+  const mini = makeKnee(); mini.group.scale.setScalar(0.5); mini.group.position.set(0, -0.66, 0.2); bubble.add(mini.group);
 
   const placeIn = (docAt, patAt) => { inDoc.at(...docAt); inPat.at(...patAt); inDoc.group.visible = inPat.group.visible = true; };
 
@@ -368,10 +368,10 @@ export function buildShots(E) {
       stPat.set({ legs: limp < 1 ? 'walk' : 'stand', phase: t * 4.2, mood: t > wOk ? 'worried' : 'sad', lean: 5 + Math.sin(t * 4.2) * 3, armL: [35, -80], holdL: PROPS.purse, v: 'purse', talk: spkP(0, t), blink: blink(t, 1), look: [0.3, 0.5] });
       const sw = eob(seg(t, wBlood - 0.2, wBlood + 0.5));
       stGlow.material.opacity = sw * 0.95; stGlow.scale.setScalar(0.4 + sw * 0.45 + Math.sin(t * 6) * 0.04);
-      const arr = eo(seg(lt, 3.4, 5.2));
-      stDoc.at(lerp(-1.6, -3.9, arr), 0.18, lerp(z + 5.5, z + 0.4, arr));
+      const arr = eo(seg(lt, 3.2, 5.4));
+      stDoc.at(lerp(-4.85, -3.95, arr), 0.18, lerp(z + 6.8, z + 0.3, arr));
       stDoc.set({ legs: arr < 1 ? 'walk' : 'stand', phase: t * 7, mood: 'happy', talk: spk(0, t), armR: arr >= 1 ? [95, -15] : [25, 10], armL: [30, -70], holdL: clipboard, v: 'clip', blink: blink(t) });
-      shoot(ST.scene, streetPeople(), V3(-0.6, 3.4, z + 10), V3(-2.0, 1.7, z + 4.6), V3(-4.6, 2.6, z), V3(-4.5, 1.2, z + 0.6), k, { ...LOOKS.street, fov: 44 });
+      shoot(ST.scene, streetPeople(), V3(-0.4, 3.6, z + 11), V3(-2.0, 1.7, z + 4.6), V3(-4.6, 2.6, z), V3(-4.5, 1.2, z + 0.6), k, { ...LOOKS.street, fov: 44 });
       blit();
     } });
     cue(st + 0.05, 'whoosh', { gain: 0.6 }); cue(wBlood, 'pop', { gain: 0.7 }); cue(wOk, 'ding', { gain: 0.5 }); }
@@ -425,7 +425,7 @@ export function buildShots(E) {
       const shake = Math.sin(clamp(lt / 0.9) * Math.PI * 3) * (lt < 0.9 ? 4 : 0);
       inDoc.set({ mood: 'smug', talk: spk(3, t), armR: [100, -10], armL: [30, -70], holdL: clipboard, v: 'clip', lean: shake, look: [-0.5, 0.3], blink: blink(t) });
       inPat.set({ mood: t > wTear ? 'shock' : 'neutral', armL: [35, -80], holdL: PROPS.purse, v: 'purse', armR: t > wTear ? [70, -40] : [15, 8], look: [0.5, 0.4], blink: blink(t, 2) });
-      shoot(IN.scene, inPeople, V3(0.2, 1.72, -0.35), V3(0.02, 1.6, -0.85), V3(-0.35, 1.35, -3.6), null, k, { ...LOOKS.room, fov: 50 }, 2.8);
+      shoot(IN.scene, inPeople, V3(0.2, 1.72, -0.2), V3(0.02, 1.62, -0.55), V3(-0.4, 1.38, -3.6), null, k, { ...LOOKS.room, fov: 52 }, 3.0);
       blit();
     } });
     cue(st, 'whoosh'); cue(wTear, 'zip', { gain: 0.7 }); cue(wTear + 0.3, 'thud', { gain: 0.5 }); }
@@ -434,7 +434,7 @@ export function buildShots(E) {
   { const st = cut(4), wAlways = Wd('دائمًا', 4);
     add({ id: 'S04', at: st, note: 'patient points at the myth board: «دائمًا» pill', draw(lt, d, t, blit) {
       const k = eio(clamp(lt / d));
-      placeIn([1.25, 0, -4.5], [0.7, 0, -3.3]);
+      placeIn([1.75, 0, -4.45], [0.5, 0, -3.25]);
       board.draw('myth'); xray.draw('torn');
       knee.setState({ tear: 1, aclGlow: 0.35, glow: 0.4 }, t);
       inPat.set({ mood: 'sly', talk: spkP(4, t), armR: [115, -5], armL: [35, -80], holdL: PROPS.purse, v: 'purse', look: [0.7, -0.3], blink: blink(t, 1) });
@@ -450,7 +450,7 @@ export function buildShots(E) {
   { const st = cut(5), wWrong = Wd('خاطئة', 5);
     add({ id: 'S05', at: st, note: 'red X slams on the board; model torn, fragment stays attached', draw(lt, d, t, blit) {
       const k = eio(clamp(lt / d));
-      placeIn([1.1, 0, -4.4], [0.15, 0, -3.3]);
+      placeIn([1.6, 0, -4.4], [0.35, 0, -3.25]);
       const xk = eo(seg(t, wWrong, wWrong + 0.4));
       board.draw(xk > 0 ? 'x' : 'myth', xk); xray.draw('torn');
       knee.setState({ tear: 1, aclGlow: 0.4, glow: 0.45, fragRing: t > wWrong + 0.5 }, t);
@@ -505,7 +505,7 @@ export function buildShots(E) {
       xray.draw(tz > 0.05 ? 'drawer' : 'torn');
       inPat.set({ mood: 'worried', talk: spkP(8, t), armR: [100, -15], armL: [35, -80], holdL: PROPS.purse, v: 'purse', look: [0.5, 0.4], blink: blink(t, 1) });
       inDoc.set({ mood: 'neutral', armR: [85, -30], armL: [30, -70], holdL: clipboard, v: 'clip', look: [-0.5, 0.5], blink: blink(t) });
-      shoot(IN.scene, inPeople, V3(0.2, 1.7, -0.35), V3(0.02, 1.58, -0.85), V3(-0.35, 1.32, -3.6), null, k, { ...LOOKS.room, fov: 50 }, 2.8);
+      shoot(IN.scene, inPeople, V3(0.2, 1.7, -0.2), V3(0.02, 1.6, -0.55), V3(-0.4, 1.36, -3.6), null, k, { ...LOOKS.room, fov: 52 }, 3.0);
       blit();
       const lp = eob(seg(t, wDrawer + 0.2, wDrawer + 0.6));
       if (lp > 0) pillLabel('علامة الجارور', 540, 290, lp);
@@ -525,7 +525,7 @@ export function buildShots(E) {
       const pointColl = t > wColl - 0.2;
       inDoc.set({ mood: 'proud', talk: spk(9, t), armR: pointColl ? [80, -35] : [100, -10], armL: [30, -70], holdL: clipboard, v: 'clip', look: [-0.5, 0.4], blink: blink(t) });
       inPat.set({ mood: 'neutral', armL: [35, -80], holdL: PROPS.purse, v: 'purse', look: [0.5, 0.4], blink: blink(t, 2) });
-      shoot(IN.scene, inPeople, V3(0.2, 1.7, -0.4), V3(0.02, 1.6, -0.9), V3(-0.35, 1.32, -3.6), null, k, { ...LOOKS.room, fov: 50 }, 2.8);
+      shoot(IN.scene, inPeople, V3(0.2, 1.7, -0.25), V3(0.02, 1.62, -0.6), V3(-0.4, 1.36, -3.6), null, k, { ...LOOKS.room, fov: 52 }, 3.0);
       blit();
       const l1 = eob(seg(t, wMen, wMen + 0.4)) * (1 - seg(t, wColl - 0.2, wColl + 0.2));
       if (l1 > 0) pillLabel('الغضروف الهلالي', 540, 290, l1);
@@ -543,10 +543,10 @@ export function buildShots(E) {
       stPat.at(-4.85, 0.18, walkZ);
       const up = seg(lt, d * 0.45, d * 0.6);
       stPat.set({ legs: 'walk', phase: t * 8, mood: 'laugh', talk: spkP(10, t), armR: [lerp(30, 138, up), lerp(10, -45, up)], armL: [35, -80], holdL: PROPS.purse, v: 'purse', bob: Math.abs(Math.sin(t * 8)) * 4, blink: blink(t, 1) });
-      stDoc.at(-4.0, 0.18, walkZ + 1.3);
+      stDoc.at(-3.55, 0.18, walkZ - 1.7);
       const clap = Math.sin(t * 10) * 14;
       stDoc.set({ legs: 'walk', phase: t * 7.4, mood: 'happy', armR: [70 + clap, -70], armL: [70 - clap, -70], holdL: clipboard, v: 'clip', blink: blink(t) });
-      shoot(ST.scene, streetPeople(), V3(-1.6, 1.8, walkZ + 4.4), V3(-2.1, 1.65, walkZ + 3.4), V3(-4.6, 1.25, walkZ), null, eio(k), { ...LOOKS.street, fov: 44 });
+      shoot(ST.scene, streetPeople(), V3(-1.6, 1.8, walkZ + 4.4), V3(-2.1, 1.65, walkZ + 3.4), V3(-4.5, 1.25, walkZ - 0.4), null, eio(k), { ...LOOKS.street, fov: 44 });
       blit();
     } });
     cue(st, 'whoosh'); cue(wTear2, 'pop', { gain: 0.6 }); cue(wTear2 + 0.8, 'sparkle', { gain: 0.5 }); }
@@ -555,12 +555,12 @@ export function buildShots(E) {
   { const st = cut(11);
     add({ id: 'S11', at: st, note: 'board fills with the four facts, doctor sums up', draw(lt, d, t, blit) {
       const k = eio(clamp(lt / d));
-      placeIn([1.55, 0, -4.6], [0.7, 0, -3.3]);
+      placeIn([1.6, 0, -4.5], [0.75, 0, -3.2]);
       board.draw('facts', seg(lt, 0.3, d - 0.6)); xray.draw('torn');
       knee.setState({ tear: 1, aclGlow: 0.35, glow: 0.06 }, t);
       inDoc.set({ mood: 'proud', talk: spk(11, t), armR: [115, -5], armL: [30, -70], holdL: clipboard, v: 'clip', look: [0.5, -0.2], blink: blink(t) });
       inPat.set({ mood: 'happy', armL: [35, -80], holdL: PROPS.purse, v: 'purse', bob: Math.sin(t * 5) * 3, look: [0.6, -0.2], blink: blink(t, 2) });
-      shoot(IN.scene, inPeople, V3(0.9, 1.95, 0.9), V3(1.25, 1.9, -0.2), V3(2.1, 2.0, -5.6), null, k, { ...LOOKS.room, fov: 52 });
+      shoot(IN.scene, inPeople, V3(0.9, 2.0, 1.6), V3(1.2, 1.95, 0.6), V3(1.9, 1.8, -5.2), null, k, { ...LOOKS.room, fov: 52 });
       blit();
     } });
     cue(st, 'whoosh'); [0.7, 1.7, 2.7, 3.7].forEach((o) => cue(st + o, 'pop', { gain: 0.5 })); }
