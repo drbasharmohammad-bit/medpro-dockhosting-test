@@ -16,10 +16,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install ffmpeg + chrome deps
+      - name: Install ffmpeg + chrome
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg chromium-browser || sudo apt-get install -y -qq ffmpeg chromium
-          which chromium chromium-browser google-chrome 2>/dev/null; ls /usr/bin | grep -i chrom || true
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          if ! which google-chrome google-chrome-stable >/dev/null 2>&1; then npx -y @puppeteer/browsers install chrome@stable --path /tmp/browsers; fi
+          ls /usr/bin | grep -i chrom || true; find /tmp/browsers -name chrome -type f 2>/dev/null | head -2 || true
       - name: Python deps
         run: pip install -q numpy scipy
       - name: Capture check + cues + mix
@@ -29,7 +30,7 @@ jobs:
           QS: "&res=0.6&aa=0&shadow=1024"
           FPS: "24"
         run: |
-          export CHROME=$(which chromium || which chromium-browser || which google-chrome)
+          export CHROME=$(which google-chrome || which google-chrome-stable || find /tmp/browsers -name chrome -type f 2>/dev/null | head -1)
           echo "CHROME=$CHROME"
           node tools/capture.mjs check
           node tools/capture.mjs cues
@@ -41,7 +42,7 @@ jobs:
           QS: "&res=0.6&aa=0&shadow=1024"
           FPS: "24"
         run: |
-          export CHROME=$(which chromium || which chromium-browser || which google-chrome)
+          export CHROME=$(which google-chrome || which google-chrome-stable || find /tmp/browsers -name chrome -type f 2>/dev/null | head -1)
           node tools/capture.mjs video renders/night-file-raw.mp4
       - name: Final encode CRF17
         run: |
