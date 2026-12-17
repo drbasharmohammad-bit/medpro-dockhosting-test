@@ -14,7 +14,7 @@ cmd = ["ffmpeg", "-y", "-v", "error", "-stats"]
 for s in segs:
     src = os.path.join(ASSETS, s["src"])
     if s["kind"] == "image":
-        cmd += ["-loop", "1", "-framerate", "30", "-t", f"{s['dur']:.3f}", "-i", src]
+        cmd += ["-i", src]  # single frame; zoompan expands to segment duration
     else:
         cmd += ["-stream_loop", "-1", "-t", f"{s['offset'] + s['dur']:.3f}", "-i", src]
 cmd += ["-i", os.path.join(ASSETS, "dialogue.m4a")]
@@ -33,7 +33,7 @@ for i, s in enumerate(segs):
         filters.append(
             f"[{i}:v]scale=2560:1440:flags=lanczos,"
             f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
-            f":d={frames}:s=1920x1080:fps=30,setsar=1,format=yuv420p[v{i}]"
+            f":d={frames}:s=1920x1080:fps=30,trim=end={dur:.3f},setpts=PTS-STARTPTS,setsar=1,format=yuv420p[v{i}]"
         )
     else:
         zoom = s.get("zoom", 1.0)
