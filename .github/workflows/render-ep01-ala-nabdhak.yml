@@ -1,0 +1,28 @@
+name: render-ep01-ala-nabdhak
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ep01-ala-nabdhak
+          sparse-checkout: |
+            ep01
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Assemble episode
+        working-directory: ep01
+        run: python3 assemble.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep01-ala-nabdhak
+          path: |
+            ep01/ep01-final-iphone.mp4
+            ep01/ep01-small-iphone.mp4
+          retention-days: 7
+          compression-level: 0
