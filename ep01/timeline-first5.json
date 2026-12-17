@@ -1,0 +1,61 @@
+{
+ "intro_dur": 8.0,
+ "segments": [
+  {
+   "src": "stairs.mp4",
+   "kind": "video",
+   "dur": 8.0,
+   "offset": 1.0,
+   "zoom": 1.0
+  },
+  {
+   "src": "01-opening-title.mp4",
+   "kind": "video",
+   "dur": 16.0,
+   "offset": 2.0,
+   "zoom": 1.0
+  },
+  {
+   "src": "clinic.mp4",
+   "kind": "video",
+   "dur": 68.6,
+   "offset": 16.0,
+   "zoom": 1.0
+  },
+  {
+   "src": "clinic.mp4",
+   "kind": "video",
+   "dur": 33.384,
+   "offset": 7.3,
+   "zoom": 1.08
+  },
+  {
+   "src": "stairs.mp4",
+   "kind": "video",
+   "dur": 43.992,
+   "offset": 0.0,
+   "zoom": 1.0
+  },
+  {
+   "src": "clinic.mp4",
+   "kind": "video",
+   "dur": 84.048,
+   "offset": 14.6,
+   "zoom": 1.15
+  },
+  {
+   "src": "img-khaled.jpg",
+   "kind": "image",
+   "dur": 43.788,
+   "offset": 0,
+   "zoom": 1.0
+  },
+  {
+   "src": "clinic.mp4",
+   "kind": "video",
+   "dur": 2.188,
+   "offset": 21.9,
+   "zoom": 1.0
+  }
+ ]
+}
