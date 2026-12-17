@@ -20,26 +20,26 @@ jobs:
       max-parallel: 20
       matrix:
         video:
-          - sw-c16-nose-hair-plucking
-          - sw-c17-water-with-meals
-          - sw-c18-caffeine-afternoon
-          - sw-c19-mouthwash-daily
-          - sw-c20-no-warmup
-          - sw-c21-ice-bath
-          - sw-c22-sauna-detox
-          - sw-c23-collagen-wrinkles
-          - sw-c24-intermittent-fasting
-          - sw-c25-nasal-strip-snoring
-          - sw-k01
-          - sw-k02
-          - sw-k03
-          - sw-k04
-          - sw-k05
-          - sw-k06
-          - sw-k07
-          - sw-k08
-          - sw-k09
-          - sw-k10
+          - sw-k11
+          - sw-k12
+          - sw-k13
+          - sw-k14
+          - sw-k15
+          - sw-k16
+          - sw-k17
+          - sw-k18
+          - sw-k19
+          - sw-k20
+          - sw-n01-organ-auction
+          - sw-n02-rbc-race-toe
+          - sw-n03-artery-submarine
+          - sw-n04-insulin-factory
+          - sw-n05-bacteria-meeting
+          - sw-n06-kidney-midnight-call
+          - sw-n07-red-button-anaphylaxis
+          - sw-n08-midnight-pharmacy-stomach
+          - sw-n09-arena-walk-run
+          - sw-n10-myth-eight-glasses
     steps:
       - uses: actions/checkout@v4
         with:
