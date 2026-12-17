@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""على نبضك — الحلقة الأولى، أول 5 دقائق، كرتون animation بالكامل.
+"""على نبضك — الحلقة الأولى كاملة، كرتون animation بالكامل.
 Deterministic 2D cartoon renderer: articulated characters (two-segment arms),
 talking mouths, blinking, gestures, idle breathing, animated ECG/heart model.
+Opening titles with original synthesized music, Med Pro logo bug top corner,
+production/writer credits, smooth (eased) entrances/layout/speaker transitions
+so characters never pop or flicker between positions.
 Renders 1280x720 frames piped to ffmpeg -> 1920x1080 master + 720p sample.
-Usage: render_cartoon.py [dialogue.m4a] [out1080.mp4] [out720.mp4]
+Usage: render_cartoon.py [dialogue.m4a] [out1080.mp4] [out720.mp4] [lines.json]
        render_cartoon.py --stills  (write QA stills only)
 """
-import json, math, os, subprocess, sys
-from PIL import Image, ImageDraw, ImageFont, features
+import json, math, os, struct, subprocess, sys, wave
+from PIL import Image, ImageDraw, ImageFont, ImageOps, features
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 W, H, FPS = 1280, 720, 30
@@ -37,8 +40,22 @@ MAROON = (107, 18, 41); MAROON_D = (66, 10, 26); GOLD = (201, 162, 75)
 IVORY = (247, 241, 227); CREAM = (252, 248, 238); INK = (36, 16, 22)
 SKIN = (243, 198, 160); SKIN2 = (232, 178, 138)
 
-DATA = json.load(open(os.path.join(BASE, "lines.json"), encoding="utf-8"))
-INTRO, LINES, TOTAL = DATA["intro"], DATA["lines"], DATA["total"]
+_lines_path = sys.argv[4] if len(sys.argv) > 4 and not sys.argv[4].startswith("--") else os.path.join(BASE, "lines.json")
+DATA = json.load(open(_lines_path, encoding="utf-8"))
+INTRO = float(DATA.get("intro", 26.0))
+LINES = DATA["lines"]
+END_DUR = float(DATA.get("end", 16.0))
+TOTAL = float(DATA.get("total") or (INTRO + DATA["dialogue_dur"] + END_DUR))
+SEEDS = {"خالد منصور": 1.7, "يوسف ناصر": 4.2, "رنا خليل": 6.9,
+         "د. ليلى حداد": 2.8, "هالة منصور": 5.5}
+try:
+    _logo = Image.open(os.path.join(BASE, "assets", "logo.png")).convert("RGBA")
+    LOGO = ImageOps.fit(_logo, (56, 56))
+    _mask = Image.new("L", (56, 56), 0)
+    ImageDraw.Draw(_mask).rounded_rectangle([0, 0, 55, 55], 13, fill=255)
+    LOGO.putalpha(_mask)
+except Exception:
+    LOGO = None
 
 CHARS = {
     "خالد منصور": dict(skin=SKIN2, hair=(70, 62, 58), style="khaled",
@@ -57,6 +74,27 @@ POS = {"خالد منصور": (215, 648, 0.92, 1), "يوسف ناصر": (470, 66
        "رنا خليل": (735, 656, 0.97, -1), "د. ليلى حداد": (1010, 662, 1.0, -1)}
 POS_PHONE = {"خالد منصور": (170, 648, 0.88, 1), "يوسف ناصر": (395, 660, 0.95, -1),
              "رنا خليل": (600, 656, 0.92, -1), "د. ليلى حداد": (800, 662, 0.95, -1)}
+# focus layout: characters compressed left, teaching board centre, Hala panel right
+POS_FOCUS = {"خالد منصور": (118, 650, 0.80, 1), "يوسف ناصر": (282, 660, 0.86, -1),
+             "رنا خليل": (438, 656, 0.84, -1), "د. ليلى حداد": (592, 662, 0.86, -1)}
+LAYOUTS = {"wide": (POS, 0), "phone": (POS_PHONE, 400), "focus": (POS_FOCUS, 300)}
+
+def layout_for(idx):
+    if idx <= 20: return "wide"
+    if idx <= 40: return "phone"
+    if idx >= 219: return "phone"
+    return "focus"
+
+def board_for(idx):
+    if 15 <= idx <= 20: return "stairs"
+    if 41 <= idx <= 62: return "heart"
+    if 63 <= idx <= 84: return "drop"
+    if 85 <= idx <= 106: return "circulation"
+    if 107 <= idx <= 133: return "valves"
+    if 134 <= idx <= 161: return "coffee"
+    if 162 <= idx <= 187: return "numbers"
+    if 188 <= idx <= 218: return "pressure"
+    return None
 
 def lerp(a, b, k): return a + (b - a) * k
 def clamp01(x): return max(0.0, min(1.0, x))
@@ -158,15 +196,16 @@ def hand(d, p, r, skin, fingers=True):
                    fill=skin, width=max(4, int(r * .42)))
 
 def draw_char(d, name, x, feet, scale, facing, t, speaking, look=0.0, phone=False,
-              seated=False, gesture_seed=0):
+              seated=False, gesture_seed=0, speak_k=None):
     c = CHARS[name]; s = scale
+    k = (1.0 if speaking else 0.0) if speak_k is None else clamp01(speak_k)
     bob = math.sin(t * 2.1 + gesture_seed) * 3 * s
-    if speaking: bob += abs(math.sin(t * 5.2 + gesture_seed)) * 3.5 * s
+    bob += abs(math.sin(t * 5.2 + gesture_seed)) * 3.5 * s * k
     hip_y = feet - (150 if seated else 205) * s + bob * .4
     shoulder_y = hip_y - 138 * s + bob
     head_cy = shoulder_y - 78 * s + bob
     head_r = 54 * s
-    lean = (6 * s if speaking else 0) * facing + math.sin(t * 1.3 + gesture_seed) * 2.5 * s
+    lean = 6 * s * k * facing + math.sin(t * 1.3 + gesture_seed) * 2.5 * s
     hx = x + lean
     # shadow
     d.ellipse([x - 78*s, feet - 14*s, x + 78*s, feet + 8*s], fill=(0, 0, 0, 42))
@@ -208,8 +247,12 @@ def draw_char(d, name, x, feet, scale, facing, t, speaking, look=0.0, phone=Fals
             elbow = (sh[0] + side*52*s, sh[1] + 78*s); wrist = (hx + side*(head_r-4*s), head_cy + 16*s)
         elif mode == "gesture":
             ph = t * 3.4 + gesture_seed
-            elbow = (sh[0] + side*46*s, sh[1] + 74*s + math.sin(ph)*8*s)
-            wrist = (elbow[0] + side*(38 + 22*math.sin(ph*1.3))*s, elbow[1] - (52 + 26*math.sin(ph))*s)
+            g_elbow = (sh[0] + side*46*s, sh[1] + 74*s + math.sin(ph)*8*s)
+            g_wrist = (g_elbow[0] + side*(38 + 22*math.sin(ph*1.3))*s, g_elbow[1] - (52 + 26*math.sin(ph))*s)
+            r_elbow = (sh[0] + side*34*s, sh[1] + 82*s)
+            r_wrist = (r_elbow[0] + side*8*s + math.sin(t*2.1+gesture_seed+side)*5*s, r_elbow[1] + 72*s)
+            elbow = (lerp(r_elbow[0], g_elbow[0], k), lerp(r_elbow[1], g_elbow[1], k))
+            wrist = (lerp(r_wrist[0], g_wrist[0], k), lerp(r_wrist[1], g_wrist[1], k))
         elif mode == "hold":  # holding clipboard/notebook/cup at waist
             elbow = (sh[0] + side*44*s, sh[1] + 80*s); wrist = (hx + side*30*s, hip_y - 18*s)
         else:
@@ -222,9 +265,9 @@ def draw_char(d, name, x, feet, scale, facing, t, speaking, look=0.0, phone=Fals
     front = 1 if facing > 0 else -1
     back_mode = "relax"; front_mode = "relax"
     if phone: front_mode = "phone"
-    elif speaking: front_mode = "gesture"
+    elif k > 0.01: front_mode = "gesture"
     if c["style"] in ("rana", "yusuf") and not phone: back_mode = "hold"
-    if c["style"] == "khaled" and not phone and not speaking: front_mode = "hold"
+    if c["style"] == "khaled" and not phone and k <= 0.01: front_mode = "hold"
     w_back = arm(sh_l if front > 0 else sh_r, -front, back_mode)
     # props in back hand
     if c["style"] == "rana" and back_mode == "hold":
@@ -267,7 +310,7 @@ def draw_char(d, name, x, feet, scale, facing, t, speaking, look=0.0, phone=Fals
         d.ellipse([hx+head_r-16*s, head_cy-30*s, hx+head_r+2*s, head_cy+2*s], fill=(168,162,156))
     # face
     blink = (t * 0.31 + gesture_seed * 0.37) % 1.0
-    eye_open = 0.12 if blink < 0.035 else 1.0
+    eye_open = 1.0 - 0.88 * smooth(1 - abs(blink - 0.035) / 0.035) if blink < 0.07 else 1.0
     look_x = max(-1, min(1, look)) * 5 * s
     for dx in (-21, 21):
         ex, ey = hx + dx*s + look_x, head_cy - 2*s
@@ -276,7 +319,7 @@ def draw_char(d, name, x, feet, scale, facing, t, speaking, look=0.0, phone=Fals
             d.ellipse([ex-6.5*s, ey-7*s, ex+6.5*s, ey+7*s], fill=(74,44,30))
             d.ellipse([ex-3*s, ey-3.5*s, ex+3*s, ey+3.5*s], fill=(20,14,12))
             d.ellipse([ex+1*s, ey-5*s, ex+5*s, ey-1*s], fill=(255,255,255))
-        brow_y = ey - 20*s - (4*s if speaking else 0)
+        brow_y = ey - 20*s - 4*s*k
         d.line([ex-11*s, brow_y+2*s, ex+11*s, brow_y-2*s], fill=(60,42,34), width=max(3, int(4.5*s)))
     d.line([hx+look_x, head_cy+6*s, hx-3*s+look_x, head_cy+17*s], fill=(206,150,110), width=max(3,int(4*s)))  # nose
     for dx in (-34, 34):  # cheeks
@@ -284,9 +327,9 @@ def draw_char(d, name, x, feet, scale, facing, t, speaking, look=0.0, phone=Fals
     my = head_cy + 30*s
     if c["style"] == "khaled":
         d.pieslice([hx-24*s, my-22*s, hx+24*s, my+8*s], 15, 165, fill=(96,88,84))
-    if speaking:
+    if k > 0.03:
         open_k = 0.35 + 0.65 * abs(math.sin(t * 7.3 + gesture_seed * 2) * math.sin(t * 2.9 + 1))
-        mh = (6 + 15 * open_k) * s
+        mh = (6 + 15 * open_k) * s * k
         d.ellipse([hx-13*s, my-mh/2, hx+13*s, my+mh/2], fill=(122,36,44))
         d.ellipse([hx-8*s, my+mh/2-7*s, hx+8*s, my+mh/2+1*s], fill=(214,110,118))
         d.rectangle([hx-11*s, my-mh/2, hx+11*s, my-mh/2+5*s], fill=(255,255,255))
@@ -336,15 +379,15 @@ def heart_model(d, cx, cy, t):
     d.arc([cx-2, cy-38, cx+44, cy+36], 290, 80, fill=(240,150,150), width=5)
 
 def stairs_inset(d, t):
-    box = [36, 36, 356, 252]
+    box = [36, 100, 356, 316]
     d.rounded_rectangle(box, 20, fill=(250, 240, 220), outline=GOLD, width=5)
     for i in range(6):
-        x = 56 + i * 46; y = 222 - i * 27
+        x = 56 + i * 46; y = 286 - i * 27
         d.rectangle([x, y, x + 52, y + 14], fill=(196, 160, 120))
-        d.rectangle([x, y + 14, x + 14, 236], fill=(222, 196, 160))
+        d.rectangle([x, y + 14, x + 14, 300], fill=(222, 196, 160))
     # mini Khaled climbing (loop), breath puffs
     ph = (t * 0.16) % 1.0; step = ph * 5
-    mx = 82 + step * 46; my = 222 - step * 27 - 6 + abs(math.sin(t * 5)) * -4
+    mx = 82 + step * 46; my = 286 - step * 27 - 6 + abs(math.sin(t * 5)) * -4
     d.ellipse([mx-15, my-58, mx+15, my-28], fill=SKIN2)
     d.arc([mx-15, my-58, mx+15, my-34], 185, 355, fill=(70,62,58), width=7)
     d.line([mx, my-30, mx-4, my+8], fill=(214,205,188), width=17)
@@ -355,7 +398,82 @@ def stairs_inset(d, t):
     for i in range(3):
         bx = mx + 22 + i * 16 + (t * 30 + i * 9) % 14; by = my - 44 - i * 7
         d.ellipse([bx-7, by-5, bx+7, by+5], outline=(160,180,195), width=3)
-    text(d, (140, 62), "الدرج ما بيكذب", font(25, bold=True), MAROON)
+    text(d, (150, 126), "الدرج ما بيكذب", font(25, bold=True), MAROON)
+
+def logo_bug(img):
+    """Med Pro logo, small, top corner, on every frame."""
+    d = ImageDraw.Draw(img, "RGBA")
+    d.rounded_rectangle([18, 16, 196, 86], 16, fill=(42, 8, 20, 165), outline=(201, 162, 75, 220), width=2)
+    if LOGO is not None:
+        img.paste(LOGO, (26, 23), LOGO)
+    d = ImageDraw.Draw(img, "RGBA")
+    d.text((92, 51), "Med Pro", font=font(27, bold=True), fill=(255, 250, 240), anchor="lm")
+    return img
+
+def teaching_board(d, kind, t, alpha=1.0):
+    """Animated teaching board centre-frame for focus scenes (fades in via caller overlay)."""
+    box = [688, 92, 968, 470]
+    d.rounded_rectangle(box, 22, fill=(252, 248, 238), outline=GOLD, width=5)
+    titles = {"heart": "نموذج القلب", "drop": "رحلة قطرة الدم", "circulation": "دورتان… قلب واحد",
+              "valves": "الصمامات وأصوات القلب", "coffee": "استراحة وأسئلة الحي",
+              "numbers": "الدورة القلبية بالأرقام", "pressure": "ضغط الدم والعادات"}
+    _tt = titles.get(kind, ""); text(d, (828, 128), _tt, font(31 if len(_tt) <= 17 else 26, bold=True), MAROON)
+    cx, cy = 828, 292
+    if kind == "heart":
+        heart_model(d, cx, cy, t)
+        text(d, (cx, 438), "أذينان فوق • بطينان تحت", font(24, medium=True), INK)
+    elif kind in ("drop", "circulation"):
+        # two loops: heart -> lungs -> heart -> body -> heart, travelling drop
+        draw_heart(d, cx, cy, 52, (205, 48, 72), outline=(150, 28, 50))
+        for (lx, ly, lab, col) in [(cx-96, cy-78, "الرئتان", (90, 150, 200)), (cx+96, cy+82, "الجسم", (150, 44, 62))]:
+            d.ellipse([lx-52, ly-34, lx+52, ly+34], fill=col)
+            text(d, (lx, ly), lab, font(24, bold=True), (255, 255, 255))
+        for a0, a1 in [(cx-30, cy-40), (cx+30, cy+40)]:
+            pass
+        ph = (t * 0.14) % 1.0
+        ang = ph * 2 * math.pi
+        dx = cx + 118 * math.cos(ang); dy = cy + 92 * math.sin(ang)
+        d.ellipse([cx-118, cy-92, cx+118, cy+92], outline=(201, 162, 75), width=4)
+        d.ellipse([dx-13, dy-13, dx+13, dy+13], fill=(196, 40, 64), outline=(255, 255, 255), width=3)
+        text(d, (cx, 438), "يمين للرئتين • يسار لكل الجسم", font(23, medium=True), INK)
+    elif kind == "valves":
+        ecg_trace(d, [716, 168, 940, 262], t)
+        beat = (t * 1.15) % 1.0
+        for i, (lab, at) in enumerate([("لوب", 0.0), ("دوب", 0.32)]):
+            on = abs(beat - at) < 0.10 or abs(beat - at - 1) < 0.10
+            bx = 772 + i * 112
+            d.ellipse([bx-46, 292, bx+46, 384], fill=(150, 44, 62) if on else (222, 205, 185),
+                      outline=GOLD, width=4)
+            text(d, (bx, 338), lab, font(34, bold=True), (255, 255, 255) if on else MAROON)
+        text(d, (cx, 432), "أربعة أبواب باتجاه واحد", font(24, medium=True), INK)
+    elif kind == "coffee":
+        for i, dx in enumerate((-72, 0, 72)):
+            x = cx + dx; y = 318 + math.sin(t * 2 + i * 2) * 4
+            d.rounded_rectangle([x-30, y-24, x+32, y+34], 10, fill=(255, 255, 255), outline=(190, 170, 150), width=3)
+            d.ellipse([x-26, y-24, x+28, y-8], fill=(120, 72, 44))
+            d.arc([x+28, y-12, x+52, y+20], -80, 80, fill=(190, 170, 150), width=4)
+            for j in (-10, 8):
+                d.arc([x+j-7, y-62+math.sin(t*3+i+j)*3, x+j+7, y-36], 180, 360, fill=(170, 170, 180), width=3)
+        text(d, (cx, 222), "؟", font(72, bold=True), GOLD)
+        text(d, (cx, 432), "سؤال بلا إحراج… وجواب بهدوء", font(23, medium=True), INK)
+    elif kind == "numbers":
+        rows = [("نبض الراحة", "60-100"), ("كل نبضة", "70 ml"), ("بالدقيقة", "5 L"), ("بالنهار", "100,000")]
+        for i, (a, b) in enumerate(rows):
+            y = 196 + i * 62
+            d.rounded_rectangle([716, y-26, 940, y+26], 14, fill=(247, 241, 227), outline=(222, 205, 185), width=2)
+            text(d, (922, y), a, font(24, bold=True), MAROON, anchor="rm")
+            d.text((734, y), b, font=font(24, medium=True), fill=INK, anchor="lm")
+    elif kind == "pressure":
+        # pressure gauge with gently moving needle + habit icons as text chips
+        d.pieslice([cx-92, cy-92, cx+92, cy+92], 180, 360, fill=(247, 241, 227), outline=GOLD, width=5)
+        for i in range(7):
+            a = math.radians(180 + i * 30)
+            d.line([cx+72*math.cos(a), cy+72*math.sin(a), cx+86*math.cos(a), cy+86*math.sin(a)], fill=MAROON, width=4)
+        na = math.radians(245 + math.sin(t * 1.4) * 14)
+        d.line([cx, cy, cx+76*math.cos(na), cy+76*math.sin(na)], fill=(196, 40, 64), width=6)
+        d.ellipse([cx-11, cy-11, cx+11, cy+11], fill=MAROON)
+        d.text((cx, cy+34), "120 / 80", font=font(30, bold=True), fill=INK, anchor="mm")
+        text(d, (cx, 432), "مشي • نوم • أكل متوازن", font(24, medium=True), MAROON)
 
 # ---------------- captions ----------------
 def wrap(d, s, f, maxw):
@@ -385,121 +503,253 @@ def caption(line):
     return img
 
 # ---------------- scenes ----------------
+def _fade_text(d, xy, s, f, fill, t, t0, dur=0.8, anchor="mm"):
+    a = smooth((t - t0) / dur)
+    if a <= 0: return
+    if len(fill) == 3: fill = fill + (int(255 * a),)
+    text(d, xy, s, f, fill, anchor=anchor)
+
 def intro_frame(t):
+    """Real-series opening: production card -> title -> cast -> writer/production -> episode."""
     img = Image.new("RGB", (W, H), MAROON_D); d = ImageDraw.Draw(img, "RGBA")
     for y in range(0, H, 4):
         k = y / H
-        d.rectangle([0, y, W, y+4], fill=(int(lerp(84,44,k)), int(lerp(14,8,k)), int(lerp(34,20,k))))
-    # gold ECG sweep
-    ecg_trace(d, [90, 120, W-90, 215], t * 1.2, color=GOLD, bg=False)
-    d.rounded_rectangle([90, 120, W-90, 215], 8, outline=(201,162,75,120), width=2)
+        d.rectangle([0, y, W, y+4], fill=(int(lerp(88,42,k)), int(lerp(15,7,k)), int(lerp(36,19,k))))
+    # drifting gold particles / neighbourhood rooftops silhouette
+    for i in range(46):
+        px = (i * 173 + t * (8 + i % 5 * 3)) % W
+        py = 90 + (i * 97) % 470 + math.sin(t * 1.3 + i) * 7
+        r = 2 + i % 3
+        d.ellipse([px-r, py-r, px+r, py+r], fill=(201, 162, 75, 90))
+    for i, (x, h) in enumerate([(0,120),(150,180),(330,105),(520,165),(720,115),(900,175),(1090,130)]):
+        d.rectangle([x, H-h, x+190, H], fill=(30, 5, 14, 235))
+        d.polygon([(x-6, H-h), (x+95, H-h-42), (x+196, H-h)], fill=(30, 5, 14, 235))
+        for j in range(4):
+            if (i + j) % 2 == 0:
+                d.rectangle([x+28+j*40, H-h+34, x+46+j*40, H-h+58], fill=(250, 214, 120, 210))
+    ecg_trace(d, [240, 96, W-240, 168], t * 1.2, color=GOLD, bg=False)
     beat = 1 + 0.1 * max(0, math.sin(t * 2 * math.pi * 1.15)) ** 3
-    draw_heart(d, W/2, 345, 92 * beat, (205, 48, 72), outline=GOLD)
-    a = smooth(t / 1.2)
-    if a > 0:
-        text(d, (W/2, 478), "على نبضك", font(88, bold=True), IVORY)
-    if t > 1.4:
-        text(d, (W/2, 548), "الحلقة الأولى: قلبك مو مضخة… قلبك مدينة", font(38, medium=True), (240, 214, 150))
-    if t > 2.6:
-        names = "د. ليلى حداد   •   يوسف ناصر   •   رنا خليل   •   خالد منصور   •   هالة منصور"
-        text(d, (W/2, 618), names, font(30, medium=True), IVORY)
-    if t > INTRO - 0.7:  # fade to clinic
-        k = (t - (INTRO - 0.7)) / 0.7
-        img = Image.blend(img, CLINIC, smooth(k))
-    return img
+    if t < 5.0:  # production card
+        _fade_text(d, (W/2, 268), "مسلسلات Med Pro", font(58, bold=True), IVORY, t, 0.3)
+        _fade_text(d, (W/2, 340), "تقدّم", font(40, medium=True), (240, 214, 150), t, 1.2)
+        draw_heart(d, W/2, 452, 62 * beat, (205, 48, 72), outline=GOLD)
+        _fade_text(d, (W/2, 548), "إنتاج Med Pro", font(32, medium=True), IVORY, t, 2.0)
+    elif t < 11.0:  # main title
+        draw_heart(d, W/2, 300, 96 * beat, (205, 48, 72), outline=GOLD)
+        _fade_text(d, (W/2, 452), "على نبضك", font(96, bold=True), IVORY, t, 5.2)
+        _fade_text(d, (W/2, 532), "قصة حيّ… وقلب يتعلّم أن يُسمَع", font(36, medium=True), (240, 214, 150), t, 6.2)
+    elif t < 17.5:  # cast, characters walk/settle in (eased, no pop)
+        _fade_text(d, (W/2, 128), "بطولة", font(38, bold=True), (240, 214, 150), t, 11.1)
+        cast = [("د. ليلى حداد", 215), ("يوسف ناصر", 445), ("رنا خليل", 665),
+                ("خالد منصور", 885), ("هالة منصور", 1095)]
+        for i, (nm, x) in enumerate(cast):
+            k = smooth((t - 11.3 - i * 0.55) / 1.1)
+            if k <= 0: continue
+            ox = lerp(90 if i % 2 else -90, 0, k)
+            layer = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(layer)
+            draw_char(ld, nm, x + ox, 598, 0.82, 1 if i % 2 else -1, t, False,
+                      seated=False, gesture_seed=SEEDS[nm])
+            if k < 1:
+                alpha = layer.split()[3].point(lambda a: int(a * k)); layer.putalpha(alpha)
+            img = Image.alpha_composite(img.convert("RGBA"), layer).convert("RGB")
+            d = ImageDraw.Draw(img, "RGBA")
+            _fade_text(d, (x, 636), nm, font(29, bold=True), IVORY, t, 11.8 + i * 0.55)
+    elif t < 22.0:  # writer / production credits
+        draw_heart(d, W/2, 238, 58 * beat, (205, 48, 72), outline=GOLD)
+        _fade_text(d, (W/2, 352), "تأليف وكتابة", font(34, medium=True), (240, 214, 150), t, 17.7)
+        _fade_text(d, (W/2, 408), "فريق كتابة Med Pro", font(46, bold=True), IVORY, t, 18.2)
+        _fade_text(d, (W/2, 492), "شركة الإنتاج", font(34, medium=True), (240, 214, 150), t, 18.9)
+        _fade_text(d, (W/2, 548), "Med Pro", font(46, bold=True), IVORY, t, 19.4)
+    else:  # episode title, then crossfade into clinic
+        _fade_text(d, (W/2, 300), "الحلقة الأولى", font(44, medium=True), (240, 214, 150), t, 22.2)
+        _fade_text(d, (W/2, 378), "قلبك مو مضخة… قلبك مدينة", font(58, bold=True), IVORY, t, 22.7)
+        if t > INTRO - 1.4:
+            k = smooth((t - (INTRO - 1.4)) / 1.4)
+            img = Image.blend(img, clinic_frame(INTRO + 0.01, LINES[0], opening=True), k)
+            return logo_bug(img)
+    return logo_bug(img)
 
 def end_frame(t):
+    """Rolling end credits over maroon, logo bug stays top corner."""
+    dt = t - (INTRO + DATA["dialogue_dur"])
     img = Image.new("RGB", (W, H), MAROON_D); d = ImageDraw.Draw(img, "RGBA")
+    for y in range(0, H, 4):
+        k = y / H
+        d.rectangle([0, y, W, y+4], fill=(int(lerp(84,40,k)), int(lerp(14,7,k)), int(lerp(34,18,k))))
     beat = 1 + 0.1 * max(0, math.sin(t * 2 * math.pi * 1.15)) ** 3
-    draw_heart(d, W/2, 300, 80 * beat, (205, 48, 72), outline=GOLD)
-    text(d, (W/2, 440), "يتبع…", font(64, bold=True), IVORY)
-    text(d, (W/2, 512), "على نبضك — الحلقة الأولى", font(34, medium=True), (240, 214, 150))
-    return img
+    draw_heart(d, W/2, 150, 54 * beat, (205, 48, 72), outline=GOLD)
+    text(d, (W/2, 238), "على نبضك", font(52, bold=True), IVORY)
+    credits = ["بطولة", "د. ليلى حداد  •  يوسف ناصر  •  رنا خليل",
+               "خالد منصور  •  هالة منصور", "",
+               "تأليف وكتابة: فريق كتابة Med Pro",
+               "شركة الإنتاج: Med Pro", "",
+               "الحلقة الجاية: ليش بيزيد النبض لما نركض؟", "",
+               "تابع قناة ميد برو واشتركوا"]
+    y0 = 330 - max(0.0, dt - 2.0) * 16
+    for i, s in enumerate(credits):
+        if not s: continue
+        y = y0 + i * 46
+        if 285 < y < H - 30:
+            text(d, (W/2, y), s, font(32, bold=(i in (0, 9)), medium=(i not in (0, 9))),
+                 (240, 214, 150) if i in (0, 9) else IVORY)
+    return logo_bug(img)
 
-def clinic_frame(t, line):
-    dt = t - INTRO
-    phone_mode = line is not None and line["index"] >= 21
-    # slide-in of home panel during first 0.9s of line 21
-    slide = 1.0
-    if line and line["index"] == 21:
-        slide = smooth((dt - line["start"]) / 0.9)
+def speak_amount(dt, line):
+    """0..1 eased speaker emphasis: ramps in/out so nobody jumps in size/pose."""
+    if line is None: return 0.0
+    return smooth((dt - line["start"]) / 0.38) * (1 - smooth((dt - line["start"] - line["dur"]) / 0.38))
+
+def clinic_frame(t, line, opening=False):
+    dt = max(0.0, t - INTRO)
+    idx = line["index"] if line else 1
+    cur_layout = layout_for(idx)
+    prev_idx = max(1, idx - 1)
+    prev_layout = layout_for(prev_idx) if idx > 1 else cur_layout
+    # ease layout change over first 1.5s of the first line in the new layout
+    lk = smooth((dt - line["start"]) / 1.5) if (line and prev_layout != cur_layout) else 1.0
+    pos_a, panel_a = LAYOUTS[prev_layout]; pos_b, panel_b = LAYOUTS[cur_layout]
+    panel_w = lerp(panel_a, panel_b, lk)
     img = CLINIC.copy(); d = ImageDraw.Draw(img, "RGBA")
-    # wall clock (animated hands)
     d.ellipse([806, 150, 876, 220], fill=CREAM, outline=GOLD, width=5)
     for ang, ln, wd in ((t * 6, 22, 4), (t * 0.5 + 130, 30, 3)):
         d.line([841, 185, 841 + ln * math.sin(math.radians(ang)), 185 - ln * math.cos(math.radians(ang))], fill=INK, width=wd)
-    ecg_trace(d, [902, 152, 1062, 252], t)
-    heart_model(d, 868, 402, t)
-    # plant swaying, left foreground
+    if panel_w < 330:  # wall ECG/heart model visible in wide+phone layouts
+        ecg_trace(d, [902, 152, 1062, 252], t)
+        heart_model(d, 868, 402, t)
     d.polygon([(28, 700), (92, 700), (80, 628), (40, 628)], fill=(170, 90, 60))
     for i, ang in enumerate((-42, -20, 0, 20, 42)):
         sway = math.sin(t * 1.6 + i) * 6
         x2 = 60 + 78 * math.sin(math.radians(ang)) + sway; y2 = 628 - 96 * math.cos(math.radians(ang))
         d.line([60, 628, x2, y2], fill=(70,130,90), width=8)
         d.ellipse([x2-19, y2-13, x2+19, y2+13], fill=(86,150,104))
-    if line and 15 <= line["index"] <= 20:
-        stairs_inset(d, t)
     speaker = line["character"] if line else None
-    pos = POS_PHONE if phone_mode else POS
+    sk = speak_amount(dt, line)
+    # teaching board / stairs inset, faded+slid in at scene start
+    board = board_for(idx)
+    if board:
+        bk = smooth((dt - line["start"]) / 1.1) if board_for(prev_idx) != board else 1.0
+        layer = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(layer)
+        if board == "stairs":
+            stairs_inset(ld, t)
+        else:
+            teaching_board(ld, board, t)
+        if bk < 1:
+            alpha = layer.split()[3].point(lambda a: int(a * bk)); layer.putalpha(alpha)
+            layer = layer.transform((W, H), Image.AFFINE, (1, 0, int((1-bk)*46), 0, 1, 0))
+        img = Image.alpha_composite(img.convert("RGBA"), layer).convert("RGB")
+        d = ImageDraw.Draw(img, "RGBA")
+    # characters on a layer so episode entrance can fade/slide as one
+    enter_k = smooth(dt / 1.8) if not opening else 1.0
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(layer)
     order = ["خالد منصور", "رنا خليل", "يوسف ناصر", "د. ليلى حداد"]
-    for nm in order:
-        x, feet, sc, facing = pos[nm]
-        if phone_mode and slide < 1:  # ease from wide layout
-            ox, of, osc, _ = POS[nm]; x, feet, sc = lerp(ox, x, slide), lerp(of, feet, slide), lerp(osc, sc, slide)
-        speaking = (nm == speaker)
-        if speaking: sc *= 1.045
+    for n_i, nm in enumerate(order):
+        xa, fa, sa, facing = pos_a[nm]; xb, fb, sb, _ = pos_b[nm]
+        x, feet, sc = lerp(xa, xb, lk), lerp(fa, fb, lk), lerp(sa, sb, lk)
+        k = sk if nm == speaker else 0.0
+        sc *= 1 + 0.045 * k
+        # gentle entrance: slide from nearest side + fade, staggered
+        ek = smooth((dt - n_i * 0.22) / 1.5) if not opening else 1.0
+        x += (1 - ek) * (-120 if x < W/2 else 120)
         look = 0.0
-        if speaker and speaker in pos and nm != speaker:
-            look = 1 if pos[speaker][0] > x else -1
+        if speaker and speaker in pos_b and nm != speaker:
+            look = 1 if pos_b[speaker][0] > x else -1
         if speaker == "هالة منصور": look = 1
-        draw_char(d, nm, x, feet, sc, facing, t, speaking, look=look,
-                  phone=(phone_mode and nm == "خالد منصور"),
+        draw_char(ld, nm, x, feet, sc, facing, t, nm == speaker, look=look,
+                  phone=(panel_w > 40 and nm == "خالد منصور"),
                   seated=(nm == "خالد منصور"),
-                  gesture_seed=hash(nm) % 10)
-    if phone_mode:
-        # home panel slides in from the right with Hala
-        pw = 400; px = int(lerp(W, W - pw, slide))
-        panel = HOME.crop((W - pw - 60, 0, W - 60, H)).copy()
+                  gesture_seed=SEEDS[nm], speak_k=k)
+    if enter_k < 1:
+        alpha = layer.split()[3].point(lambda a: int(a * (0.25 + 0.75 * enter_k)))
+        layer.putalpha(alpha)
+    img = Image.alpha_composite(img.convert("RGBA"), layer).convert("RGB")
+    d = ImageDraw.Draw(img, "RGBA")
+    if panel_w > 24:
+        pw = int(panel_w); px = W - pw
+        panel = HOME.crop((W - 400 - 60, 0, W - 60, H)).resize((pw, H)).copy()
         pd = ImageDraw.Draw(panel, "RGBA")
-        draw_char(pd, "هالة منصور", pw/2 + 10, 668, 1.02, -1, t,
-                  speaking=(speaker == "هالة منصور"), look=-1, phone=True, gesture_seed=3.3)
-        d.rounded_rectangle([px-6, 0, px+pw, H], 4, fill=GOLD)
+        hk = sk if speaker == "هالة منصور" else 0.0
+        draw_char(pd, "هالة منصور", pw/2 + 10, 668, 1.02 * (300/max(pw,300)) ** 0.35 * (1 + 0.04*hk),
+                  -1, t, speaker == "هالة منصور", look=-1, phone=True,
+                  gesture_seed=SEEDS["هالة منصور"], speak_k=hk)
+        d.rectangle([px-5, 0, px, H], fill=GOLD)
         img.paste(panel, (px, 0))
         d = ImageDraw.Draw(img, "RGBA")
-        # phone signal arcs between Khaled and panel
-        for i in range(3):
-            r = 26 + i * 22 + (t * 40 % 22)
-            d.arc([880-r, 150-r, 880+r, 150+r], -50, 50, fill=(201,162,75,200-i*55), width=4)
-    if line:
-        img = Image.alpha_composite(img.convert("RGBA"), caption(line)).convert("RGB")
-    return img
+    if line and not opening:
+        cap = caption(line)
+        ck = smooth((dt - line["start"]) / 0.28) * (1 - smooth((dt - line["start"] - line["dur"] - 0.05) / 0.28))
+        if ck < 1:
+            cap = cap.copy()
+            cap.putalpha(cap.split()[3].point(lambda a: int(a * max(0.0, ck))))
+        img = Image.alpha_composite(img.convert("RGBA"), cap).convert("RGB")
+    return logo_bug(img)
 
 def frame_at(t):
     if t < INTRO: return intro_frame(t)
     dt = t - INTRO
+    if dt > DATA["dialogue_dur"] + 0.05: return end_frame(t)
     line = None
     for ln in LINES:
-        if ln["start"] <= dt < ln["start"] + ln["dur"] + 0.18: line = ln; break
-    if dt > DATA["dialogue_dur"] + 0.05: return end_frame(t)
-    if line is None: line = LINES[-1]
+        if ln["start"] <= dt < ln["start"] + ln["dur"] + 0.45: line = ln; break
+    if line is None:  # gap: hold nearest previous line's scene, nobody speaking
+        prev = [ln for ln in LINES if ln["start"] <= dt]
+        line = dict(prev[-1]) if prev else LINES[0]
+        line = {**line, "dur": 0.0}
     return clinic_frame(t, line)
+
+
+
+def make_music(path, dur=30.0):
+    """Original opening theme: warm piano-like chords + heartbeat, synthesized."""
+    sr = 48000; n = int(sr * dur)
+    chords = [[220.0, 261.63, 329.63], [174.61, 220.0, 261.63],
+              [196.0, 246.94, 293.66], [164.81, 220.0, 261.63]]  # Am F G Am-ish
+    melody = [440.0, 523.25, 659.25, 523.25, 587.33, 493.88, 440.0, 392.0]
+    out = []
+    for i in range(n):
+        tt = i / sr
+        env = min(1.0, tt / 1.2) * min(1.0, max(0.0, (dur - tt) / 2.5))
+        bar = int(tt // 3.25) % 4
+        v = 0.0
+        for f in chords[bar]:
+            v += 0.16 * math.sin(2*math.pi*f*tt) + 0.05 * math.sin(4*math.pi*f*tt)
+        step = int(tt // 1.625) % 8
+        mt = tt - int(tt // 1.625) * 1.625
+        mf = melody[step]
+        v += 0.22 * math.exp(-mt*2.2) * (math.sin(2*math.pi*mf*tt) + 0.35*math.sin(4*math.pi*mf*tt))
+        # heartbeat lub-dub every ~0.87s, soft
+        ph = tt % 0.87
+        for at, amp in [(0.0, 0.30), (0.24, 0.20)]:
+            dph = ph - at
+            if 0 <= dph < 0.16:
+                v += amp * math.sin(2*math.pi*58*dph) * math.exp(-dph*22)
+        out.append(max(-0.92, min(0.92, v * env)))
+    with wave.open(path, "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr)
+        w.writeframes(b"".join(struct.pack("<hh", int(v*30000), int(v*30000)) for v in out))
+    return path
 
 def main():
     if "--stills" in sys.argv:
         out = os.path.join(BASE, "stills"); os.makedirs(out, exist_ok=True)
-        for name, t in [("intro", 5.0), ("clinic1", INTRO+4), ("clinic2", INTRO+45),
-                        ("stairs", INTRO+122), ("phone1", INTRO+170), ("phone2", INTRO+240),
-                        ("end", TOTAL-1.2)]:
+        mid = INTRO + DATA["dialogue_dur"] / 2
+        for name, t in [("open-production", 2.5), ("open-title", 8.0), ("open-cast", 15.5),
+                        ("open-writer", 20.0), ("open-episode", INTRO-2.2),
+                        ("clinic1", INTRO+4), ("phone", INTRO+170), ("focus", mid),
+                        ("end", TOTAL-6)]:
             frame_at(t).save(os.path.join(out, name + ".jpg"), quality=90)
             print("still", name, t)
         return
     dialogue, out1080, out720 = sys.argv[1], sys.argv[2], sys.argv[3]
+    music = make_music(os.path.join(BASE, "opening-theme.wav"), dur=max(30.0, INTRO + 4))
     cmd = ["ffmpeg", "-y", "-v", "error", "-stats",
            "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-           "-i", dialogue,
+           "-i", dialogue, "-i", music,
            "-filter_complex",
            f"[0:v]scale=1920:1080:flags=lanczos,fps={FPS},format=yuv420p[v];"
-           f"[1:a]aresample=48000,adelay={int(INTRO*1000)}:all=1,apad,atrim=0:{TOTAL},asetpts=PTS-STARTPTS[a]",
+           f"[1:a]aresample=48000,adelay={int(INTRO*1000)}:all=1,apad,atrim=0:{TOTAL},asetpts=PTS-STARTPTS[dlg];"
+           f"[2:a]aresample=48000,volume=0.9,apad,atrim=0:{TOTAL},asetpts=PTS-STARTPTS[open];"
+           f"[2:a]aresample=48000,volume=0.55,adelay={int((TOTAL-END_DUR)*1000)}:all=1,apad,atrim=0:{TOTAL},asetpts=PTS-STARTPTS[close];"
+           f"[dlg][open][close]amix=inputs=3:duration=first:dropout_transition=0,alimiter=limit=0.95[a]",
            "-map", "[v]", "-map", "[a]",
            "-c:v", "libx264", "-profile:v", "high", "-level", "4.2",
            "-preset", os.environ.get("PRESET", "veryfast"), "-crf", "19",
