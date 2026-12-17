@@ -4,7 +4,7 @@ import json, os, subprocess, sys
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(BASE, "assets")
-tl = json.load(open(os.path.join(BASE, "timeline.json"), encoding="utf-8"))
+tl = json.load(open(os.path.join(BASE, sys.argv[1] if len(sys.argv)>1 else "timeline.json"), encoding="utf-8"))
 segs = tl["segments"]
 total = sum(s["dur"] for s in segs)
 intro = tl["intro_dur"]
@@ -53,20 +53,21 @@ filters.append(
     f"apad,atrim=0:{total:.3f},asetpts=PTS-STARTPTS[aout]"
 )
 
-out = os.path.join(BASE, "ep01-final-iphone.mp4")
+out = os.path.join(BASE, sys.argv[2] if len(sys.argv)>2 else "ep01-final-iphone.mp4")
 cmd += [
     "-filter_complex", ";".join(filters),
     "-map", "[vout]", "-map", "[aout]",
     "-c:v", "libx264", "-profile:v", "high", "-level", "4.2",
-    "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-r", "30",
+    "-preset", os.environ.get("PRESET","medium"), "-crf", "19", "-pix_fmt", "yuv420p", "-r", "30",
     "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2",
     "-movflags", "+faststart", "-t", f"{total:.3f}", out,
 ]
 print("running main encode...", flush=True)
 subprocess.run(cmd, check=True)
 
-small = os.path.join(BASE, "ep01-small-iphone.mp4")
-subprocess.run([
+small = os.path.join(BASE, sys.argv[3] if len(sys.argv)>3 else "ep01-small-iphone.mp4")
+if small != "none":
+  subprocess.run([
     "ffmpeg", "-y", "-v", "error", "-i", out,
     "-vf", "scale=1280:720:flags=lanczos", "-r", "30",
     "-c:v", "libx264", "-profile:v", "high", "-preset", "medium", "-crf", "23",
@@ -74,7 +75,7 @@ subprocess.run([
     "-movflags", "+faststart", small,
 ], check=True)
 
-for f in (out, small):
+for f in ((out,) if small=="none" else (out, small)):
     probe = subprocess.check_output([
         "ffprobe", "-v", "error", "-show_entries",
         "format=duration,size:stream=codec_name,width,height,r_frame_rate,channels",
