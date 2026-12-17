@@ -9,7 +9,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,16 +22,16 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           python3 -m pip install -q Pillow arabic-reshaper python-bidi
           python3 -c "from PIL import features; print('raqm', features.check('raqm'))"
-      - name: Render cartoon first 5 minutes
+      - name: Render cartoon full episode
         working-directory: ep01cartoon
         env:
           PRESET: veryfast
-        run: python3 render_cartoon.py ../ep01/assets/dialogue.m4a ep01-cartoon-first5-1080.mp4 ep01-cartoon-first5-720.mp4
+        run: python3 render_cartoon.py ../ep01/assets/dialogue.m4a ep01-cartoon-full-1080.mp4 ep01-cartoon-full-720.mp4 lines-full.json
       - uses: actions/upload-artifact@v4
         with:
-          name: ep01-cartoon-first5
+          name: ep01-cartoon-full
           path: |
-            ep01cartoon/ep01-cartoon-first5-1080.mp4
-            ep01cartoon/ep01-cartoon-first5-720.mp4
+            ep01cartoon/ep01-cartoon-full-1080.mp4
+            ep01cartoon/ep01-cartoon-full-720.mp4
           retention-days: 7
           compression-level: 0
