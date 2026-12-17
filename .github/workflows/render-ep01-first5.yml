@@ -1,0 +1,31 @@
+name: render-ep01-first5
+on:
+  workflow_dispatch:
+  push:
+    branches: [ep01-ala-nabdhak]
+    paths: [".render-trigger-ep01-first5"]
+permissions:
+  contents: read
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ep01-ala-nabdhak
+          sparse-checkout: |
+            ep01
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Assemble first 5 minutes
+        working-directory: ep01
+        env:
+          PRESET: veryfast
+        run: python3 assemble.py timeline-first5.json ep01-first5-iphone.mp4 none
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep01-first5
+          path: ep01/ep01-first5-iphone.mp4
+          retention-days: 7
+          compression-level: 0
