@@ -1,6 +1,9 @@
 name: render-ep01-ala-nabdhak
 on:
   workflow_dispatch:
+  push:
+    branches: [ep01-ala-nabdhak]
+    paths: [".render-trigger-ep01"]
 permissions:
   contents: read
 jobs:
