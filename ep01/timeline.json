@@ -1,0 +1,285 @@
+{
+ "intro_dur": 8.0,
+ "segments": [
+  {
+   "src": "stairs.mp4",
+   "kind": "video",
+   "dur": 8.0,
+   "offset": 1.0,
+   "zoom": 1.0
+  },
+  {
+   "src": "01-opening-title.mp4",
+   "kind": "video",
+   "dur": 16.0,
+   "offset": 2.0,
+   "zoom": 1.0
+  },
+  {
+   "src": "clinic.mp4",
+   "kind": "video",
+   "dur": 68.6,
+   "offset": 16.0,
+   "zoom": 1.0
+  },
+  {
+   "src": "clinic.mp4",
+   "kind": "video",
+   "dur": 33.384,
+   "offset": 7.3,
+   "zoom": 1.08
+  },
+  {
+   "src": "stairs.mp4",
+   "kind": "video",
+   "dur": 43.992,
+   "offset": 0.0,
+   "zoom": 1.0
+  },
+  {
+   "src": "clinic.mp4",
+   "kind": "video",
+   "dur": 84.048,
+   "offset": 14.6,
+   "zoom": 1.15
+  },
+  {
+   "src": "img-khaled.jpg",
+   "kind": "image",
+   "dur": 43.788,
+   "offset": 0,
+   "zoom": 1.0
+  },
+  {
+   "src": "clinic.mp4",
+   "kind": "video",
+   "dur": 34.86,
+   "offset": 21.9,
+   "zoom": 1.0
+  },
+  {
+   "src": "02-heart-chambers.mp4",
+   "kind": "video",
+   "dur": 94.992,
+   "offset": 0.0,
+   "zoom": 1.0
+  },
+  {
+   "src": "03-heart-valves.mp4",
+   "kind": "video",
+   "dur": 31.704,
+   "offset": 0.0,
+   "zoom": 1.0
+  },
+  {
+   "src": "02-heart-chambers.mp4",
+   "kind": "video",
+   "dur": 14.976,
+   "offset": 7.3,
+   "zoom": 1.08
+  },
+  {
+   "src": "06-coronary-arteries.mp4",
+   "kind": "video",
+   "dur": 17.496,
+   "offset": 0.0,
+   "zoom": 1.0
+  },
+  {
+   "src": "04-blood-circulation.mp4",
+   "kind": "video",
+   "dur": 84.072,
+   "offset": 0.0,
+   "zoom": 1.0
+  },
+  {
+   "src": "03-heart-valves.mp4",
+   "kind": "video",
+   "dur": 48.312,
+   "offset": 7.3,
+   "zoom": 1.08
+  },
+  {
+   "src": "04-blood-circulation.mp4",
+   "kind": "video",
+   "dur": 51.156,
+   "offset": 7.3,
+   "zoom": 1.08
+  },
+  {
+   "src": "03-heart-valves.mp4",
+   "kind": "video",
+   "dur": 34.932,
+   "offset": 14.6,
+   "zoom": 1.15
+  },
+  {
+   "src": "02-heart-chambers.mp4",
+   "kind": "video",
+   "dur": 38.268,
+   "offset": 14.6,
+   "zoom": 1.15
+  },
+  {
+   "src": "04-blood-circulation.mp4",
+   "kind": "video",
+   "dur": 55.332,
+   "offset": 14.6,
+   "zoom": 1.15
+  },
+  {
+   "src": "05-heart-sounds.mp4",
+   "kind": "video",
+   "dur": 36.324,
+   "offset": 0.0,
+   "zoom": 1.0
+  },
+  {
+   "src": "img-layla-steth.jpg",
+   "kind": "image",
+   "dur": 42.372,
+   "offset": 0,
+   "zoom": 1.0
+  },
+  {
+   "src": "03-heart-valves.mp4",
+   "kind": "video",
+   "dur": 59.736,
+   "offset": 21.9,
+   "zoom": 1.0
+  },
+  {
+   "src": "05-heart-sounds.mp4",
+   "kind": "video",
+   "dur": 53.772,
+   "offset": 7.3,
+   "zoom": 1.08
+  },
+  {
+   "src": "img-khaled2.jpg",
+   "kind": "image",
+   "dur": 29.784,
+   "offset": 0,
+   "zoom": 1.0
+  },
+  {
+   "src": "img-clinic-room.jpg",
+   "kind": "image",
+   "dur": 22.62,
+   "offset": 0,
+   "zoom": 1.0
+  },
+  {
+   "src": "clinic.mp4",
+   "kind": "video",
+   "dur": 62.832,
+   "offset": 4.2,
+   "zoom": 1.08
+  },
+  {
+   "src": "02-heart-chambers.mp4",
+   "kind": "video",
+   "dur": 58.152,
+   "offset": 21.9,
+   "zoom": 1.0
+  },
+  {
+   "src": "img-yusuf-rana.jpg",
+   "kind": "image",
+   "dur": 48.732,
+   "offset": 0,
+   "zoom": 1.0
+  },
+  {
+   "src": "clinic.mp4",
+   "kind": "video",
+   "dur": 51.18,
+   "offset": 11.5,
+   "zoom": 1.15
+  },
+  {
+   "src": "05-heart-sounds.mp4",
+   "kind": "video",
+   "dur": 60.912,
+   "offset": 14.6,
+   "zoom": 1.15
+  },
+  {
+   "src": "03-heart-valves.mp4",
+   "kind": "video",
+   "dur": 61.824,
+   "offset": 2.2,
+   "zoom": 1.08
+  },
+  {
+   "src": "04-blood-circulation.mp4",
+   "kind": "video",
+   "dur": 76.2,
+   "offset": 21.9,
+   "zoom": 1.0
+  },
+  {
+   "src": "clinic.mp4",
+   "kind": "video",
+   "dur": 57.84,
+   "offset": 18.8,
+   "zoom": 1.0
+  },
+  {
+   "src": "06-coronary-arteries.mp4",
+   "kind": "video",
+   "dur": 63.624,
+   "offset": 7.3,
+   "zoom": 1.08
+  },
+  {
+   "src": "02-heart-chambers.mp4",
+   "kind": "video",
+   "dur": 52.284,
+   "offset": 6.2,
+   "zoom": 1.08
+  },
+  {
+   "src": "clinic.mp4",
+   "kind": "video",
+   "dur": 40.44,
+   "offset": 1.1,
+   "zoom": 1.08
+  },
+  {
+   "src": "sunset.mp4",
+   "kind": "video",
+   "dur": 60.792,
+   "offset": 0.0,
+   "zoom": 1.0
+  },
+  {
+   "src": "clinic.mp4",
+   "kind": "video",
+   "dur": 59.52,
+   "offset": 8.4,
+   "zoom": 1.15
+  },
+  {
+   "src": "sunset.mp4",
+   "kind": "video",
+   "dur": 11.524,
+   "offset": 7.3,
+   "zoom": 1.08
+  },
+  {
+   "src": "07-sources-card.mp4",
+   "kind": "video",
+   "dur": 12.0,
+   "offset": 1.0,
+   "zoom": 1.0
+  },
+  {
+   "src": "08-end-credits.mp4",
+   "kind": "video",
+   "dur": 32.0,
+   "offset": 2.0,
+   "zoom": 1.0
+  }
+ ]
+}
