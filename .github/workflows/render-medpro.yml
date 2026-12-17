@@ -20,26 +20,26 @@ jobs:
       max-parallel: 20
       matrix:
         video:
-          - sw-n11-bite-journey
-          - sw-n12-forensic-co
-          - sw-n13-future-bp-home
-          - sw-n14-hakawati-wheeze-child
-          - sw-n15-body-airport-vaccine
-          - sw-n16-organ-hotel
-          - sw-n17-midnight-lab
-          - sw-n18-talking-xray
-          - sw-n19-singing-ecg
-          - sw-n20-stomach-volcano
-          - sw-n21-hormone-circus
-          - sw-n22-nerve-train
-          - sw-n23-gene-library
-          - sw-n24-microbe-garden
-          - sw-n25-brain-theatre
-          - sw-n26-bone-workshop
-          - sw-n27-liver-port
-          - sw-n28-fever-tower
-          - sw-n29-upside-clinic
-          - sw-n30-sleep-stock
+          - sw-m21
+          - sw-m22
+          - sw-m23
+          - sw-m24
+          - sw-m25
+          - sw-c01-knuckle-cracking
+          - sw-c02-gum-seven-years
+          - sw-c03-dim-light-reading
+          - sw-c04-tv-close
+          - sw-c05-shaving-thicker
+          - sw-c06-haircut-growth
+          - sw-c07-five-second-rule
+          - sw-c08-washing-chicken
+          - sw-c09-refreezing-meat
+          - sw-c10-vitamin-c-cold
+          - sw-c11-detox-juice
+          - sw-c12-toothpaste-burn
+          - sw-c13-urine-jellyfish
+          - sw-c14-suck-snake-venom
+          - sw-c15-nosebleed-head-back
     steps:
       - uses: actions/checkout@v4
         with:
