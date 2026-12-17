@@ -20,6 +20,8 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Assemble episode
         working-directory: ep01
+        env:
+          PRESET: veryfast
         run: python3 assemble.py
       - uses: actions/upload-artifact@v4
         with:
