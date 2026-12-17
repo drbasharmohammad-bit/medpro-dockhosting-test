@@ -66,7 +66,7 @@ print("running main encode...", flush=True)
 subprocess.run(cmd, check=True)
 
 small = os.path.join(BASE, sys.argv[3] if len(sys.argv)>3 else "ep01-small-iphone.mp4")
-if small != "none":
+if os.path.basename(small) != "none":
   subprocess.run([
     "ffmpeg", "-y", "-v", "error", "-i", out,
     "-vf", "scale=1280:720:flags=lanczos", "-r", "30",
@@ -75,7 +75,7 @@ if small != "none":
     "-movflags", "+faststart", small,
 ], check=True)
 
-for f in ((out,) if small=="none" else (out, small)):
+for f in ((out,) if os.path.basename(small)=="none" else (out, small)):
     probe = subprocess.check_output([
         "ffprobe", "-v", "error", "-show_entries",
         "format=duration,size:stream=codec_name,width,height,r_frame_rate,channels",
