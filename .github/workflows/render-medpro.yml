@@ -20,16 +20,26 @@ jobs:
       max-parallel: 20
       matrix:
         video:
-          - g721-market-pineapple
-          - g722-pharmacy-pain-gel
-          - g723-arena-agility-ladder
-          - g724-myth-celery-calories
-          - g725-kitchen-processed-meat
-          - g726-body-drooling-sleep
-          - g727-court-strong-perfume
-          - g728-era-quarantine
-          - g729-organ-myelin-nerve
-          - g730-redbutton-finger-door
+          - sw-m01
+          - sw-m02
+          - sw-m03
+          - sw-m04
+          - sw-m05
+          - sw-m06
+          - sw-m07
+          - sw-m08
+          - sw-m09
+          - sw-m10
+          - sw-m11
+          - sw-m12
+          - sw-m13
+          - sw-m14
+          - sw-m15
+          - sw-m16
+          - sw-m17
+          - sw-m18
+          - sw-m19
+          - sw-m20
     steps:
       - uses: actions/checkout@v4
         with:
