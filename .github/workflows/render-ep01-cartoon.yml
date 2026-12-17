@@ -1,0 +1,37 @@
+name: render-ep01-cartoon
+on:
+  workflow_dispatch:
+  push:
+    branches: [ep01-cartoon]
+    paths: [".render-trigger-ep01-cartoon"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ep01-cartoon
+          sparse-checkout: |
+            ep01
+            ep01cartoon
+      - name: Install ffmpeg and Pillow
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python3 -m pip install -q Pillow arabic-reshaper python-bidi
+          python3 -c "from PIL import features; print('raqm', features.check('raqm'))"
+      - name: Render cartoon first 5 minutes
+        working-directory: ep01cartoon
+        env:
+          PRESET: veryfast
+        run: python3 render_cartoon.py ../ep01/assets/dialogue.m4a ep01-cartoon-first5-1080.mp4 ep01-cartoon-first5-720.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep01-cartoon-first5
+          path: |
+            ep01cartoon/ep01-cartoon-first5-1080.mp4
+            ep01cartoon/ep01-cartoon-first5-720.mp4
+          retention-days: 7
+          compression-level: 0
