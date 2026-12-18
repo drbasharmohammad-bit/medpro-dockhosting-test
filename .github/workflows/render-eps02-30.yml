@@ -1,0 +1,46 @@
+name: render-eps02-30
+on:
+  workflow_dispatch:
+  push:
+    branches: [eps02-30-cartoon]
+    paths: [".render-trigger-eps02-30"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        ep: [2,3,4,5,6]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: eps02-30-cartoon
+          sparse-checkout: |
+            epsrender
+            episodes/ep${{ format('{0:00}', matrix.ep) }}
+      - name: Install ffmpeg and Pillow
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python3 -m pip install -q Pillow arabic-reshaper python-bidi
+      - name: Render episode
+        working-directory: epsrender
+        env:
+          PRESET: veryfast
+          CRF: "25"
+          OUT_W: "1280"
+          OUT_H: "720"
+        run: |
+          EP=$(printf "%02d" ${{ matrix.ep }})
+          ffmpeg -y -v error -i ../episodes/ep$EP/dialogue.mp3 -af aresample=48000,volume=1.3 -c:a libopus -b:a 48k -ac 1 dialogue.ogg
+          ffprobe -v error -show_entries format=duration -of csv=p=0 dialogue.ogg
+          python3 render_cartoon.py dialogue.ogg ep$EP-cartoon-720.mp4 - ../episodes/ep$EP/lines.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep${{ matrix.ep }}-cartoon-720
+          path: epsrender/ep*-cartoon-720.mp4
+          retention-days: 3
+          compression-level: 0
