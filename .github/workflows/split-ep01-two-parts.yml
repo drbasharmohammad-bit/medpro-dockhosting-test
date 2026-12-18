@@ -1,0 +1,42 @@
+name: split-ep01-two-parts
+on:
+  push:
+    branches: [ep01-cartoon]
+    paths: [".split-trigger-ep01"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Download compressed episode artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 50195791329 --repo ${{ github.repository }} --name ep01-upload --dir in
+          ls -lh in
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 in/ep01-upload-720.mp4
+      - name: Split into two parts under 15 minutes, compressed for upload
+        run: |
+          mkdir -p out
+          # half = 963.5s; 1.09x speed (pitch preserved) -> ~884s = 14:44 per part
+          ffmpeg -y -v error -i in/ep01-upload-720.mp4 -t 963.5 \
+            -filter:v "setpts=PTS/1.09,fps=30" -filter:a "atempo=1.09" \
+            -c:v libx264 -preset medium -crf 30 -maxrate 220k -bufsize 440k \
+            -pix_fmt yuv420p -profile:v high -c:a aac -b:a 80k -ac 2 -ar 48000 \
+            -movflags +faststart out/ep01-part1-upload-720.mp4
+          ffmpeg -y -v error -ss 963.5 -i in/ep01-upload-720.mp4 \
+            -filter:v "setpts=PTS/1.09,fps=30" -filter:a "atempo=1.09" \
+            -c:v libx264 -preset medium -crf 30 -maxrate 220k -bufsize 440k \
+            -pix_fmt yuv420p -profile:v high -c:a aac -b:a 80k -ac 2 -ar 48000 \
+            -movflags +faststart out/ep01-part2-upload-720.mp4
+          ls -lh out
+          for f in out/*.mp4; do echo "== $f"; ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 "$f"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep01-two-parts
+          path: out/*.mp4
+          retention-days: 7
+          compression-level: 0
