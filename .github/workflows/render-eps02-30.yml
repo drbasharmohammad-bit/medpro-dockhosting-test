@@ -21,7 +21,7 @@ jobs:
           ref: eps02-30-cartoon
           sparse-checkout: |
             epsrender
-            episodes/ep${{ format('{0:00}', matrix.ep) }}
+            episodes
       - name: Install ffmpeg and Pillow
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
