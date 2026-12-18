@@ -15,18 +15,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run download 50178307821 --repo ${{ github.repository }} --name ep01-cartoon-full --dir in
+          gh run download 50195791329 --repo ${{ github.repository }} --name ep01-upload --dir in
           ls -lh in
-      - name: Install ffmpeg
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - name: Compress 720p under 45MB
+      - name: Split into parts
         run: |
-          ffmpeg -y -v error -i in/ep01-cartoon-full-720.mp4 -vf scale=1280:720 -r 30 -c:v libx264 -profile:v high -preset slow -crf 30 -maxrate 130k -bufsize 260k -c:a aac -b:a 56k -ac 2 -movflags +faststart ep01-upload-720.mp4
-          ls -lh ep01-upload-720.mp4
-          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 ep01-upload-720.mp4
+          ls -lh in
+          split -b 12M -d in/ep01-upload-720.mp4 part-
+          ls -lh part-*
       - uses: actions/upload-artifact@v4
         with:
-          name: ep01-upload
-          path: ep01-upload-720.mp4
+          name: ep01-upload-parts
+          path: part-*
           retention-days: 7
           compression-level: 0
