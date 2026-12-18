@@ -24,7 +24,7 @@ jobs:
         run: |
           mkdir -p out
           # half = 963.5s; 1.09x speed (pitch preserved) -> ~884s = 14:44 per part
-          ffmpeg -y -v error -i in/ep01-upload-720.mp4 -t 963.5 \
+          ffmpeg -y -v error -i in/ep01-upload-720.mp4 -t 884 \
             -filter:v "setpts=PTS/1.09,fps=30" -filter:a "atempo=1.09" \
             -c:v libx264 -preset medium -crf 30 -maxrate 220k -bufsize 440k \
             -pix_fmt yuv420p -profile:v high -c:a aac -b:a 80k -ac 2 -ar 48000 \
@@ -35,7 +35,7 @@ jobs:
             -pix_fmt yuv420p -profile:v high -c:a aac -b:a 80k -ac 2 -ar 48000 \
             -movflags +faststart out/ep01-part2-upload-720.mp4
           ls -lh out
-          for f in out/*.mp4; do echo "== $f"; ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 "$f"; done
+          for f in out/*.mp4; do echo "== $f"; ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 "$f"; d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f"); awk -v d="$d" 'BEGIN{exit !(d<900)}' || { echo "FAIL duration $d >= 900"; exit 1; }; done
       - uses: actions/upload-artifact@v4
         with:
           name: ep01-two-parts
