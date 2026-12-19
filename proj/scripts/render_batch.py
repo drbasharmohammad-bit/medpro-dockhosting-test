@@ -141,7 +141,7 @@ def render_one(args):
     r=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
     if r.returncode!=0:
         raise RuntimeError(f"ffmpeg {row['id']}: {r.stderr.decode(errors='ignore')[-500:]}")
-    meta=dict(id=row["id"],subject=subject,title=row["title"],tool_slot=TOOLS[global_idx%90],
+    meta=dict(id=row["id"],subject=subject,title=row["title"],tool_slot=TOOLS[global_idx%len(TOOLS)],
         scene=global_idx%90,duration=round(total,2),source_name=row.get("source_name"),
         source_topic=row.get("source_topic"),file=out)
     with open(os.path.join(vdir,f"{row['id']}.json"),"w") as f:
