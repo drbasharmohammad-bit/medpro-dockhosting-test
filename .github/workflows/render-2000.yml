@@ -14,43 +14,39 @@ jobs:
       max-parallel: 20
       matrix:
         include:
-          - {subject: gi-liver, idx: 0}
-          - {subject: gi-liver, idx: 5}
-          - {subject: gi-liver, idx: 10}
-          - {subject: gi-liver, idx: 15}
-          - {subject: gi-liver, idx: 20}
-          - {subject: gi-liver, idx: 25}
-          - {subject: gi-liver, idx: 30}
-          - {subject: gi-liver, idx: 35}
-          - {subject: gi-liver, idx: 40}
-          - {subject: gi-liver, idx: 45}
-          - {subject: gi-liver, idx: 50}
-          - {subject: gi-liver, idx: 55}
-          - {subject: gi-liver, idx: 60}
-          - {subject: gi-liver, idx: 65}
-          - {subject: gi-liver, idx: 70}
-          - {subject: gi-liver, idx: 75}
-          - {subject: gi-liver, idx: 80}
-          - {subject: gi-liver, idx: 85}
-          - {subject: gi-liver, idx: 90}
-          - {subject: gi-liver, idx: 95}
+          - {subject: gi-liver, idx: 0, chunk: 0}
+          - {subject: gi-liver, idx: 5, chunk: 0}
+          - {subject: gi-liver, idx: 10, chunk: 0}
+          - {subject: gi-liver, idx: 15, chunk: 0}
+          - {subject: gi-liver, idx: 20, chunk: 0}
+          - {subject: gi-liver, idx: 25, chunk: 25}
+          - {subject: gi-liver, idx: 30, chunk: 25}
+          - {subject: gi-liver, idx: 35, chunk: 25}
+          - {subject: gi-liver, idx: 40, chunk: 25}
+          - {subject: gi-liver, idx: 45, chunk: 25}
+          - {subject: gi-liver, idx: 50, chunk: 50}
+          - {subject: gi-liver, idx: 55, chunk: 50}
+          - {subject: gi-liver, idx: 60, chunk: 50}
+          - {subject: gi-liver, idx: 65, chunk: 50}
+          - {subject: gi-liver, idx: 70, chunk: 50}
+          - {subject: gi-liver, idx: 75, chunk: 75}
+          - {subject: gi-liver, idx: 80, chunk: 75}
+          - {subject: gi-liver, idx: 85, chunk: 75}
+          - {subject: gi-liver, idx: 90, chunk: 75}
+          - {subject: gi-liver, idx: 95, chunk: 75}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: render-2000
-          sparse-checkout: |
-            proj/scripts
-            proj/fonts
-            proj/content/${{ matrix.subject }}.jsonl
-            proj/audio-zip/${{ matrix.subject }}-0.zip
-            proj/audio-zip/${{ matrix.subject }}-25.zip
-            proj/audio-zip/${{ matrix.subject }}-50.zip
-            proj/audio-zip/${{ matrix.subject }}-75.zip
-      - name: Install ffmpeg and Pillow
+      - name: Fetch inputs and install
         run: |
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           python3 -c "import PIL" 2>/dev/null || python3 -m pip install -q pillow
-          for z in proj/audio-zip/${{ matrix.subject }}-*.zip; do [ -e "$z" ] && unzip -o -q "$z" -d proj; done; true
+          B=https://raw.githubusercontent.com/drbasharmohammad-bit/medpro-dockhosting-test/render-2000/proj
+          mkdir -p proj/scripts proj/fonts proj/content
+          curl -fsSL $B/scripts/mechanism_render.py -o proj/scripts/mechanism_render.py
+          curl -fsSL $B/fonts/thmanyahsans_bold.otf -o proj/fonts/thmanyahsans_bold.otf
+          curl -fsSL $B/fonts/thmanyahsans_regular.otf -o proj/fonts/thmanyahsans_regular.otf
+          curl -fsSL $B/content/${{ matrix.subject }}.jsonl -o proj/content/${{ matrix.subject }}.jsonl
+          curl -fsSL $B/audio-zip/${{ matrix.subject }}-${{ matrix.chunk }}.zip -o /tmp/audio.zip
+          unzip -o -q /tmp/audio.zip -d proj
       - name: Render chunk
         env:
           MEDPRO_ROOT: ${{ github.workspace }}/proj
