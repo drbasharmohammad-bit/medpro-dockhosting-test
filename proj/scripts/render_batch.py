@@ -136,7 +136,7 @@ def render_one(args):
     fc+=";[6:a]atempo=1.18[aout]"
     cmd=["ffmpeg","-y","-v","error"]+inputs+[
         "-filter_complex",fc,"-map",f"[{cur}]","-map","[aout]","-t",f"{total:.3f}",
-        "-c:v","libx264","-preset","ultrafast","-crf","23","-pix_fmt","yuv420p","-r","30",
+        "-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p","-r","30",
         "-c:a","aac","-b:a","128k","-movflags","+faststart",out]
     r=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
     if r.returncode!=0:
