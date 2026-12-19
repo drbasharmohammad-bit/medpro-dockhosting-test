@@ -101,7 +101,7 @@ def synth(row,subject):
         stdout=subprocess.PIPE,stderr=subprocess.PIPE)
     if r.returncode!=0:
         msg=(r.stdout+r.stderr).decode(errors="ignore")[-500:]
-        if "429" in msg or "rate" in msg.lower() or "limit" in msg.lower():
+        if "429" in msg or "rate" in msg.lower() or "limit" in msg.lower() or "overloaded" in msg.lower() or "over capacity" in msg.lower():
             stop_event.set()
         raise RuntimeError(f"tts {row['id']}: {msg}")
     return p
