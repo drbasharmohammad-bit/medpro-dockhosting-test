@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT=os.environ.get("MEDPRO_ROOT",os.path.expanduser("~/workspace/youtube-ai-shortcut/2000-videos-20261219"))
 FB=os.environ.get("THMANYAH_BOLD",os.path.expanduser("~/workspace/medpro-watani/repo/app/src/main/res/font/thmanyahsans_bold.otf"))
 FR=os.environ.get("THMANYAH_REGULAR",os.path.expanduser("~/workspace/medpro-watani/repo/app/src/main/res/font/thmanyahsans_regular.otf"))
-W,H=720,1280; FPS_IN=12
+W,H=720,1280; FPS_IN=int(os.environ.get("FPS_IN","12"))
 MAROON=(96,20,36); MAR2=(150,36,58); GOLD=(216,164,65); PAPER=(252,247,235)
 INK=(42,26,24); RED=(205,52,58); TEAL=(38,138,138); PINK=(238,150,150)
 FLESH=(247,205,190); ACID=(240,160,40); BLUE=(70,120,200); GREEN=(70,160,90)
@@ -488,7 +488,7 @@ def render_one(args):
  tmp=out+".tmp.mp4"
  cmd=["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS_IN),"-i","-",
       "-i",audio,"-filter_complex","[1:a]atempo=1.18[aout]","-map","0:v","-map","[aout]",
-      "-t",f"{total:.3f}","-c:v","libx264","-preset","veryfast","-crf","23","-threads","1","-pix_fmt","yuv420p",
+      "-t",f"{total:.3f}","-c:v","libx264","-preset",os.environ.get("X264_PRESET","veryfast"),"-crf",os.environ.get("X264_CRF","23"),"-threads","1","-pix_fmt","yuv420p",
       "-profile:v","high","-level","4.1","-r","30","-c:a","aac","-b:a","128k","-movflags","+faststart",tmp]
  p=subprocess.Popen(cmd,stdin=subprocess.PIPE,stderr=subprocess.PIPE)
  frames=int(total*FPS_IN)
