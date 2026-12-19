@@ -127,9 +127,9 @@ jobs:
           MEDPRO_ROOT: ${{ github.workspace }}/proj
           THMANYAH_BOLD: ${{ github.workspace }}/proj/fonts/thmanyahsans_bold.otf
           THMANYAH_REGULAR: ${{ github.workspace }}/proj/fonts/thmanyahsans_regular.otf
-        run: python3 proj/scripts/render_batch.py gi-liver --start ${{ matrix.idx }} --count 1 --offset 100 --jobs 1
+        run: python3 proj/scripts/render_batch.py kidney --start ${{ matrix.idx }} --count 1 --offset 200 --jobs 1
       - uses: actions/upload-artifact@v4
         with:
-          name: gi-liver-${{ matrix.idx }}
-          path: proj/videos/gi-liver/*.mp4
+          name: kidney-${{ matrix.idx }}
+          path: proj/videos/kidney/*.mp4
           retention-days: 7
