@@ -201,14 +201,14 @@ def sc_ent(d,t,seg,row):
   particles(d,t,[(210,470),(470,470)],GOLD,6,0.35,8)
   label(d,210,660,"قناة الأذن",BROWN,24);label(d,480,350,"طبلة",BROWN,24);label(d,565,700,"قوقعة وعصب سمعي",PURPLE,23)
 def sc_gi(d,t,seg,row):
- txtall=clean(row['title']+" "+" ".join(row['segments']))
- if any(k in txtall for k in ["كبد","تشمع","يرقان","صفراء","مرارة","حصاة مرارية"]):
+ title=clean(row['title']);txtall=title+" "+clean(' '.join(row['segments']))
+ if any(k in title for k in ["كبد","تشمع","يرقان","مرارة","حصاة مرارية","التهاب كبد"]) or (not any(k in title for k in ["مريء","بلع","حرقة","باريت","معدة","قرحة","قولون","أمعاء","إسهال","كرون","قيء","لقمة","طعام","حليب","براز","جراثيم","التهاب ويخترق","أعراض تخف"]) and any(k in txtall for k in ["تشمع الكبد","التهاب الكبد","حصيات المرارة"])): 
   d.polygon([(150,420),(470,340),(600,470),(520,640),(230,660),(140,560)],fill=(165,60,55),outline=MAROON)
   d.ellipse([470,600,560,720],fill=GREEN,outline=(40,110,60),width=5)
   d.line([515,600,515,760],fill=GREEN,width=16)
   particles(d,t,[(180,500),(400,500),(515,650),(515,760)],(255,220,130),7,0.25,9)
   label(d,340,760,"كبد يصفّي الدم ويصنع الصفراء",MAROON,24);label(d,565,800,"مرارة",GREEN,23)
- elif any(k in txtall for k in ["قولون","إسهال","إمساك","أمعاء","كرون","قرحة قولون","زائدة"]):
+ elif any(k in title for k in ["قولون","إسهال","إمساك","أمعاء","كرون","زائدة","حليب","براز","جراثيم تستعمر","التهاب ويخترق","أعراض تخف بترك","قرحات متعددة وإسهال"]):
   pts=[(200,330),(520,330),(520,760),(200,760),(200,470),(430,470),(430,640),(290,640)]
   d.line(pts,fill=PINK,width=58,joint="curve");d.line(pts,fill=(250,205,195),width=34,joint="curve")
   particles(d,t,pts,BROWN,8,0.12,11)
