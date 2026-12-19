@@ -14,90 +14,38 @@ jobs:
       max-parallel: 20
       matrix:
         include:
-          - {subject: cardiology, idx: 0}
-          - {subject: cardiology, idx: 5}
-          - {subject: cardiology, idx: 10}
-          - {subject: cardiology, idx: 15}
-          - {subject: cardiology, idx: 20}
-          - {subject: cardiology, idx: 25}
-          - {subject: cardiology, idx: 30}
-          - {subject: cardiology, idx: 35}
-          - {subject: cardiology, idx: 40}
-          - {subject: cardiology, idx: 45}
-          - {subject: cardiology, idx: 50}
-          - {subject: cardiology, idx: 55}
-          - {subject: cardiology, idx: 60}
-          - {subject: cardiology, idx: 65}
-          - {subject: cardiology, idx: 70}
-          - {subject: cardiology, idx: 75}
-          - {subject: cardiology, idx: 80}
-          - {subject: cardiology, idx: 85}
-          - {subject: cardiology, idx: 90}
-          - {subject: cardiology, idx: 95}
-          - {subject: ent, idx: 0}
-          - {subject: ent, idx: 5}
-          - {subject: ent, idx: 10}
-          - {subject: ent, idx: 15}
-          - {subject: ent, idx: 20}
-          - {subject: ent, idx: 25}
-          - {subject: ent, idx: 30}
-          - {subject: ent, idx: 35}
-          - {subject: ent, idx: 40}
-          - {subject: ent, idx: 45}
-          - {subject: ent, idx: 50}
-          - {subject: ent, idx: 55}
-          - {subject: ent, idx: 60}
-          - {subject: ent, idx: 65}
-          - {subject: ent, idx: 70}
-          - {subject: ent, idx: 75}
-          - {subject: ent, idx: 80}
-          - {subject: ent, idx: 85}
-          - {subject: ent, idx: 90}
-          - {subject: ent, idx: 95}
-          - {subject: orthopedics, idx: 0}
-          - {subject: orthopedics, idx: 5}
-          - {subject: orthopedics, idx: 10}
-          - {subject: orthopedics, idx: 15}
-          - {subject: orthopedics, idx: 20}
-          - {subject: orthopedics, idx: 25}
-          - {subject: orthopedics, idx: 30}
-          - {subject: orthopedics, idx: 35}
-          - {subject: orthopedics, idx: 40}
-          - {subject: orthopedics, idx: 45}
-          - {subject: orthopedics, idx: 50}
-          - {subject: orthopedics, idx: 55}
-          - {subject: orthopedics, idx: 60}
-          - {subject: orthopedics, idx: 65}
-          - {subject: orthopedics, idx: 70}
-          - {subject: orthopedics, idx: 75}
-          - {subject: orthopedics, idx: 80}
-          - {subject: orthopedics, idx: 85}
-          - {subject: orthopedics, idx: 90}
-          - {subject: orthopedics, idx: 95}
-          - {subject: emergency-icu, idx: 0}
-          - {subject: emergency-icu, idx: 5}
-          - {subject: emergency-icu, idx: 10}
-          - {subject: emergency-icu, idx: 15}
-          - {subject: emergency-icu, idx: 20}
-          - {subject: emergency-icu, idx: 25}
-          - {subject: emergency-icu, idx: 30}
-          - {subject: emergency-icu, idx: 35}
-          - {subject: emergency-icu, idx: 40}
-          - {subject: emergency-icu, idx: 45}
-          - {subject: emergency-icu, idx: 50}
-          - {subject: emergency-icu, idx: 55}
-          - {subject: emergency-icu, idx: 60}
-          - {subject: emergency-icu, idx: 65}
-          - {subject: emergency-icu, idx: 70}
-          - {subject: emergency-icu, idx: 75}
-          - {subject: emergency-icu, idx: 80}
-          - {subject: emergency-icu, idx: 85}
-          - {subject: emergency-icu, idx: 90}
-          - {subject: emergency-icu, idx: 95}
+          - {subject: gi-liver, idx: 0}
+          - {subject: gi-liver, idx: 5}
+          - {subject: gi-liver, idx: 10}
+          - {subject: gi-liver, idx: 15}
+          - {subject: gi-liver, idx: 20}
+          - {subject: gi-liver, idx: 25}
+          - {subject: gi-liver, idx: 30}
+          - {subject: gi-liver, idx: 35}
+          - {subject: gi-liver, idx: 40}
+          - {subject: gi-liver, idx: 45}
+          - {subject: gi-liver, idx: 50}
+          - {subject: gi-liver, idx: 55}
+          - {subject: gi-liver, idx: 60}
+          - {subject: gi-liver, idx: 65}
+          - {subject: gi-liver, idx: 70}
+          - {subject: gi-liver, idx: 75}
+          - {subject: gi-liver, idx: 80}
+          - {subject: gi-liver, idx: 85}
+          - {subject: gi-liver, idx: 90}
+          - {subject: gi-liver, idx: 95}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: render-2000
+          sparse-checkout: |
+            proj/scripts
+            proj/fonts
+            proj/content/${{ matrix.subject }}.jsonl
+            proj/audio-zip/${{ matrix.subject }}-0.zip
+            proj/audio-zip/${{ matrix.subject }}-25.zip
+            proj/audio-zip/${{ matrix.subject }}-50.zip
+            proj/audio-zip/${{ matrix.subject }}-75.zip
       - name: Install ffmpeg and Pillow
         run: |
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
