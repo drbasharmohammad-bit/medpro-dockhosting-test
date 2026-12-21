@@ -14,12 +14,20 @@ jobs:
       max-parallel: 20
       matrix:
         include:
-          - {folder: 07-mind-memory, idx: 0}
-          - {folder: 07-mind-memory, idx: 5}
-          - {folder: 08-myths-meds, idx: 0}
-          - {folder: 08-myths-meds, idx: 5}
-          - {folder: 10-daily-health, idx: 0}
-          - {folder: 10-daily-health, idx: 5}
+          - {folder: 01-sleep-energy, idx: 0}
+          - {folder: 01-sleep-energy, idx: 5}
+          - {folder: 02-heart-pressure, idx: 0}
+          - {folder: 02-heart-pressure, idx: 5}
+          - {folder: 03-diabetes-food, idx: 0}
+          - {folder: 03-diabetes-food, idx: 5}
+          - {folder: 04-stomach-colon, idx: 0}
+          - {folder: 04-stomach-colon, idx: 5}
+          - {folder: 05-back-movement, idx: 0}
+          - {folder: 05-back-movement, idx: 5}
+          - {folder: 06-children-pregnancy, idx: 0}
+          - {folder: 06-children-pregnancy, idx: 5}
+          - {folder: 09-first-aid, idx: 0}
+          - {folder: 09-first-aid, idx: 5}
     steps:
       - name: Fetch inputs and install
         run: |
