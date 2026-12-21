@@ -1,0 +1,46 @@
+name: render-public
+on:
+  push:
+    branches: [render-public]
+    paths: [".render-public-trigger"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include:
+          - {folder: 07-mind-memory, idx: 0}
+          - {folder: 07-mind-memory, idx: 5}
+          - {folder: 08-myths-meds, idx: 0}
+          - {folder: 08-myths-meds, idx: 5}
+          - {folder: 10-daily-health, idx: 0}
+          - {folder: 10-daily-health, idx: 5}
+    steps:
+      - name: Fetch inputs and install
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          python3 -c "import PIL" 2>/dev/null || python3 -m pip install -q pillow
+          B=https://raw.githubusercontent.com/drbasharmohammad-bit/medpro-dockhosting-test/render-public/proj-public
+          mkdir -p proj/scripts proj/fonts proj/content
+          curl -fsSL $B/scripts/public_render.py -o proj/scripts/public_render.py
+          curl -fsSL $B/fonts/thmanyahsans_bold.otf -o proj/fonts/thmanyahsans_bold.otf
+          curl -fsSL $B/fonts/thmanyahsans_regular.otf -o proj/fonts/thmanyahsans_regular.otf
+          curl -fsSL $B/content/${{ matrix.folder }}.jsonl -o proj/content/${{ matrix.folder }}.jsonl
+          curl -fsSL $B/audio-zip/${{ matrix.folder }}.zip -o /tmp/audio.zip
+          unzip -o -q /tmp/audio.zip -d proj
+      - name: Render chunk
+        env:
+          MEDPRO_ROOT: ${{ github.workspace }}/proj
+          THMANYAH_BOLD: ${{ github.workspace }}/proj/fonts/thmanyahsans_bold.otf
+          THMANYAH_REGULAR: ${{ github.workspace }}/proj/fonts/thmanyahsans_regular.otf
+        run: python3 proj/scripts/public_render.py ${{ matrix.folder }} --start ${{ matrix.idx }} --count 5 --jobs 4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.folder }}-${{ matrix.idx }}
+          path: proj/videos/${{ matrix.folder }}/*.mp4
+          retention-days: 7
