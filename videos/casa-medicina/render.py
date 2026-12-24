@@ -92,16 +92,18 @@ def frame(t):
     dx0,dy0=T(760,815); dx1,dy1=T(960,1045)
     # light spill on wet ground
     spill=[T(775,1045),T(945,1045),T(1030,1240),T(690,1240)]
-    d.polygon(spill,fill=(255,176,92,int(52*glow*flick)))
+    d.polygon(spill,fill=(255,176,92,int(20*glow*flick)))
     # door interior + sliding panels
     open_t=ease((t-4.2)/2.2)
-    d.rectangle([dx0,dy0,dx1,dy1],fill=(255,196,120,int(235*glow)))
+    for i in range(24):
+        yy0=dy0+(dy1-dy0)*i/24; yy1=dy0+(dy1-dy0)*(i+1)/24
+        d.rectangle([dx0,yy0,dx1,yy1],fill=(int(120+70*glow),int(82+42*glow),int(44+20*glow),int(215*glow)))
     pw=(dx1-dx0)/2*(1-open_t*0.92)
     for sx in (dx0,dx1-pw):
         d.rectangle([sx,dy0,sx+pw,dy1],fill=(12,14,18,255))
         for i in range(1,4):
             lx=sx+pw*i/4; d.line([lx,dy0,lx,dy1],fill=(84,70,52,170),width=max(2,int(3*scale)))
-    d.rectangle([dx0,dy0,dx1,dy1],outline=(255,196,120,235),width=max(2,int(3*scale)))
+    d.rectangle([dx0,dy0,dx1,dy1],outline=(255,196,120,150),width=max(2,int(3*scale)))
     # walkers far-to-near
     states=[]
     for w in walkers:
@@ -141,7 +143,7 @@ def frame(t):
         img.alpha_composite(lg,((W-lw)//2,H-lh-70))
     # grade: vignette + grain + fade in/out
     arr=np.asarray(img.convert('RGB')).astype(float)*VIG
-    arr+=rng.normal(0,4.5,(H,W,1))
+    arr+=rng.normal(0,3.0,(H,W,1))
     fade=clamp(t/0.7)*clamp((DUR-t)/0.9)
     arr*= (0.15+0.85*fade)
     return np.clip(arr,0,255).astype(np.uint8)
@@ -176,7 +178,7 @@ make_audio('audio.raw')
 cmd=['ffmpeg','-y','-loglevel','error',
  '-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-',
  '-f','s16le','-ar','48000','-ac','2','-i','audio.raw',
- '-c:v','libx264','-profile:v','high','-level','4.2','-preset','medium','-crf','17',
+ '-c:v','libx264','-profile:v','high','-level','4.2','-preset','medium','-crf','20',
  '-pix_fmt','yuv420p','-r',str(FPS),'-c:a','aac','-b:a','192k','-shortest',
  '-movflags','+faststart','out.mp4']
 proc=subprocess.Popen(cmd,stdin=subprocess.PIPE)
