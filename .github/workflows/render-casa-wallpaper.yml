@@ -1,0 +1,34 @@
+name: render-casa-wallpaper
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install ffmpeg and python deps
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q numpy scipy pillow
+      - name: Render
+        working-directory: videos/casa-wallpaper
+        run: python3 render.py
+      - name: Verify
+        run: |
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name,r_frame_rate,pix_fmt -of default=noprint_wrappers=1 videos/casa-wallpaper/wallpaper-live.mp4
+          mkdir -p qa
+          for s in 0 2 5 8 9; do ffmpeg -y -loglevel error -ss $s -i videos/casa-wallpaper/wallpaper-live.mp4 -frames:v 1 qa/frame-$s.jpg; done
+          ls -la videos/casa-wallpaper/wallpaper-live.mp4 qa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: casa-wallpaper
+          path: |
+            videos/casa-wallpaper/wallpaper-live.mp4
+            qa/*.jpg
+          retention-days: 7
