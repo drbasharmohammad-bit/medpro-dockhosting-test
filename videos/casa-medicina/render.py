@@ -92,12 +92,14 @@ def frame(t):
     dx0,dy0=T(760,815); dx1,dy1=T(960,1045)
     # light spill on wet ground
     spill=[T(775,1045),T(945,1045),T(1030,1240),T(690,1240)]
-    d.polygon(spill,fill=(255,176,92,int(20*glow*flick)))
+    ov=Image.new('RGBA',(W,H),(0,0,0,0)); od=ImageDraw.Draw(ov)
+    od.polygon(spill,fill=(255,176,92,int(46*glow*flick)))
+    img.alpha_composite(ov.filter(ImageFilter.GaussianBlur(18))); d=ImageDraw.Draw(img,'RGBA')
     # door interior + sliding panels
     open_t=ease((t-4.2)/2.2)
     for i in range(24):
         yy0=dy0+(dy1-dy0)*i/24; yy1=dy0+(dy1-dy0)*(i+1)/24
-        d.rectangle([dx0,yy0,dx1,yy1],fill=(int(120+70*glow),int(82+42*glow),int(44+20*glow),int(215*glow)))
+        d.rectangle([dx0,yy0,dx1,yy1],fill=(int(96+52*glow),int(64+30*glow),int(36+14*glow),255))
     pw=(dx1-dx0)/2*(1-open_t*0.92)
     for sx in (dx0,dx1-pw):
         d.rectangle([sx,dy0,sx+pw,dy1],fill=(12,14,18,255))
