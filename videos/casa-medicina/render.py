@@ -99,7 +99,7 @@ def frame(t):
     open_t=ease((t-4.2)/2.2)
     for i in range(24):
         yy0=dy0+(dy1-dy0)*i/24; yy1=dy0+(dy1-dy0)*(i+1)/24
-        d.rectangle([dx0,yy0,dx1,yy1],fill=(int(96+52*glow),int(64+30*glow),int(36+14*glow),255))
+        d.rectangle([dx0,yy0,dx1,yy1],fill=(int((52+38*glow)*(0.55+0.45*i/24)),int((36+24*glow)*(0.55+0.45*i/24)),int((22+12*glow)*(0.55+0.45*i/24)),255))
     pw=(dx1-dx0)/2*(1-open_t*0.92)
     for sx in (dx0,dx1-pw):
         d.rectangle([sx,dy0,sx+pw,dy1],fill=(12,14,18,255))
