@@ -13,7 +13,7 @@ async function openPage(){const page=await browser.newPage();
  await page.waitForFunction('window.READY===true',{timeout:180000});
  return page}
 const dir='/tmp/frames';fs.mkdirSync(dir,{recursive:true});
-const pages=[];for(let i=0;i<2;i++)pages.push(await openPage());
+const pages=[];for(let i=0;i<1;i++)pages.push(await openPage());
 let next=0,done=0;const t0=Date.now();
 async function worker(page){while(true){const i=next++;if(i>=COUNT)return;
  const f=START+i;
