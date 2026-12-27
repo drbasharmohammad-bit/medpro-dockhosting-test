@@ -6,35 +6,69 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 30
     strategy:
       fail-fast: false
+      max-parallel: 20
       matrix:
         include:
-          - {seg: 0, start: 0, count: 240}
-          - {seg: 1, start: 240, count: 210}
-          - {seg: 2, start: 450, count: 240}
-          - {seg: 3, start: 690, count: 210}
-          - {seg: 4, start: 900, count: 240}
-          - {seg: 5, start: 1140, count: 210}
-          - {seg: 6, start: 1350, count: 240}
-          - {seg: 7, start: 1590, count: 210}
-          - {seg: 8, start: 1800, count: 240}
-          - {seg: 9, start: 2040, count: 210}
-          - {seg: 10, start: 2250, count: 135}
-          - {seg: 11, start: 2385, count: 90}
-          - {seg: 12, start: 2475, count: 240}
+          - {seg: 0, start: 0, count: 60}
+          - {seg: 1, start: 60, count: 60}
+          - {seg: 2, start: 120, count: 60}
+          - {seg: 3, start: 180, count: 60}
+          - {seg: 4, start: 240, count: 60}
+          - {seg: 5, start: 300, count: 60}
+          - {seg: 6, start: 360, count: 60}
+          - {seg: 7, start: 420, count: 60}
+          - {seg: 8, start: 480, count: 60}
+          - {seg: 9, start: 540, count: 60}
+          - {seg: 10, start: 600, count: 60}
+          - {seg: 11, start: 660, count: 60}
+          - {seg: 12, start: 720, count: 60}
+          - {seg: 13, start: 780, count: 60}
+          - {seg: 14, start: 840, count: 60}
+          - {seg: 15, start: 900, count: 60}
+          - {seg: 16, start: 960, count: 60}
+          - {seg: 17, start: 1020, count: 60}
+          - {seg: 18, start: 1080, count: 60}
+          - {seg: 19, start: 1140, count: 60}
+          - {seg: 20, start: 1200, count: 60}
+          - {seg: 21, start: 1260, count: 60}
+          - {seg: 22, start: 1320, count: 60}
+          - {seg: 23, start: 1380, count: 60}
+          - {seg: 24, start: 1440, count: 60}
+          - {seg: 25, start: 1500, count: 60}
+          - {seg: 26, start: 1560, count: 60}
+          - {seg: 27, start: 1620, count: 60}
+          - {seg: 28, start: 1680, count: 60}
+          - {seg: 29, start: 1740, count: 60}
+          - {seg: 30, start: 1800, count: 60}
+          - {seg: 31, start: 1860, count: 60}
+          - {seg: 32, start: 1920, count: 60}
+          - {seg: 33, start: 1980, count: 60}
+          - {seg: 34, start: 2040, count: 60}
+          - {seg: 35, start: 2100, count: 60}
+          - {seg: 36, start: 2160, count: 60}
+          - {seg: 37, start: 2220, count: 60}
+          - {seg: 38, start: 2280, count: 60}
+          - {seg: 39, start: 2340, count: 60}
+          - {seg: 40, start: 2400, count: 60}
+          - {seg: 41, start: 2460, count: 60}
+          - {seg: 42, start: 2520, count: 60}
+          - {seg: 43, start: 2580, count: 60}
+          - {seg: 44, start: 2640, count: 60}
+          - {seg: 45, start: 2700, count: 15}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install ffmpeg and deps
+      - name: Install deps
         working-directory: videos/nizal-v2
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           npm init -y >/dev/null && npm i --no-audit --no-fund three@0.188.0 puppeteer-core@23
-      - name: Render segment
+      - name: Render chunk
         working-directory: videos/nizal-v2
         env:
           SEG: ${{ matrix.seg }}
@@ -43,6 +77,6 @@ jobs:
         run: node render-seg.mjs
       - uses: actions/upload-artifact@v4
         with:
-          name: nizal-seg${{ matrix.seg }}
+          name: nizal-chunk${{ matrix.seg }}
           path: videos/nizal-v2/seg*.mp4
           retention-days: 3
