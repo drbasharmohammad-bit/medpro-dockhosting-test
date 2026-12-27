@@ -1,0 +1,48 @@
+name: nizal
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {seg: 0, start: 0, count: 240}
+          - {seg: 1, start: 240, count: 210}
+          - {seg: 2, start: 450, count: 240}
+          - {seg: 3, start: 690, count: 210}
+          - {seg: 4, start: 900, count: 240}
+          - {seg: 5, start: 1140, count: 210}
+          - {seg: 6, start: 1350, count: 240}
+          - {seg: 7, start: 1590, count: 210}
+          - {seg: 8, start: 1800, count: 240}
+          - {seg: 9, start: 2040, count: 210}
+          - {seg: 10, start: 2250, count: 135}
+          - {seg: 11, start: 2385, count: 90}
+          - {seg: 12, start: 2475, count: 240}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install ffmpeg and deps
+        working-directory: videos/nizal-v2
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          npm init -y >/dev/null && npm i --no-audit --no-fund three@0.188.0 puppeteer-core@23
+      - name: Render segment
+        working-directory: videos/nizal-v2
+        env:
+          SEG: ${{ matrix.seg }}
+          START: ${{ matrix.start }}
+          COUNT: ${{ matrix.count }}
+        run: node render-seg.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nizal-seg${{ matrix.seg }}
+          path: videos/nizal-v2/seg*.mp4
+          retention-days: 3
